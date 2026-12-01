@@ -115,7 +115,7 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
 }
 .hero-bg {
   position: absolute; inset: 0;
-  background-image: url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1920&q=80');
+  background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&q=80');
   background-size: cover; background-position: center;
   transform: scale(1.05); transition: transform 8s ease;
   pointer-events: none;
@@ -376,6 +376,8 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
 .why-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(92,13,138,0.12); }
 .why-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--light); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px; transition: background 0.3s; }
 .why-card:hover .why-icon { background: var(--primary); }
+.why-icon svg { width: 30px; height: 30px; stroke: var(--primary); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s; }
+.why-card:hover .why-icon svg { stroke: var(--white); }
 .why-card h3 { font-size: 17px; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
 .why-card p { font-size: 14px; color: var(--gray); line-height: 1.7; }
 
@@ -698,6 +700,7 @@ footer ul a:hover { color: var(--gold); }
   .nav-toggle { display: flex; }
   .hero { padding-top: calc(var(--nav-h) + 40px); align-items: flex-start; padding-bottom: 60px; }
   .hero-content { padding-top: 20px; }
+  .hero-badge { font-size: 11px; padding: 5px 14px; }
   .hero h1 { font-size: 36px; }
   .search-bar { flex-direction: column; border-radius: 20px; }
   .search-field { border-right: none; border-bottom: 1px solid var(--light-gray); min-height: 56px; }
