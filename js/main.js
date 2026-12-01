@@ -352,7 +352,7 @@ function selectMonth(i) {
   selectedMonth = i;
   renderDateDropdown();
   const dateValue = document.getElementById('date-display');
-  if (dateValue) dateValue.textContent = `${months[i]} ${selectedYear}`;
+  if (dateValue) { dateValue.textContent = `${months[i]} ${selectedYear}`; dateValue.classList.add('selected'); }
   document.getElementById('date-dropdown')?.classList.remove('active');
 }
 
@@ -398,7 +398,7 @@ function changeCount(type, dir) {
 function applyTravelers() {
   const val = `${adults} Adult${adults !== 1 ? 's' : ''}${children > 0 ? `, ${children} Child${children !== 1 ? 'ren' : ''}` : ''}`;
   const el = document.getElementById('travelers-display');
-  if (el) el.textContent = val;
+  if (el) { el.textContent = val; el.classList.add('selected'); }
   document.getElementById('travelers-dropdown')?.classList.remove('active');
 }
 
