@@ -13,8 +13,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <style>
     .search-results-hero {
-      background: linear-gradient(135deg, var(--navy), var(--purple));
-      padding: 110px 40px 40px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--purple) 100%);
+      padding: 110px 40px 44px;
+      text-align: center;
+    }
+
+    .search-hero-headline {
+      color: #fff;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .search-hero-sub {
+      color: rgba(255,255,255,0.75);
+      font-size: 15px;
+      margin-bottom: 24px;
     }
 
     .search-results-bar {
@@ -27,6 +41,29 @@
       box-shadow: 0 10px 40px rgba(0,0,0,0.2);
       max-width: 820px;
       margin: 0 auto;
+    }
+
+    @media (max-width: 700px) {
+      .search-results-hero { padding: 100px 16px 28px; }
+      .search-hero-headline { font-size: 22px; }
+      .search-results-bar {
+        flex-wrap: wrap;
+        border-radius: 20px;
+        padding: 16px;
+        gap: 12px;
+      }
+      .search-results-bar .search-field {
+        width: 100%;
+        border-right: none !important;
+        border-bottom: 1px solid var(--light-gray);
+        padding-bottom: 12px;
+      }
+      .search-results-bar .search-field:last-of-type { border-bottom: none; }
+      .search-results-bar .search-btn {
+        width: 100%;
+        border-radius: 50px;
+        justify-content: center;
+      }
     }
 
     .results-meta {
@@ -386,12 +423,14 @@
 
     <!-- Compact Search Bar at Top -->
     <div class="search-results-hero">
+      <p class="search-hero-headline">Find Your Perfect Trip</p>
+      <p class="search-hero-sub">Flights, tours &amp; packages — tailored for you</p>
       <div class="search-results-bar" role="search">
         <div class="search-field" style="position:relative">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
           <div class="search-field-inner">
             <label for="dest-input-sr">Where to?</label>
-            <input type="text" id="dest-input-sr" class="dest-input" placeholder="Enter destination" aria-label="Destination" autocomplete="off">
+            <input type="text" id="dest-input-sr" class="dest-input" placeholder="Destination" aria-label="Destination" autocomplete="off">
           </div>
           <div class="dest-dropdown" role="listbox" aria-label="Destination suggestions"></div>
         </div>
