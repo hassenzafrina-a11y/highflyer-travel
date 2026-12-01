@@ -184,6 +184,7 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
   font-size: 15px; font-weight: 500; color: var(--gray);
   border: none; outline: none; background: none;
   font-family: 'Poppins',sans-serif; width: 100%; cursor: pointer;
+  text-align: left;
 }
 .search-field input::placeholder { color: var(--gray); font-weight: 500; }
 .search-field .search-value.selected { color: var(--dark); font-weight: 600; }
