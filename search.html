@@ -643,7 +643,7 @@
         price: 799,
         rating: 4.8,
         reviews: 176,
-        image: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?w=500&q=80',
+        image: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?w=500&q=80',
         description: 'Cultural Triangle, scenic hill country train, Yala safari, and golden beaches on the south coast.',
         highlights: ['10 Days', 'Hotel Included', 'Yala Safari', 'Private Guide'],
         badge: 'Local Pick'
@@ -1024,6 +1024,13 @@
 
       const destInput = document.querySelector('.dest-input');
       if (destInput && currentQuery) destInput.value = currentQuery;
+
+      // Reset sliders to max on every load — browsers can restore prior
+      // slider positions via form state cache, firing oninput with the
+      // cached minimum value and incorrectly filtering out all results.
+      const sliders = document.querySelectorAll('.duration-slider');
+      if (sliders[0]) { sliders[0].value = 21; maxDays = 21; }
+      if (sliders[1]) { sliders[1].value = 5000; maxBudget = 5000; }
 
       document.getElementById('count-all').textContent = allTours.length;
       applyFilters();
