@@ -244,6 +244,7 @@
                   <option value="inbound">Inbound Sri Lanka</option>
                   <option value="group">Group Travel</option>
                   <option value="corporate">Corporate Travel</option>
+                  <option value="deals">Offers & Deals</option>
                   <option value="other">Other</option>
                 </select>
               </div>
@@ -409,7 +410,7 @@
     // Pre-fill from "Claim Deal" button in deals strip
     if (params.get('ref') === 'deal') {
       const typeField = document.getElementById('enquiry-type');
-      if (typeField) typeField.value = 'other';
+      if (typeField) typeField.value = 'deals';
       const msgField = document.getElementById('message');
       if (msgField) msgField.value = "Hi, I'd like to claim one of the December deals (Bali packages from $850, Maldives New Year escapes, or Sri Lanka tours with free airport transfer). Please let me know availability and pricing.";
     }
