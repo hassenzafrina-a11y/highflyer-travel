@@ -375,6 +375,8 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
 .pkg-footer-top { display: flex; align-items: center; justify-content: space-between; }
 .btn-pkg-cta { display: block; text-align: center; background: var(--primary); color: #fff; padding: 11px 20px; border-radius: 50px; font-weight: 700; font-size: 14px; text-decoration: none; transition: background 0.2s, transform 0.15s; }
 .btn-pkg-cta:hover { background: #4a0a7a; transform: translateY(-1px); }
+.pkg-urgency { font-size: 12px; font-weight: 600; color: #c0392b; text-align: center; letter-spacing: 0.02em; }
+.pkg-urgency::before { content: "🔥 "; }
 .pkg-price { font-size: 22px; font-weight: 800; color: var(--primary); }
 .pkg-price span { font-size: 13px; color: var(--gray); font-weight: 500; }
 .pkg-rating { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--dark); }
