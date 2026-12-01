@@ -6,7 +6,7 @@ const seedPosts = [
     slug: 'hidden-gems-southeast-asia',
     category: 'Destinations',
     tags: ['Southeast Asia', 'Adventure', 'Budget'],
-    image: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=800&q=80',
     excerpt: 'Beyond the tourist trail lies a world of breathtaking landscapes, ancient temples, and untouched beaches waiting to be discovered.',
     content: `<h2>Beyond the Beaten Path</h2>
 <p>Southeast Asia is one of the world's most diverse travel destinations — and most travelers barely scratch the surface. While Bali, Bangkok, and Singapore draw millions, there are dozens of extraordinary places waiting just off the beaten path.</p>
@@ -27,7 +27,7 @@ const seedPosts = [
     slug: 'sri-lanka-10-days-itinerary',
     category: 'Sri Lanka',
     tags: ['Sri Lanka', 'Itinerary', 'Culture'],
-    image: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1612862862126-865765df2ded?w=800&q=80',
     excerpt: 'From ancient cities and misty highlands to wildlife safaris and golden beaches — here\'s how to make the most of 10 days in the Pearl of the Indian Ocean.',
     content: `<h2>The Pearl of the Indian Ocean</h2>
 <p>Sri Lanka packs an extraordinary variety of experiences into a relatively compact island. Ten days is enough to taste its magic — but you'll leave wanting more.</p>
@@ -91,13 +91,14 @@ const seedPosts = [
 ];
 
 function initBlogData() {
-  if (!localStorage.getItem('hf_posts')) {
-    localStorage.setItem('hf_posts', JSON.stringify(seedPosts));
+  if (!localStorage.getItem('hf_posts_v2')) {
+    localStorage.removeItem('hf_posts');
+    localStorage.setItem('hf_posts_v2', JSON.stringify(seedPosts));
   }
 }
 
 function getPosts() {
-  return JSON.parse(localStorage.getItem('hf_posts') || '[]');
+  return JSON.parse(localStorage.getItem('hf_posts_v2') || '[]');
 }
 
 function formatDate(dateStr) {
