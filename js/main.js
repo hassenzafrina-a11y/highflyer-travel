@@ -450,7 +450,7 @@ function loadHomeBlogPosts() {
   const container = document.querySelector('.home-blog-grid');
   if (!container) return;
 
-  const posts = JSON.parse(localStorage.getItem('hf_posts') || '[]')
+  const posts = JSON.parse(localStorage.getItem('hf_posts_v2') || localStorage.getItem('hf_posts') || '[]')
     .filter(p => p.published)
     .slice(0, 3);
 
