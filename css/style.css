@@ -371,7 +371,10 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
 .package-card-body p { font-size: 13px; color: var(--gray); line-height: 1.6; margin-bottom: 14px; flex: 1; }
 .package-highlights { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
 .pkg-tag { font-size: 11px; font-weight: 600; color: var(--primary); background: var(--light); padding: 4px 10px; border-radius: 50px; }
-.package-card-footer { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-top: 1px solid var(--light-gray); background: var(--light); }
+.package-card-footer { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; border-top: 1px solid var(--light-gray); background: var(--light); }
+.pkg-footer-top { display: flex; align-items: center; justify-content: space-between; }
+.btn-pkg-cta { display: block; text-align: center; background: var(--primary); color: #fff; padding: 11px 20px; border-radius: 50px; font-weight: 700; font-size: 14px; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+.btn-pkg-cta:hover { background: #4a0a7a; transform: translateY(-1px); }
 .pkg-price { font-size: 22px; font-weight: 800; color: var(--primary); }
 .pkg-price span { font-size: 13px; color: var(--gray); font-weight: 500; }
 .pkg-rating { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--dark); }
