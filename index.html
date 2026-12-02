@@ -39,7 +39,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=24">
+  <link rel="stylesheet" href="css/style.css?v=25">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 </head>
 <body>
@@ -509,6 +509,40 @@
       </div>
     </section>
 
+    <!-- ─── FAQ ─── -->
+    <section aria-labelledby="faq-heading">
+      <div class="faq-section animate-in">
+        <div class="section-header" style="text-align:center;margin-bottom:48px">
+          <span class="section-label">Got Questions?</span>
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Do the package prices include flights? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Our package prices cover accommodation, transfers, and listed inclusions — flights are excluded so you can book the best fares from your departure city. We're happy to quote you a combined price with flights if you prefer a fully inclusive package.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Can I customise a package to suit my dates or budget? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Absolutely. Every itinerary we offer can be adjusted — different hotels, extra nights, added excursions, or a tighter budget. Just get in touch and tell us what you have in mind and we'll put together a tailored quote at no extra cost.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">How do I pay and is my booking secure? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>We accept bank transfers and card payments. As an IATA-accredited agency, your booking is backed by industry-standard protections. We'll send you a full confirmation and receipt once your deposit is received.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">What happens if I need to cancel or change my trip? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Cancellation and amendment policies vary by airline and hotel, but we'll always walk you through the options before you book. We work hard to find the most flexible terms for our clients and will support you through any changes.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">How quickly will I get a response after contacting you? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>We respond to all enquiries within a few hours during business hours (Mon–Sat, 9AM–6PM). For urgent matters you can also reach us directly on WhatsApp and we'll get back to you as quickly as possible.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Do you handle visa arrangements? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>We provide full guidance on visa requirements for your destination and can advise on the application process. While we don't submit applications on your behalf, we'll make sure you know exactly what's needed and when to apply.</p></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ─── CTA ─── -->
     <section style="padding:40px 40px 80px;max-width:1200px;margin:0 auto">
       <div class="cta-banner animate-in">
@@ -577,6 +611,20 @@
   <script src="js/main.js?v=13"></script>
   <script src="js/blog.js?v=3"></script>
   <script>
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
     document.addEventListener('DOMContentLoaded', () => {
       initSearch();
       initBlogData();
