@@ -39,7 +39,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=26">
+  <link rel="stylesheet" href="css/style.css?v=27">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 </head>
 <body>
@@ -509,6 +509,24 @@
       </div>
     </section>
 
+    <!-- ─── EMAIL CAPTURE ─── -->
+    <section style="background:var(--primary);padding:64px 40px">
+      <div class="animate-in" style="max-width:560px;margin:0 auto;text-align:center">
+        <span class="section-label" style="background:rgba(255,255,255,0.15);color:#fff">Travel Inspiration</span>
+        <h2 style="color:#fff;margin:16px 0 10px;font-size:clamp(22px,4vw,32px)">Get Exclusive Deals in Your Inbox</h2>
+        <p style="color:rgba(255,255,255,0.8);margin-bottom:28px;font-size:15px">Early-bird offers, hidden gems and travel tips — delivered straight to you. No spam, unsubscribe anytime.</p>
+        <form id="email-capture-form" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <input type="email" name="email" placeholder="Your email address" required
+            style="flex:1;min-width:220px;padding:14px 18px;border-radius:50px;border:none;font-size:15px;outline:none">
+          <button type="submit" id="email-capture-btn"
+            style="background:var(--gold);color:var(--dark);font-weight:700;font-size:14px;padding:14px 28px;border-radius:50px;border:none;cursor:pointer;white-space:nowrap;transition:opacity 0.2s">
+            Subscribe →
+          </button>
+        </form>
+        <p id="email-capture-msg" style="display:none;color:#fff;margin-top:16px;font-weight:600">✅ You're in! Watch your inbox for exclusive deals.</p>
+      </div>
+    </section>
+
     <!-- ─── FAQ ─── -->
     <section aria-labelledby="faq-heading">
       <div class="faq-section animate-in">
@@ -625,6 +643,30 @@
         }
       });
     });
+    document.getElementById('email-capture-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('email-capture-btn');
+      btn.textContent = 'Subscribing...';
+      btn.disabled = true;
+      try {
+        const res = await fetch('https://formspree.io/f/xjywneov', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(e.target)
+        });
+        if (res.ok) {
+          e.target.style.display = 'none';
+          document.getElementById('email-capture-msg').style.display = 'block';
+        } else {
+          btn.textContent = 'Subscribe →';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Subscribe →';
+        btn.disabled = false;
+      }
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
       initSearch();
       initBlogData();

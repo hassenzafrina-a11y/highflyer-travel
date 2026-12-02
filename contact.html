@@ -40,7 +40,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=26">
+  <link rel="stylesheet" href="css/style.css?v=27">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <style>
     .contact-social-links {
@@ -428,12 +428,11 @@
       if (msgField) msgField.value = `Hi, I'm interested in the "${tour.replace(/\+/g, ' ')}" package${priceText}. Please send me more details and a quote.`;
     }
 
-    function submitForm(e) {
+    async function submitForm(e) {
       e.preventDefault();
       const form = document.getElementById('contact-form');
       const btn = document.getElementById('submit-btn');
 
-      // Basic validation
       const required = form.querySelectorAll('[required]');
       let valid = true;
       required.forEach(field => {
@@ -449,11 +448,25 @@
       btn.textContent = 'Sending...';
       btn.disabled = true;
 
-      // Simulate submission
-      setTimeout(() => {
-        document.getElementById('form-area').style.display = 'none';
-        document.getElementById('form-success').style.display = 'block';
-      }, 1200);
+      try {
+        const res = await fetch('https://formspree.io/f/xbgonayn', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+        if (res.ok) {
+          document.getElementById('form-area').style.display = 'none';
+          document.getElementById('form-success').style.display = 'block';
+        } else {
+          btn.textContent = 'Send Message ✈';
+          btn.disabled = false;
+          alert('Something went wrong. Please try again or contact us on WhatsApp.');
+        }
+      } catch {
+        btn.textContent = 'Send Message ✈';
+        btn.disabled = false;
+        alert('Something went wrong. Please try again or contact us on WhatsApp.');
+      }
     }
   </script>
 </body>
