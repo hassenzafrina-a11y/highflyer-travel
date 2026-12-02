@@ -726,7 +726,7 @@ footer ul a:hover { color: var(--gold); }
   .nav-toggle { display: flex; }
   .hero { padding-top: calc(var(--nav-h) + 40px); align-items: flex-start; padding-bottom: 60px; }
   .hero-content { padding-top: 20px; }
-  .hero-badge { font-size: 11px; padding: 5px 14px; }
+  .hero-badge { font-size: 10px; padding: 5px 12px; white-space: nowrap; }
   .hero h1 { font-size: 36px; }
   .search-bar { flex-direction: column; border-radius: 20px; }
   .search-field { border-right: none; border-bottom: 1px solid var(--light-gray); min-height: 56px; }
