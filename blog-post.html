@@ -481,13 +481,13 @@
       const recentContainer = document.getElementById('sidebar-recent-posts');
       const recent = posts.filter(p => p.published && p.id !== post.id).slice(0, 4);
       recentContainer.innerHTML = recent.map(p => `
-        <div class="sidebar-recent-post" onclick="window.location.href='blog-post.html?id=${p.id}'">
+        <a class="sidebar-recent-post" href="blog-${p.slug}.html" style="text-decoration:none;color:inherit">
           <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=120&q=60'}" alt="${p.imageAlt || p.title}" loading="lazy">
           <div>
             <div class="sidebar-recent-post-title">${p.title}</div>
             <div class="sidebar-recent-post-date">${formatDate(p.date)}</div>
           </div>
-        </div>
+        </a>
       `).join('') || '<p style="font-size:13px;color:var(--gray)">No other posts yet.</p>';
 
       // Related posts
@@ -497,7 +497,7 @@
         document.querySelector('section[aria-labelledby="related-heading"]').style.display = 'none';
       } else {
         relatedGrid.innerHTML = related.map(p => `
-          <div class="blog-card" onclick="window.location.href='blog-post.html?id=${p.id}'">
+          <a class="blog-card" href="blog-${p.slug}.html" style="text-decoration:none;color:inherit">
             <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80'}" alt="${p.imageAlt || p.title}" loading="lazy">
             <div class="blog-card-body">
               <div class="blog-meta">
@@ -511,7 +511,7 @@
               <span style="font-size:13px;color:var(--gray)">By ${p.author}</span>
               <span class="read-more">Read More →</span>
             </div>
-          </div>
+          </a>
         `).join('');
       }
     });

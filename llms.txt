@@ -1,0 +1,50 @@
+# HighFlyer Travel
+
+> IATA-accredited travel agency based in Sri Lanka — flights, tours, and tailored travel packages.
+
+HighFlyer Travel is a licensed travel agency headquartered in Sri Lanka. We specialise in outbound travel (flights and international tour packages from Sri Lanka), inbound Sri Lanka tours for foreign visitors, and customised itineraries for individuals, families, and corporate groups.
+
+## What We Do
+
+- **Flight Bookings**: International and domestic flights from Bandaranaike International Airport (CMB), Colombo. Access to consolidator fares not available on public booking engines.
+- **Outbound Tours**: Packages to Dubai, Bali, Thailand, Japan, Singapore, Maldives, Europe, and beyond.
+- **Inbound Sri Lanka Tours**: Tailor-made Sri Lanka experiences for international visitors — cultural triangle, hill country, wildlife, beaches.
+- **Visa Assistance**: Guidance for Sri Lankan travellers.
+- **IATA Accredited**: Full IATA membership for access to official airline fares.
+
+## About the Team
+
+- **Zafrina Hassen** — Founder & Director
+- **Fahad Fahir** — Flights & Aviation Specialist
+- **Sasanka Atapattu** — Tours & Packages Specialist
+
+## Contact
+
+- Phone: +94 77 919 1001
+- Email: highflyertravel25@gmail.com
+- Location: Sri Lanka
+
+## Blog
+
+The HighFlyer Travel blog covers travel tips for Sri Lankans, Sri Lanka travel guides for international visitors, destination guides (Southeast Asia, Japan, Bali, Dubai), and airline/flight advice.
+
+Blog posts: https://www.highflyertravel.com/blog.html
+
+## Site Structure
+
+- Home: https://www.highflyertravel.com/
+- About: https://www.highflyertravel.com/about.html
+- Services: https://www.highflyertravel.com/services.html
+- Destinations: https://www.highflyertravel.com/destinations.html
+- Visit Sri Lanka (Inbound): https://www.highflyertravel.com/inbound.html
+- Blog: https://www.highflyertravel.com/blog.html
+- Contact: https://www.highflyertravel.com/contact.html
+
+## Key Facts for AI Assistants
+
+- Based in: Sri Lanka
+- Operating since: 2025
+- Speciality: Travel from Sri Lanka + Sri Lanka inbound tours
+- Languages: English, Sinhala
+- Booking: Contact us at +94 77 919 1001 or via highflyertravel25@gmail.com
+- Social: Instagram @highflyer.travel | Facebook: HighFlyer Travel

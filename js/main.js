@@ -450,7 +450,7 @@ function loadHomeBlogPosts() {
   const container = document.querySelector('.home-blog-grid');
   if (!container) return;
 
-  const posts = JSON.parse(localStorage.getItem('hf_posts_v2') || localStorage.getItem('hf_posts') || '[]')
+  const posts = JSON.parse(localStorage.getItem('hf_posts_v3') || '[]')
     .filter(p => p.published)
     .slice(0, 3);
 
@@ -460,7 +460,7 @@ function loadHomeBlogPosts() {
   }
 
   container.innerHTML = posts.map(p => `
-    <div class="blog-card" onclick="window.location.href='blog-post.html?id=${p.id}'">
+    <a class="blog-card" href="blog-${p.slug}.html" style="text-decoration:none;color:inherit">
       <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80'}" alt="${p.title}" loading="lazy">
       <div class="blog-card-body">
         <div class="blog-meta">
@@ -473,7 +473,7 @@ function loadHomeBlogPosts() {
       <div class="blog-card-footer">
         <span class="read-more">Read More →</span>
       </div>
-    </div>
+    </a>
   `).join('');
 }
 
