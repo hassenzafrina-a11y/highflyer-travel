@@ -9,6 +9,17 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.highflyertravel.com/outbound-tours.html">
 
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Outbound Tour Packages | HighFlyer Travel">
+  <meta property="og:description" content="Browse beach getaways, cultural tours, honeymoon packages, luxury escapes and adventure trips from Sri Lanka to the world.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80">
+  <meta property="og:url" content="https://www.highflyertravel.com/outbound-tours.html">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Outbound Tour Packages | HighFlyer Travel">
+  <meta name="twitter:description" content="Browse beach getaways, cultural tours, honeymoon packages, luxury escapes and adventure trips from Sri Lanka.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80">
+
   <link rel="stylesheet" href="css/style.css?v=31">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <style>
@@ -22,7 +33,7 @@
       flex-wrap: wrap;
       gap: 16px;
     }
-    .results-meta h1 { font-size: 26px; font-weight: 800; color: var(--navy); }
+    .results-meta h2 { font-size: 26px; font-weight: 800; color: var(--navy); }
     .results-count { font-size: 14px; color: var(--gray); margin-top: 4px; }
     .results-sort { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--gray); }
     .results-sort select { padding: 8px 14px; border: 2px solid var(--light-gray); border-radius: 8px; font-family: inherit; font-size: 14px; outline: none; cursor: pointer; }
@@ -104,7 +115,7 @@
 
     <div class="results-meta">
       <div>
-        <h1>All Tour Packages</h1>
+        <h2>All Tour Packages</h2>
         <p class="results-count" id="results-count"></p>
       </div>
       <div class="results-sort">
@@ -169,6 +180,18 @@
 
     </div>
 
+    <section>
+      <div class="cta-banner animate-in">
+        <h2>Can't Find What You're Looking For?</h2>
+        <p>We build fully custom holiday packages to any destination. Tell us where you want to go and we'll make it happen.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+          <a href="contact.html" class="btn btn-gold">Request a Custom Package</a>
+          <a href="https://wa.me/94779191001" target="_blank" rel="noopener noreferrer" class="btn btn-white-outline">💬 WhatsApp Us</a>
+          <a href="tel:+94779191001" class="btn btn-white-outline">📞 Call Us</a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer role="contentinfo">
@@ -208,6 +231,10 @@
         </ul>
       </div>
     </div>
+    <div style="text-align:center;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1)">
+      <img src="assets/iata-logo.png" alt="IATA Accredited Agent" style="height:48px;width:auto;filter:brightness(0) invert(1);opacity:0.85">
+      <p style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:6px;letter-spacing:0.05em;text-transform:uppercase">IATA Accredited Agent</p>
+    </div>
     <div class="footer-bottom">
       <p>© 2026 HighFlyer Travel. All rights reserved.</p>
       <p>Simplified Travel — Sri Lanka</p>
@@ -217,18 +244,18 @@
   <script src="js/main.js?v=13"></script>
   <script>
     const tours = [
-      { title: 'Bali Bliss', destination: 'Bali', type: 'Beach & Relaxation', nights: 4, price: 189000, rating: 4.9, badge: 'Popular', image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80', description: 'Rice terraces, ancient temples, surf beaches and vibrant nightlife. Includes Ubud, Seminyak and Tanah Lot.', highlights: ['5D / 4N', '4★ Hotel', 'Private Guide', 'Transfers'] },
-      { title: 'Maldives Honeymoon Escape', destination: 'Maldives', type: 'Honeymoon', nights: 4, price: 289000, rating: 5.0, badge: 'Top Seller', image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80', description: 'Overwater villas, crystal lagoons and private beach dinners. The most romantic destination on earth.', highlights: ['5D / 4N', 'Overwater Villa', 'Speedboat Transfer', 'Breakfast & Dinner'] },
-      { title: 'Dubai Luxury Experience', destination: 'Dubai', type: 'Luxury', nights: 4, price: 229000, rating: 4.8, badge: 'Luxury', image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80', description: 'Burj Khalifa, desert safaris, world-class shopping and 5-star stays. Dubai is dazzling.', highlights: ['5D / 4N', '5★ Hotel', 'Desert Safari', 'City Tour'] },
-      { title: 'Bangkok Explorer', destination: 'Bangkok', type: 'Cultural', nights: 4, price: 149000, rating: 4.8, badge: null, image: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&q=80', description: 'Golden temples, floating markets, street food heaven and rooftop bars. Bangkok is endlessly exciting.', highlights: ['5D / 4N', '4★ Hotel', 'Airport Transfers', 'Temple Tour'] },
-      { title: 'Phuket Paradise', destination: 'Phuket', type: 'Beach & Relaxation', nights: 5, price: 169000, rating: 4.8, badge: 'Trending', image: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80', description: 'White sand beaches, turquoise waters, island hopping and fresh seafood. Thailand\'s ultimate beach escape.', highlights: ['6D / 5N', 'Beachfront Resort', 'Island Hopping', 'Transfers'] },
-      { title: 'Japan Discovery', destination: 'Japan', type: 'Cultural', nights: 7, price: 349000, rating: 4.9, badge: 'Top Seller', image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&q=80', description: 'Tokyo\'s neon lights, Kyoto\'s ancient temples, Osaka\'s street food and Mount Fuji\'s majesty.', highlights: ['8D / 7N', '4★ Hotels', 'JR Pass', 'Guided Tours'] },
-      { title: 'Singapore City Escape', destination: 'Singapore', type: 'Cultural', nights: 3, price: 159000, rating: 4.7, badge: null, image: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80', description: 'Gardens by the Bay, Sentosa Island, Universal Studios and Michelin-starred hawker food.', highlights: ['4D / 3N', '4★ Hotel', 'Airport Transfers', 'Gardens Tour'] },
-      { title: 'Paris Romance', destination: 'Paris', type: 'Honeymoon', nights: 7, price: 399000, rating: 4.8, badge: 'Romantic', image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80', description: 'The Eiffel Tower, Seine river cruises, Louvre galleries and Michelin-starred dining.', highlights: ['8D / 7N', 'Boutique Hotel', 'Seine Cruise', 'Louvre Entry'] },
-      { title: 'Vietnam Heritage Tour', destination: 'Vietnam', type: 'Adventure', nights: 6, price: 199000, rating: 4.8, badge: 'Trending', image: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80', description: 'Ha Long Bay cruises, Hoi An lantern streets, Hanoi\'s Old Quarter and the Mekong Delta.', highlights: ['7D / 6N', '4★ Hotels', 'Ha Long Cruise', 'Local Guides'] },
-      { title: 'Santorini Sunset', destination: 'Santorini', type: 'Luxury', nights: 6, price: 429000, rating: 5.0, badge: 'Luxury', image: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80', description: 'Caldera-view infinity pools, volcanic beaches, exquisite Greek cuisine and legendary Oia sunsets.', highlights: ['7D / 6N', 'Cave Suite', 'Wine Tasting', 'Caldera Cruise'] },
-      { title: 'Malaysia Discovery', destination: 'Malaysia', type: 'Adventure', nights: 4, price: 139000, rating: 4.6, badge: null, image: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80', description: 'Twin Towers, rainforest treetop walks, Penang street art and Cameron Highlands tea estates.', highlights: ['5D / 4N', '4★ Hotel', 'Airport Transfers', 'City Tour'] },
-      { title: 'Azerbaijan Adventure', destination: 'Azerbaijan', type: 'Adventure', nights: 5, price: 279000, rating: 4.7, badge: 'Trending', image: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?w=600&q=80', description: 'Baku\'s futuristic skyline, ancient fire temples, mud volcanoes and the Caucasus mountains.', highlights: ['6D / 5N', '4★ Hotel', 'Fire Temple Visit', 'Mountain Day Trip'] },
+      { title: 'Bali Bliss', destination: 'Bali', type: 'Beach & Relaxation', nights: 4, price: 189000, rating: 4.9, badge: 'Popular', image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80', imageAlt: 'Balinese temple reflected in a still mountain lake at dawn', description: 'Rice terraces, ancient temples, surf beaches and vibrant nightlife. Includes Ubud, Seminyak and Tanah Lot.', highlights: ['5D / 4N', '4★ Hotel', 'Private Guide', 'Transfers'] },
+      { title: 'Maldives Honeymoon Escape', destination: 'Maldives', type: 'Honeymoon', nights: 4, price: 289000, rating: 5.0, badge: 'Top Seller', image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80', imageAlt: 'Aerial view of Maldives overwater bungalows on a turquoise lagoon', description: 'Overwater villas, crystal lagoons and private beach dinners. The most romantic destination on earth.', highlights: ['5D / 4N', 'Overwater Villa', 'Speedboat Transfer', 'Breakfast & Dinner'] },
+      { title: 'Dubai Luxury Experience', destination: 'Dubai', type: 'Luxury', nights: 4, price: 229000, rating: 4.8, badge: 'Luxury', image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80', imageAlt: 'Dubai skyline with Burj Khalifa at sunrise viewed from above', description: 'Burj Khalifa, desert safaris, world-class shopping and 5-star stays. Dubai is dazzling.', highlights: ['5D / 4N', '5★ Hotel', 'Desert Safari', 'City Tour'] },
+      { title: 'Bangkok Explorer', destination: 'Bangkok', type: 'Cultural', nights: 4, price: 149000, rating: 4.8, badge: null, image: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&q=80', imageAlt: 'Bangkok Chinatown street at night with neon signs and tuk-tuks', description: 'Golden temples, floating markets, street food heaven and rooftop bars. Bangkok is endlessly exciting.', highlights: ['5D / 4N', '4★ Hotel', 'Airport Transfers', 'Temple Tour'] },
+      { title: 'Phuket Paradise', destination: 'Phuket', type: 'Beach & Relaxation', nights: 5, price: 169000, rating: 4.8, badge: 'Trending', image: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80', imageAlt: 'Thai longtail boats on a turquoise bay with limestone karst formations', description: 'White sand beaches, turquoise waters, island hopping and fresh seafood. Thailand\'s ultimate beach escape.', highlights: ['6D / 5N', 'Beachfront Resort', 'Island Hopping', 'Transfers'] },
+      { title: 'Japan Discovery', destination: 'Japan', type: 'Cultural', nights: 7, price: 349000, rating: 4.9, badge: 'Top Seller', image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&q=80', imageAlt: 'Kyoto pagoda at dusk surrounded by autumn foliage and mountains', description: 'Tokyo\'s neon lights, Kyoto\'s ancient temples, Osaka\'s street food and Mount Fuji\'s majesty.', highlights: ['8D / 7N', '4★ Hotels', 'JR Pass', 'Guided Tours'] },
+      { title: 'Singapore City Escape', destination: 'Singapore', type: 'Cultural', nights: 3, price: 159000, rating: 4.7, badge: null, image: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80', imageAlt: 'Aerial view of Marina Bay Sands and ArtScience Museum, Singapore', description: 'Gardens by the Bay, Sentosa Island, Universal Studios and Michelin-starred hawker food.', highlights: ['4D / 3N', '4★ Hotel', 'Airport Transfers', 'Gardens Tour'] },
+      { title: 'Paris Romance', destination: 'Paris', type: 'Honeymoon', nights: 7, price: 399000, rating: 4.8, badge: 'Romantic', image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80', imageAlt: 'Eiffel Tower reflected in the Seine River at dusk, Paris', description: 'The Eiffel Tower, Seine river cruises, Louvre galleries and Michelin-starred dining.', highlights: ['8D / 7N', 'Boutique Hotel', 'Seine Cruise', 'Louvre Entry'] },
+      { title: 'Vietnam Heritage Tour', destination: 'Vietnam', type: 'Adventure', nights: 6, price: 199000, rating: 4.8, badge: 'Trending', image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=600&q=80', imageAlt: 'Ho Chi Minh City skyline with Bitexco Financial Tower at sunset', description: 'Ha Long Bay cruises, Hoi An lantern streets, Hanoi\'s Old Quarter and the Mekong Delta.', highlights: ['7D / 6N', '4★ Hotels', 'Ha Long Cruise', 'Local Guides'] },
+      { title: 'Santorini Sunset', destination: 'Santorini', type: 'Luxury', nights: 6, price: 429000, rating: 5.0, badge: 'Luxury', image: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80', imageAlt: 'Whitewashed Cycladic buildings and blue-domed church in Oia, Santorini at dusk', description: 'Caldera-view infinity pools, volcanic beaches, exquisite Greek cuisine and legendary Oia sunsets.', highlights: ['7D / 6N', 'Cave Suite', 'Wine Tasting', 'Caldera Cruise'] },
+      { title: 'Malaysia Discovery', destination: 'Malaysia', type: 'Adventure', nights: 4, price: 139000, rating: 4.6, badge: null, image: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80', imageAlt: 'Petronas Twin Towers illuminated at night against the Kuala Lumpur skyline', description: 'Twin Towers, rainforest treetop walks, Penang street art and Cameron Highlands tea estates.', highlights: ['5D / 4N', '4★ Hotel', 'Airport Transfers', 'City Tour'] },
+      { title: 'Azerbaijan Adventure', destination: 'Azerbaijan', type: 'Adventure', nights: 5, price: 279000, rating: 4.7, badge: 'Trending', image: 'https://images.unsplash.com/photo-1596306499398-8d88944a5ec4?w=600&q=80', imageAlt: 'Baku Flame Towers rising above the city skyline at dusk, Azerbaijan', description: 'Baku\'s futuristic skyline, ancient fire temples, mud volcanoes and the Caucasus mountains.', highlights: ['6D / 5N', '4★ Hotel', 'Fire Temple Visit', 'Mountain Day Trip'] },
     ];
 
     let filtered = [...tours];
@@ -276,7 +303,7 @@
 
       c.innerHTML = filtered.map(t => `
         <article class="tour-card">
-          <img class="tour-card-img" src="${t.image}" alt="${t.title}" loading="lazy">
+          <img class="tour-card-img" src="${t.image}" alt="${t.imageAlt}" loading="lazy">
           <div class="tour-card-body">
             <div class="tour-card-meta">
               <span class="tour-badge tour-badge-type">${t.type}</span>
