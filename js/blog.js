@@ -7,6 +7,7 @@ const seedPosts = [
     category: 'Destinations',
     tags: ['Southeast Asia', 'Adventure', 'Budget'],
     image: 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=800&q=80',
+    imageAlt: 'Lush green rice terraces surrounded by jungle and palm trees in Southeast Asia',
     excerpt: 'Beyond the tourist trail lies a world of breathtaking landscapes, ancient temples, and untouched beaches waiting to be discovered.',
     content: `<h2>Beyond the Beaten Path</h2>
 <p>Southeast Asia is one of the world's most diverse travel destinations — and most travelers barely scratch the surface. While Bali, Bangkok, and Singapore draw millions, there are dozens of extraordinary places waiting just off the beaten path.</p>
@@ -28,6 +29,7 @@ const seedPosts = [
     category: 'Sri Lanka',
     tags: ['Sri Lanka', 'Itinerary', 'Culture'],
     image: 'https://images.unsplash.com/photo-1612862862126-865765df2ded?w=800&q=80',
+    imageAlt: 'Aerial view of Sigiriya Rock Fortress rising above the Sri Lankan jungle',
     excerpt: 'From ancient cities and misty highlands to wildlife safaris and golden beaches — here\'s how to make the most of 10 days in the Pearl of the Indian Ocean.',
     content: `<h2>The Pearl of the Indian Ocean</h2>
 <p>Sri Lanka packs an extraordinary variety of experiences into a relatively compact island. Ten days is enough to taste its magic — but you'll leave wanting more.</p>
@@ -52,6 +54,7 @@ const seedPosts = [
     category: 'Travel Tips',
     tags: ['First Time', 'Flying', 'Tips'],
     image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80',
+    imageAlt: 'Airplane wing viewed from window seat at golden hour above clouds',
     excerpt: 'Flying for the first time? Don\'t worry — with the right preparation, it\'s an experience you\'ll enjoy from the moment you step into the airport.',
     content: `<h2>Your First Flight, Made Easy</h2>
 <p>There's a first time for everything — including flying. The airport can feel overwhelming at first, but once you know what to expect, it becomes second nature.</p>
@@ -75,6 +78,7 @@ const seedPosts = [
     category: 'Destinations',
     tags: ['Japan', 'Asia', 'Culture'],
     image: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800&q=80',
+    imageAlt: 'Traditional Japanese alley with paper lanterns and wooden architecture in Kyoto',
     excerpt: 'Ancient temples, neon-lit cities, cherry blossoms, and bullet trains — Japan is unlike anywhere else on Earth.',
     content: `<h2>The Land of the Rising Sun</h2>
 <p>Japan is a country of extraordinary contrasts — ultramodern technology sits alongside thousand-year-old traditions. It's one of the most rewarding destinations in the world.</p>
@@ -128,7 +132,7 @@ function initBlogPage() {
 
     grid.innerHTML = filtered.map(p => `
       <div class="blog-card animate-in" onclick="window.location.href='blog-post.html?id=${p.id}'">
-        <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80'}" alt="${p.title}" loading="lazy">
+        <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80'}" alt="${p.imageAlt || p.title}" loading="lazy">
         <div class="blog-card-body">
           <div class="blog-meta">
             <span class="blog-category">${p.category}</span>
@@ -201,7 +205,7 @@ function initPostPage() {
     if (related.length > 0) {
       relatedGrid.innerHTML = related.map(p => `
         <div class="blog-card" onclick="window.location.href='blog-post.html?id=${p.id}'">
-          <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80'}" alt="${p.title}" loading="lazy">
+          <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80'}" alt="${p.imageAlt || p.title}" loading="lazy">
           <div class="blog-card-body">
             <div class="blog-meta">
               <span class="blog-category">${p.category}</span>

@@ -325,6 +325,19 @@
 
     </div>
 
+    <!-- CTA -->
+    <section aria-labelledby="post-cta-heading">
+      <div class="cta-banner animate-in">
+        <h2 id="post-cta-heading">Ready to Plan Your Own Adventure?</h2>
+        <p>Let HighFlyer Travel turn your travel dreams into reality — flights, tours, hotels and more.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+          <a href="contact.html" class="btn btn-gold">Get a Free Quote</a>
+          <a href="https://wa.me/94779191001" target="_blank" rel="noopener noreferrer" class="btn btn-white-outline">💬 WhatsApp Us</a>
+          <a href="tel:+94779191001" class="btn btn-white-outline">📞 Call Us</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Related Posts -->
     <section style="background:var(--light);padding:60px 40px" aria-labelledby="related-heading">
       <div class="section-header" style="margin-bottom:36px">
@@ -372,6 +385,10 @@
           <li><span>📍</span><span>Sri Lanka</span></li>
         </ul>
       </div>
+    </div>
+    <div style="text-align:center;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1)">
+      <img src="assets/iata-logo.png" alt="IATA Accredited Agent" style="height:48px;width:auto;filter:brightness(0) invert(1);opacity:0.85">
+      <p style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:6px;letter-spacing:0.05em;text-transform:uppercase">IATA Accredited Agent</p>
     </div>
     <div class="footer-bottom">
       <p>© 2026 HighFlyer Travel. All rights reserved.</p>
@@ -436,7 +453,7 @@
       // Hero
       const heroImg = document.getElementById('post-hero-img');
       heroImg.src = post.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1400&q=80';
-      heroImg.alt = post.title;
+      heroImg.alt = post.imageAlt || post.title;
       document.getElementById('post-hero-cat').textContent = post.category;
       document.getElementById('post-hero-title').textContent = post.title;
       document.getElementById('post-hero-author').textContent = post.author;
@@ -465,7 +482,7 @@
       const recent = posts.filter(p => p.published && p.id !== post.id).slice(0, 4);
       recentContainer.innerHTML = recent.map(p => `
         <div class="sidebar-recent-post" onclick="window.location.href='blog-post.html?id=${p.id}'">
-          <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=120&q=60'}" alt="${p.title}" loading="lazy">
+          <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=120&q=60'}" alt="${p.imageAlt || p.title}" loading="lazy">
           <div>
             <div class="sidebar-recent-post-title">${p.title}</div>
             <div class="sidebar-recent-post-date">${formatDate(p.date)}</div>
@@ -481,7 +498,7 @@
       } else {
         relatedGrid.innerHTML = related.map(p => `
           <div class="blog-card" onclick="window.location.href='blog-post.html?id=${p.id}'">
-            <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80'}" alt="${p.title}" loading="lazy">
+            <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80'}" alt="${p.imageAlt || p.title}" loading="lazy">
             <div class="blog-card-body">
               <div class="blog-meta">
                 <span class="blog-category">${p.category}</span>
