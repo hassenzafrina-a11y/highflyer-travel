@@ -107,6 +107,7 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
 .hero {
   min-height: 100vh;
   position: relative;
+  overflow: hidden;
   display: flex; align-items: center; justify-content: center; text-align: center;
   padding: var(--nav-h) 0 0;
   max-width: none;
