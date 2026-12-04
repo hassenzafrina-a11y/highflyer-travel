@@ -35,11 +35,11 @@
       font-family: 'Poppins', sans-serif;
       font-size: 15px; outline: none;
       margin-bottom: 14px;
-      text-align: center;
-      letter-spacing: 3px;
       transition: border-color 0.2s;
+      box-sizing: border-box;
     }
     .auth-input:focus { border-color: var(--navy); }
+    .auth-input.pw { text-align: center; letter-spacing: 3px; }
     .auth-error {
       background: #FEE2E2; color: #DC2626;
       padding: 10px; border-radius: 8px;
@@ -121,6 +121,18 @@
     }
     .token-status.has-token { background: #D1FAE5; color: #065F46; }
     .token-status.no-token { background: #FEE2E2; color: #991B1B; }
+    .user-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--gold); color: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px;
+      border: 2px solid rgba(245,166,35,0.4);
+      flex-shrink: 0;
+      cursor: default;
+    }
+    .user-avatar.lg {
+      width: 48px; height: 48px; font-size: 17px;
+    }
   </style>
 </head>
 <body style="background:#F0F2F8">
@@ -130,10 +142,11 @@
     <div class="auth-box">
       <img src="assets/logo.png" alt="HighFlyer Travel">
       <h2>Admin Access</h2>
-      <p>Enter your password to continue</p>
+      <p>Sign in to your HighFlyer dashboard</p>
       <form onsubmit="handleLogin(event)">
-        <input type="password" id="admin-password" class="auth-input" placeholder="••••••••••••" autocomplete="current-password" required>
-        <div class="auth-error" id="auth-error">Incorrect password. Please try again.</div>
+        <input type="text" id="admin-username" class="auth-input" placeholder="Username" autocomplete="username" autocapitalize="none" required>
+        <input type="password" id="admin-password" class="auth-input pw" placeholder="••••••••••••" autocomplete="current-password" required>
+        <div class="auth-error" id="auth-error">Incorrect username or password.</div>
         <button type="submit" class="btn btn-navy" style="width:100%;justify-content:center;padding:14px">Sign In</button>
       </form>
     </div>
@@ -173,6 +186,9 @@
         <div class="admin-nav-item" data-panel="settings">
           <span class="nav-icon">⚙️</span> Settings
         </div>
+        <div class="admin-nav-item" id="nav-users" data-panel="users" style="display:none">
+          <span class="nav-icon">👥</span> Users
+        </div>
         <div style="height:1px;background:rgba(255,255,255,0.1);margin:16px 24px"></div>
         <a href="index.html" style="display:flex;align-items:center;gap:12px;padding:12px 24px;color:rgba(255,255,255,0.5);font-size:14px;transition:color 0.2s" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">
           <span>🌐</span> View Website
@@ -195,7 +211,13 @@
         <h1 id="topbar-title">Dashboard</h1>
         <div style="display:flex;align-items:center;gap:16px">
           <button class="btn btn-gold" style="padding:10px 20px;font-size:13px" onclick="showPanel('new')">+ New Post</button>
-          <img src="https://i.pravatar.cc/36?img=47" alt="Admin" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="text-align:right">
+              <div id="topbar-username" style="font-size:13px;font-weight:700;color:var(--dark);line-height:1.2"></div>
+              <span id="topbar-role" style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:50px;display:inline-block;margin-top:2px"></span>
+            </div>
+            <div class="user-avatar" id="topbar-avatar">?</div>
+          </div>
         </div>
       </div>
 
@@ -405,9 +427,9 @@
             </div>
           </div>
 
-          <div class="settings-section">
-            <h3>🔐 Admin Password</h3>
-            <p>Change the password your team uses to access this admin panel. The new password takes effect immediately.</p>
+          <div class="settings-section" id="password-change-section">
+            <h3>🔐 Your Password</h3>
+            <p>Change your super admin password. This does not affect other users' passwords.</p>
             <div class="form-row">
               <div class="form-group">
                 <label for="new-password">New Password</label>
@@ -435,6 +457,55 @@
 
         </div>
 
+        <!-- ─── USERS ─── -->
+        <div class="admin-panel" id="panel-users">
+
+          <div class="settings-section">
+            <h3>👑 Super Admin</h3>
+            <p>Your account — cannot be deleted or demoted.</p>
+            <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--light);border-radius:10px;border:2px solid var(--gold)">
+              <div class="user-avatar lg" id="superadmin-avatar">Z</div>
+              <div>
+                <div style="font-weight:700;color:var(--dark);font-size:15px" id="superadmin-name">Zafrina</div>
+                <div style="font-size:12px;color:var(--gray)">Role: <strong>Super Admin</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>👥 Team Members</h3>
+            <p>Admin users can log in and manage blog posts but cannot change passwords or manage other users.</p>
+            <div id="users-list"></div>
+          </div>
+
+          <div class="settings-section">
+            <h3>➕ Create New User</h3>
+            <p>New users will have the Admin role.</p>
+            <div class="form-row" style="margin-bottom:14px">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" id="new-first-name" placeholder="e.g. Sasanka" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" id="new-last-name" placeholder="e.g. Atapattu" autocomplete="off">
+              </div>
+            </div>
+            <div class="form-row" style="margin-bottom:20px">
+              <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="new-username" placeholder="e.g. sasanka" autocomplete="off" autocapitalize="none">
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="new-user-password" placeholder="Min 8 characters" autocomplete="new-password">
+              </div>
+            </div>
+            <button class="btn btn-navy" style="padding:10px 24px" onclick="createUser()">Create User</button>
+          </div>
+
+        </div>
+
       </div>
     </div>
   </div>
@@ -457,23 +528,21 @@
 
   <script src="js/blog.js?v=3"></script>
   <script src="js/admin.js?v=3"></script>
-  <script src="js/auth.js?v=2"></script>
+  <script src="js/auth.js?v=3"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       initAdminAuth();
     });
 
-    function changePassword() {
-      const np = document.getElementById('new-password').value;
-      const cp = document.getElementById('confirm-password').value;
-      if (!np) { alert('Please enter a new password.'); return; }
-      if (np !== cp) { alert('Passwords do not match.'); return; }
-      if (np.length < 8) { alert('Password must be at least 8 characters.'); return; }
-      localStorage.setItem('hf_admin_pw_override', np);
-      showToast('Password updated. Use it next time you log in.');
-      document.getElementById('new-password').value = '';
-      document.getElementById('confirm-password').value = '';
-    }
+    // Extend showPanel to render users list when navigating to users panel
+    const _origShowPanel = typeof showPanel === 'function' ? showPanel : null;
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.admin-nav-item').forEach(item => {
+        item.addEventListener('click', () => {
+          if (item.dataset.panel === 'users') renderUsersPanel();
+        });
+      });
+    });
   </script>
 </body>
 </html>
