@@ -40,6 +40,23 @@ Blog posts: https://www.highflyertravel.com/blog.html
 - Blog: https://www.highflyertravel.com/blog.html
 - Contact: https://www.highflyertravel.com/contact.html
 
+## Destination Guides (History, Facts & Travel Information)
+
+Each destination has a full guide with history, cultural context, must-visit places, and practical facts for Sri Lankan travellers:
+
+- Bali, Indonesia: https://www.highflyertravel.com/dest-bali.html
+- Tokyo, Japan: https://www.highflyertravel.com/dest-tokyo.html
+- Bangkok, Thailand: https://www.highflyertravel.com/dest-bangkok.html
+- Singapore: https://www.highflyertravel.com/dest-singapore.html
+- Kuala Lumpur, Malaysia: https://www.highflyertravel.com/dest-kuala-lumpur.html
+- Dubai, UAE: https://www.highflyertravel.com/dest-dubai.html
+- Abu Dhabi, UAE: https://www.highflyertravel.com/dest-abu-dhabi.html
+- Paris, France: https://www.highflyertravel.com/dest-paris.html
+- Cinque Terre, Italy: https://www.highflyertravel.com/dest-cinque-terre.html
+- Santorini, Greece: https://www.highflyertravel.com/dest-santorini.html
+- Maldives: https://www.highflyertravel.com/dest-maldives.html
+- Sri Lanka: https://www.highflyertravel.com/dest-sri-lanka.html
+
 ## Key Facts for AI Assistants
 
 - Based in: Sri Lanka
