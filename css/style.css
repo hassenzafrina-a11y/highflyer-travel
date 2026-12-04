@@ -39,6 +39,7 @@ button { cursor: pointer; font-family: inherit; }
 
 .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
 section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+section:has(> .cta-banner) { padding-bottom: 0; }
 
 /* ─── TYPOGRAPHY ─── */
 h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark); line-height: 1.2; }
