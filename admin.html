@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard | HighFlyer Travel</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="css/style.css?v=31">
+  <link rel="stylesheet" href="css/style.css?v=32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <style>
     #auth-overlay {
@@ -226,33 +226,44 @@
         <!-- ─── DASHBOARD ─── -->
         <div class="admin-panel active" id="panel-dashboard">
 
+          <!-- Welcome banner -->
+          <div class="dash-welcome">
+            <div>
+              <p class="dash-greeting" id="dash-greeting">Good morning</p>
+              <h2 class="dash-name" id="dash-name">Welcome back</h2>
+              <p class="dash-date" id="dash-date"></p>
+            </div>
+            <button class="btn btn-gold" style="padding:12px 24px;font-size:14px;white-space:nowrap" onclick="showPanel('new')">✏️ Write New Post</button>
+          </div>
+
+          <!-- Stat cards -->
           <div class="admin-stats">
             <div class="admin-stat-card">
-              <div class="stat-icon" style="background:#EEF2FF">✍️</div>
+              <div class="stat-icon-wrap" style="--ic:#3B4FE4;--ib:#EEF0FD">✍️</div>
               <div class="stat-body">
                 <p class="stat-label">Total Posts</p>
                 <h3 id="stat-total">0</h3>
                 <p class="stat-sub">All blog posts</p>
               </div>
             </div>
-            <div class="admin-stat-card" style="border-top-color:var(--purple)">
-              <div class="stat-icon" style="background:#F3E8FF">🌐</div>
+            <div class="admin-stat-card" style="--accent:#7C3AED">
+              <div class="stat-icon-wrap" style="--ic:#7C3AED;--ib:#F3E8FF">🌐</div>
               <div class="stat-body">
                 <p class="stat-label">Published</p>
                 <h3 id="stat-published">0</h3>
                 <p class="stat-sub">Live on site</p>
               </div>
             </div>
-            <div class="admin-stat-card" style="border-top-color:#F59E0B">
-              <div class="stat-icon" style="background:#FFFBEB">📝</div>
+            <div class="admin-stat-card" style="--accent:#D97706">
+              <div class="stat-icon-wrap" style="--ic:#D97706;--ib:#FFFBEB">📝</div>
               <div class="stat-body">
                 <p class="stat-label">Drafts</p>
                 <h3 id="stat-drafts">0</h3>
                 <p class="stat-sub">Unpublished</p>
               </div>
             </div>
-            <div class="admin-stat-card" style="border-top-color:#10B981">
-              <div class="stat-icon" style="background:#ECFDF5">🗂️</div>
+            <div class="admin-stat-card" style="--accent:#059669">
+              <div class="stat-icon-wrap" style="--ic:#059669;--ib:#ECFDF5">🗂️</div>
               <div class="stat-body">
                 <p class="stat-label">Categories</p>
                 <h3 id="stat-categories">0</h3>
@@ -261,10 +272,42 @@
             </div>
           </div>
 
-          <div style="display:block">
-            <div class="admin-panel-header">
-              <h2>Recent Posts</h2>
-              <button class="btn btn-navy" style="padding:8px 16px;font-size:13px" onclick="showPanel('posts')">View All</button>
+          <!-- Quick actions -->
+          <div class="dash-quick">
+            <div class="dash-quick-card" onclick="showPanel('new')">
+              <span class="dq-icon" style="background:#EEF0FD;color:#3B4FE4">✏️</span>
+              <div>
+                <p class="dq-title">Write a Post</p>
+                <p class="dq-sub">Create new content</p>
+              </div>
+              <span class="dq-arrow">→</span>
+            </div>
+            <div class="dash-quick-card" onclick="showPanel('posts')">
+              <span class="dq-icon" style="background:#F3E8FF;color:#7C3AED">📋</span>
+              <div>
+                <p class="dq-title">Manage Posts</p>
+                <p class="dq-sub">Edit or delete posts</p>
+              </div>
+              <span class="dq-arrow">→</span>
+            </div>
+            <div class="dash-quick-card" onclick="showPanel('settings')">
+              <span class="dq-icon" style="background:#ECFDF5;color:#059669">⚙️</span>
+              <div>
+                <p class="dq-title">Settings</p>
+                <p class="dq-sub">GitHub token & config</p>
+              </div>
+              <span class="dq-arrow">→</span>
+            </div>
+          </div>
+
+          <!-- Recent posts -->
+          <div class="dash-section">
+            <div class="dash-section-header">
+              <div>
+                <h3 class="dash-section-title">Recent Posts</h3>
+                <p class="dash-section-sub">Your latest blog content</p>
+              </div>
+              <button class="btn btn-outline-sm" onclick="showPanel('posts')">View All →</button>
             </div>
             <table class="posts-table" role="table" aria-label="Recent blog posts">
               <thead>
@@ -279,6 +322,7 @@
               <tbody id="recent-posts-body"></tbody>
             </table>
           </div>
+
         </div>
 
         <!-- ─── ALL POSTS ─── -->
@@ -544,6 +588,16 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       initAdminAuth();
+      // Welcome banner
+      const hour = new Date().getHours();
+      const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+      const el = document.getElementById('dash-greeting');
+      if (el) el.textContent = greet;
+      const dateEl = document.getElementById('dash-date');
+      if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+      const session = typeof getSession === 'function' ? getSession() : null;
+      const nameEl = document.getElementById('dash-name');
+      if (nameEl && session) nameEl.textContent = 'Welcome back, ' + (typeof getDisplayName === 'function' ? getDisplayName(session) : session.username);
     });
 
     // Extend showPanel to render users list when navigating to users panel

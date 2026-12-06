@@ -613,18 +613,42 @@ input[type="range"] { width: 100%; accent-color: var(--primary); height: 4px; ma
 .admin-topbar h1 { font-size: 20px; font-weight: 800; color: var(--dark); }
 .admin-panel { padding: 32px; display: none; }
 .admin-panel.active { display: block; }
-.admin-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-bottom: 32px; }
-.admin-stat-card { background: var(--white); border-radius: var(--radius); padding: 20px 24px; box-shadow: var(--card-shadow); border-top: 4px solid var(--primary); display: flex; align-items: center; gap: 16px; }
-.stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+/* ── Dashboard welcome banner ── */
+.dash-welcome { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: linear-gradient(135deg, var(--navy) 0%, #2d3a8c 100%); border-radius: 16px; padding: 28px 32px; margin-bottom: 24px; }
+.dash-greeting { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.65); margin-bottom: 4px; }
+.dash-name { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.dash-date { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+/* ── Stat cards ── */
+.admin-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 20px; }
+.admin-stat-card { background: var(--white); border-radius: 14px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); border-left: 4px solid var(--accent, var(--primary)); display: flex; align-items: center; gap: 14px; }
+.stat-icon-wrap { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; background: var(--ib); color: var(--ic); }
 .stat-body { flex: 1; min-width: 0; }
-.stat-label { font-size: 11px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
-.admin-stat-card h3 { font-size: 30px; font-weight: 900; color: var(--dark); margin-bottom: 2px; line-height: 1; }
-.stat-sub { font-size: 12px; color: var(--gray); font-weight: 500; }
+.stat-label { font-size: 11px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+.admin-stat-card h3 { font-size: 28px; font-weight: 900; color: var(--dark); line-height: 1.1; margin-bottom: 2px; }
+.stat-sub { font-size: 12px; color: var(--gray); }
+
+/* ── Quick actions ── */
+.dash-quick { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 24px; }
+.dash-quick-card { background: var(--white); border-radius: 14px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); display: flex; align-items: center; gap: 14px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+.dash-quick-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.dq-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.dq-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 2px; }
+.dq-sub { font-size: 12px; color: var(--gray); }
+.dq-arrow { margin-left: auto; font-size: 18px; color: var(--gray); flex-shrink: 0; }
+
+/* ── Dashboard sections ── */
+.dash-section { background: var(--white); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+.dash-section-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 16px; border-bottom: 1px solid var(--light-gray); }
+.dash-section-title { font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 2px; }
+.dash-section-sub { font-size: 12px; color: var(--gray); }
+.btn-outline-sm { background: transparent; border: 1.5px solid var(--light-gray); border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--dark); cursor: pointer; transition: border-color 0.15s; font-family: 'Poppins',sans-serif; }
+.btn-outline-sm:hover { border-color: var(--navy); color: var(--navy); }
 .stats-cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-bottom: 32px; }
 .stat-card { background: var(--white); border-radius: var(--radius); padding: 24px; box-shadow: var(--card-shadow); border-top: 4px solid var(--primary); }
 .stat-card h3 { font-size: 32px; font-weight: 900; color: var(--dark); margin-bottom: 4px; }
 .stat-card p { font-size: 13px; color: var(--gray); font-weight: 600; }
-.posts-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--card-shadow); }
+.posts-table { width: 100%; border-collapse: collapse; background: var(--white); }
 .posts-table thead { background: var(--light); }
 .posts-table th { padding: 13px 16px; text-align: left; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray); }
 .posts-table td { padding: 14px 16px; font-size: 14px; color: var(--body); border-top: 1px solid var(--light-gray); vertical-align: middle; }
