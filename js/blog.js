@@ -179,8 +179,8 @@ const seedPosts = [
     slug: 'sri-lanka-cultural-triangle-guide',
     category: 'Sri Lanka',
     tags: ['Sri Lanka', 'Sigiriya', 'Cultural Triangle', 'UNESCO'],
-    image: 'https://images.unsplash.com/photo-1612862862126-865765df2ded?w=800&q=80',
-    imageAlt: 'Aerial view of Sigiriya Rock Fortress and surrounding jungle in Sri Lanka',
+    image: 'https://images.unsplash.com/photo-1627895457805-c7bf42cb9873?w=800&q=80',
+    imageAlt: 'Sigiriya Lion Rock fortress rising from the jungle plains of Sri Lanka',
     excerpt: 'Sigiriya, Dambulla, Polonnaruwa, Anuradhapura — Sri Lanka\'s ancient heartland holds some of Asia\'s most remarkable heritage sites. Here\'s how to visit them.',
     content: `<h2>The Cultural Triangle: Sri Lanka's Ancient Heart</h2>
 <p>The Cultural Triangle is the region of central Sri Lanka containing the country's most significant ancient sites — a cluster of UNESCO World Heritage Sites that make Sri Lanka one of Asia's most remarkable historical destinations.</p>
@@ -208,8 +208,8 @@ const seedPosts = [
     slug: 'best-time-to-visit-sri-lanka',
     category: 'Destinations',
     tags: ['Sri Lanka', 'Travel Tips', 'Weather', 'When to Visit'],
-    image: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?w=800&q=80',
-    imageAlt: 'Nine Arch Bridge in Ella, Sri Lanka with blue train passing through lush green hills',
+    image: 'https://images.unsplash.com/photo-1609681980718-340e7f4b11d7?w=800&q=80',
+    imageAlt: 'Sri Lanka hill country waterfall cascading through lush green jungle landscape',
     excerpt: 'Sri Lanka is a year-round destination. With two monsoon seasons affecting different parts of the island, there\'s always somewhere beautiful and accessible — whatever month you visit.',
     content: `<h2>When Is the Best Time to Visit Sri Lanka?</h2>
 <p>The honest answer: Sri Lanka is a year-round destination. With two monsoon seasons affecting different parts of the island at different times, there's always somewhere beautiful and accessible.</p>
@@ -257,8 +257,8 @@ const seedPosts = [
     slug: 'sri-lanka-visa-eta-guide',
     category: 'Travel Tips',
     tags: ['Sri Lanka', 'Visa', 'ETA', 'Entry Requirements', 'Inbound Travel'],
-    image: 'https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=800&q=80',
-    imageAlt: 'Passport and boarding pass for international travel to Sri Lanka',
+    image: 'https://images.unsplash.com/photo-1553697388-94e804e2f0f6?w=800&q=80',
+    imageAlt: 'Two passports being held up in a city square for international travel',
     excerpt: 'Most international visitors can visit Sri Lanka with a simple online ETA. Here\'s exactly how to apply, what it costs, and what you need to know before you arrive.',
     content: `<h2>Sri Lanka Visa: What You Need to Know</h2>
 <p>Good news for most travellers: Sri Lanka offers an Electronic Travel Authorisation (ETA) that can be obtained online before you arrive — no embassy visit required. Here's the complete picture.</p>
@@ -335,8 +335,8 @@ const seedPosts = [
     slug: 'yala-national-park-guide',
     category: 'Sri Lanka',
     tags: ['Sri Lanka', 'Yala', 'Safari', 'Wildlife', 'Leopard', 'National Park'],
-    image: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=800&q=80',
-    imageAlt: 'Leopard resting on a tree branch in Yala National Park Sri Lanka',
+    image: 'https://images.unsplash.com/photo-1544985361-b420d7a77043?w=800&q=80',
+    imageAlt: 'Leopard resting in shade in Yala National Park Sri Lanka',
     excerpt: 'Yala has the highest density of leopards in the world. Here\'s everything you need to know to plan an unforgettable Sri Lanka safari — when to go, what to expect, and how to book.',
     content: `<h2>Why Yala National Park?</h2>
 <p>Yala National Park in southeastern Sri Lanka holds a remarkable record: the highest density of leopards of any national park in the world. But leopards are just the beginning — Yala is home to elephants, sloth bears, crocodiles, hundreds of bird species, and extraordinary dry-zone landscapes that feel unlike anywhere else in Sri Lanka.</p>
