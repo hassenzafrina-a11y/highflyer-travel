@@ -224,19 +224,148 @@ const seedPosts = [
     author: 'Zafrina Hassen',
     date: '2026-09-05',
     published: true
+  },
+  {
+    id: 'post-10',
+    title: 'Best Beaches in Sri Lanka: The Complete Guide',
+    slug: 'best-beaches-sri-lanka',
+    category: 'Sri Lanka',
+    tags: ['Sri Lanka', 'Beaches', 'Inbound Travel', 'South Coast', 'East Coast'],
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',
+    imageAlt: 'Turquoise water and golden sand beach in Sri Lanka with palm trees',
+    excerpt: 'From whale-watching bays to world-class surf breaks, Sri Lanka\'s beaches are among Asia\'s finest. Here\'s where to go, when to go, and what to expect at each.',
+    content: `<h2>Sri Lanka's Best Beaches</h2>
+<p>Sri Lanka packs an extraordinary variety of beaches into a small island — turquoise southern bays, deserted east coast stretches, surf-perfect point breaks, and whale-watching hotspots. Here are the beaches every inbound visitor should know.</p>
+<h3>South Coast Beaches</h3>
+<p><strong>Mirissa</strong> is the star of Sri Lanka's south coast — a crescent bay with calm swimming water, a lively beach strip, and the best blue whale watching in Asia (November–April). It's compact, beautiful, and easy to combine with Galle.</p>
+<p><strong>Unawatuna</strong> near Galle is a sheltered bay with calm, clear water — perfect for families and snorkelling. The vibrant beach strip and proximity to Galle Fort make it one of the most popular spots in the country.</p>
+<p><strong>Hikkaduwa</strong> has Sri Lanka's most established beach scene — coral reefs, surf schools, seafood restaurants, and a party vibe. Good for snorkelling and beginner surfing year-round (Oct–Apr best).</p>
+<p><strong>Tangalle</strong> is the south coast's quieter gem — wide stretches of golden sand, luxury boutique resorts, and far fewer crowds than Mirissa or Unawatuna.</p>
+<h3>East Coast Beaches</h3>
+<p><strong>Trincomalee</strong> on the northeast coast offers stunning beaches — Nilaveli and Uppuveli are long, white-sand stretches with calm water and far fewer tourists than the south. Best May–September.</p>
+<p><strong>Arugam Bay</strong> is a legendary surf destination — one of Asia's top right-hand point breaks. The laid-back village atmosphere, excellent surf from June to September, and proximity to Kumana National Park make it exceptional.</p>
+<h3>Beach Season Summary</h3>
+<p><strong>South &amp; west coast:</strong> November to April (Mirissa, Unawatuna, Hikkaduwa, Galle)<br><strong>East coast:</strong> May to September (Trincomalee, Arugam Bay)<br><strong>Year-round options:</strong> Tangalle has reasonable weather most of the year.</p>
+<p><a href="contact.html" style="color:var(--navy);font-weight:600">Contact HighFlyer Travel</a> to build a beach-focused Sri Lanka itinerary — we know exactly where to send you based on when you're visiting.`,
+    author: 'Zafrina Hassen',
+    date: '2026-12-01',
+    published: true
+  },
+  {
+    id: 'post-11',
+    title: 'Sri Lanka Visa & ETA: Complete Guide for International Visitors',
+    slug: 'sri-lanka-visa-eta-guide',
+    category: 'Travel Tips',
+    tags: ['Sri Lanka', 'Visa', 'ETA', 'Entry Requirements', 'Inbound Travel'],
+    image: 'https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=800&q=80',
+    imageAlt: 'Passport and boarding pass for international travel to Sri Lanka',
+    excerpt: 'Most international visitors can visit Sri Lanka with a simple online ETA. Here\'s exactly how to apply, what it costs, and what you need to know before you arrive.',
+    content: `<h2>Sri Lanka Visa: What You Need to Know</h2>
+<p>Good news for most travellers: Sri Lanka offers an Electronic Travel Authorisation (ETA) that can be obtained online before you arrive — no embassy visit required. Here's the complete picture.</p>
+<h3>Who Needs a Visa?</h3>
+<p>Citizens of most countries need an ETA or visa to enter Sri Lanka. The ETA is available to nationals of approximately 50 countries online, covering most Western European, North American, Australian, and East Asian passport holders.</p>
+<h3>The Sri Lanka ETA (Electronic Travel Authorisation)</h3>
+<p>The ETA is the standard entry for tourists. Key details:</p>
+<p><strong>Duration:</strong> 30 days, extendable up to 90 days after arrival at the Department of Immigration in Colombo.<br><strong>Cost:</strong> USD 20 for most nationalities (free for citizens of SAARC countries).<br><strong>Processing time:</strong> Usually within 24 hours; apply at least 48 hours before travel.<br><strong>Where to apply:</strong> Official Sri Lanka ETA portal (eta.gov.lk) — beware unofficial third-party sites that charge extra fees.</p>
+<h3>What You'll Need to Apply</h3>
+<p>• Passport valid for at least 6 months beyond your arrival date<br>• Return or onward ticket<br>• Proof of sufficient funds (bank statement)<br>• Accommodation details for your first night<br>• Credit or debit card for the USD 20 fee</p>
+<h3>On Arrival</h3>
+<p>Your approved ETA is linked to your passport electronically — you don't need to print anything, though keeping a copy is recommended. At Bandaranaike International Airport (Colombo), immigration is generally efficient for ETA holders.</p>
+<h3>Extending Your Stay</h3>
+<p>If you want to stay beyond 30 days (up to 90 days total), visit the Department of Immigration and Emigration in Battaramulla, Colombo. The process takes 1–2 days and costs approximately LKR 15,000.</p>
+<p>Planning a Sri Lanka trip? <a href="contact.html" style="color:var(--navy);font-weight:600">HighFlyer Travel</a> can help arrange your complete itinerary, airport transfers, and accommodation from day one.`,
+    author: 'Zafrina Hassen',
+    date: '2026-12-02',
+    published: true
+  },
+  {
+    id: 'post-12',
+    title: 'Ella Sri Lanka: The Complete Travel Guide',
+    slug: 'ella-sri-lanka-travel-guide',
+    category: 'Sri Lanka',
+    tags: ['Sri Lanka', 'Ella', 'Hill Country', 'Nine Arch Bridge', 'Inbound Travel'],
+    image: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?w=800&q=80',
+    imageAlt: 'Nine Arch Bridge in Ella Sri Lanka with blue train passing through lush green jungle',
+    excerpt: 'Ella is Sri Lanka\'s most loved hill-country village — famous for the Nine Arch Bridge, Little Adam\'s Peak, and tea country train rides. Here\'s your complete guide.',
+    content: `<h2>Why Everyone Falls in Love With Ella</h2>
+<p>Ella is a small village in Sri Lanka's Hill Country at around 1,000m elevation — cool, misty, and surrounded by tea estates and jungle. In the last decade it has become one of Sri Lanka's most visited destinations, and for good reason: the scenery is extraordinary, the activities are genuinely memorable, and the village has a relaxed, unhurried atmosphere unlike anywhere else on the island.</p>
+<h3>The Nine Arch Bridge</h3>
+<p>Ella's most iconic image — a 91-metre colonial-era railway viaduct built entirely of stone and brick (no steel was used due to wartime shortages). The bridge sits deep in the jungle, and watching a blue train cross it against the green backdrop is one of the great travel moments in Asia. The best viewing spot is a short walk from the main road — aim for 9am or 3pm when trains are most frequent, and check the train schedule in advance.</p>
+<h3>Little Adam's Peak</h3>
+<p>A manageable 2–3 hour return hike through tea estates to a 1,141m summit with panoramic views over the valley. The trail starts near Ella town and passes through working tea plantations. No special equipment needed — a good pair of shoes and an early start (before the cloud rolls in) is enough.</p>
+<h3>Ella Rock</h3>
+<p>A more challenging 4–5 hour hike rewarded with one of the best views in Sri Lanka. Follow the railway track from town, then ascend through forest to the rocky summit. Take a guide or use the well-documented trail maps — some sections are not well-marked.</p>
+<h3>The Kandy–Ella Train Journey</h3>
+<p>Consistently rated one of the world's great train journeys — 7 hours through mountains, waterfalls, and tea estates. Book 2nd class observation car seats (unreserved, first-come first-served) for open windows, or 1st class reserved if you want a guaranteed seat. The Kandy→Ella direction gives the best light in the afternoon.</p>
+<h3>Getting to Ella</h3>
+<p>By train from Colombo (via Kandy) — the most scenic option, 9–10 hours total.<br>By train from Kandy — 7 hours, the classic journey.<br>By car from Colombo — approximately 5–6 hours.</p>
+<p>We arrange private transfers, train tickets, and guided hikes in Ella as part of our Sri Lanka packages. <a href="contact.html" style="color:var(--navy);font-weight:600">Contact HighFlyer Travel</a> to include Ella in your itinerary.`,
+    author: 'Zafrina Hassen',
+    date: '2026-12-03',
+    published: true
+  },
+  {
+    id: 'post-13',
+    title: 'Sri Lanka Honeymoon: The Perfect Romantic Itinerary',
+    slug: 'sri-lanka-honeymoon-guide',
+    category: 'Sri Lanka',
+    tags: ['Sri Lanka', 'Honeymoon', 'Romance', 'Couples', 'Luxury Travel'],
+    image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80',
+    imageAlt: 'Romantic overwater bungalow with sunset view perfect for a Sri Lanka honeymoon',
+    excerpt: 'Sri Lanka is one of Asia\'s finest honeymoon destinations — ancient temples, misty mountains, deserted beaches, and luxury boutique hotels. Here\'s the perfect 10-day honeymoon itinerary.',
+    content: `<h2>Why Sri Lanka for Your Honeymoon?</h2>
+<p>Sri Lanka ticks every box for a honeymoon destination: dramatic landscapes, warm Indian Ocean beaches, ancient UNESCO heritage, world-class wildlife, exceptional cuisine, and boutique hotels that punch far above their price point compared to the Maldives or Thailand. All within a compact island you can cross in a day.</p>
+<h3>The 10-Day Romantic Sri Lanka Itinerary</h3>
+<p><strong>Days 1–2: Colombo &amp; Arrival</strong><br>Arrive at BIA, transfer to a boutique Colombo hotel. Explore Galle Face Green at sunset, colonial Fort district, rooftop dinner.</p>
+<p><strong>Days 3–4: Galle &amp; the South Coast</strong><br>Drive to Galle Fort — one of Asia's best-preserved colonial fortresses, now home to boutique hotels, galleries, and candlelit restaurants inside the ramparts. Perfect for couples.</p>
+<p><strong>Days 5–6: Mirissa</strong><br>Short drive to Mirissa — sunrise whale watching (blue whales, the world's largest animal), private beach dinners, snorkelling. Stay at a boutique resort on the hillside above the bay.</p>
+<p><strong>Day 7: Ella &amp; Hill Country</strong><br>Drive up into the Hill Country — stop at tea estates, arrive in Ella for cool mountain evenings and valley views. The Nine Arch Bridge at golden hour is magical for couples.</p>
+<p><strong>Days 8–9: Sigiriya &amp; the Cultural Triangle</strong><br>Lion Rock at sunrise (beat the crowds and the heat), private guided tour of Dambulla Cave Temple. Luxury eco-lodges here offer incredible jungle views and pool villas.</p>
+<p><strong>Day 10: Depart</strong><br>Return to Colombo for flights, or extend with a few nights in a Maldives-style beach villa in Passikudah.</p>
+<h3>Honeymoon Hotels We Recommend</h3>
+<p><strong>Galle:</strong> Boutique fort hotels within the ramparts<br><strong>South Coast:</strong> Hillside villa resorts overlooking Mirissa Bay<br><strong>Hill Country:</strong> Tea estate bungalows with valley views<br><strong>Cultural Triangle:</strong> Jungle eco-lodges with private plunge pools</p>
+<p>We specialise in crafting honeymoon packages that balance romance, comfort, and genuine Sri Lankan experiences. <a href="contact.html" style="color:var(--navy);font-weight:600">Contact HighFlyer Travel</a> for a fully customised honeymoon quote.`,
+    author: 'Zafrina Hassen',
+    date: '2026-12-04',
+    published: true
+  },
+  {
+    id: 'post-14',
+    title: 'Yala National Park: The Complete Safari Guide',
+    slug: 'yala-national-park-guide',
+    category: 'Sri Lanka',
+    tags: ['Sri Lanka', 'Yala', 'Safari', 'Wildlife', 'Leopard', 'National Park'],
+    image: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=800&q=80',
+    imageAlt: 'Leopard resting on a tree branch in Yala National Park Sri Lanka',
+    excerpt: 'Yala has the highest density of leopards in the world. Here\'s everything you need to know to plan an unforgettable Sri Lanka safari — when to go, what to expect, and how to book.',
+    content: `<h2>Why Yala National Park?</h2>
+<p>Yala National Park in southeastern Sri Lanka holds a remarkable record: the highest density of leopards of any national park in the world. But leopards are just the beginning — Yala is home to elephants, sloth bears, crocodiles, hundreds of bird species, and extraordinary dry-zone landscapes that feel unlike anywhere else in Sri Lanka.</p>
+<h3>What You'll See</h3>
+<p><strong>Leopards:</strong> Yala's Block 1 has the highest concentration, and sightings are remarkably common compared to most African safari parks. Leopards here are relatively accustomed to safari jeeps and often observed in the open.<br><strong>Elephants:</strong> Large herds move through Yala, especially near water sources in the dry season.<br><strong>Sloth Bears:</strong> Harder to spot but present — most active in early morning near fruit trees.<br><strong>Crocodiles:</strong> Common at lagoons and water holes — the saltwater crocodiles here are enormous.<br><strong>Birds:</strong> Over 215 species recorded, including painted storks, sea eagles, peacocks, and hornbills.</p>
+<h3>Best Time to Visit Yala</h3>
+<p><strong>February to July</strong> is the peak season for wildlife — the dry season concentrates animals around water holes, making sightings easier and more frequent. <strong>April–June</strong> is considered the best window: leopard sightings are most reliable, and the park is at its driest. The park closes during September for conservation rest.</p>
+<h3>How to Visit Yala</h3>
+<p>All visitors enter in a licensed jeep with a tracker — you cannot walk independently in the park. Morning (5:30am) and evening (3pm) safaris are the standard sessions. A half-day safari typically covers 3–4 hours in the park. For the best experience, book a full-day safari with a trusted operator — more time in the park means significantly more sightings.</p>
+<h3>Getting to Yala</h3>
+<p>Yala is approximately 5–6 hours from Colombo by road, or 1.5–2 hours from Galle. Most visitors combine Yala with the south coast — a Mirissa beach stay followed by a Yala safari is one of Sri Lanka's classic itinerary combinations.</p>
+<p><a href="contact.html" style="color:var(--navy);font-weight:600">Contact HighFlyer Travel</a> to arrange a Yala safari as part of your Sri Lanka itinerary — we book trusted licensed operators and can combine it with Mirissa, Galle, or the Cultural Triangle.`,
+    author: 'Zafrina Hassen',
+    date: '2026-12-05',
+    published: true
   }
 ];
 
 function initBlogData() {
-  if (!localStorage.getItem('hf_posts_v3')) {
+  if (!localStorage.getItem('hf_posts_v4')) {
     localStorage.removeItem('hf_posts');
     localStorage.removeItem('hf_posts_v2');
-    localStorage.setItem('hf_posts_v3', JSON.stringify(seedPosts));
+    localStorage.removeItem('hf_posts_v3');
+    localStorage.setItem('hf_posts_v4', JSON.stringify(seedPosts));
   }
 }
 
 function getPosts() {
-  return JSON.parse(localStorage.getItem('hf_posts_v3') || '[]');
+  return JSON.parse(localStorage.getItem('hf_posts_v4') || '[]');
 }
 
 function formatDate(dateStr) {
