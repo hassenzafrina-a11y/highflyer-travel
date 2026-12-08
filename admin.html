@@ -189,6 +189,15 @@
         <div class="admin-nav-item" data-panel="new">
           <span class="nav-icon">✏️</span> New Post
         </div>
+        <div class="admin-nav-item" data-panel="promotions">
+          <span class="nav-icon">🎯</span> Promotions
+        </div>
+        <div class="admin-nav-item" data-panel="enquiries">
+          <span class="nav-icon">📬</span> Enquiries
+        </div>
+        <div class="admin-nav-item" data-panel="analytics">
+          <span class="nav-icon">📊</span> Analytics
+        </div>
         <div class="admin-nav-item" data-panel="settings">
           <span class="nav-icon">⚙️</span> Settings
         </div>
@@ -276,6 +285,14 @@
                 <p class="stat-sub">Topic areas</p>
               </div>
             </div>
+            <div class="admin-stat-card" style="--accent:#DC2626">
+              <div class="stat-icon-wrap" style="--ic:#DC2626;--ib:#FEE2E2">🎯</div>
+              <div class="stat-body">
+                <p class="stat-label">Active Promos</p>
+                <h3 id="stat-promos">0</h3>
+                <p class="stat-sub">Live deals</p>
+              </div>
+            </div>
           </div>
 
           <!-- Quick actions -->
@@ -296,11 +313,27 @@
               </div>
               <span class="dq-arrow">→</span>
             </div>
-            <div class="dash-quick-card" onclick="showPanel('settings')">
-              <span class="dq-icon" style="background:#ECFDF5;color:#059669">⚙️</span>
+            <div class="dash-quick-card" onclick="showPanel('promotions')">
+              <span class="dq-icon" style="background:#FEE2E2;color:#DC2626">🎯</span>
               <div>
-                <p class="dq-title">Settings</p>
-                <p class="dq-sub">GitHub token & config</p>
+                <p class="dq-title">Promotions</p>
+                <p class="dq-sub">Create deals & offers</p>
+              </div>
+              <span class="dq-arrow">→</span>
+            </div>
+            <div class="dash-quick-card" onclick="showPanel('enquiries')">
+              <span class="dq-icon" style="background:#EEF0FD;color:#3B4FE4">📬</span>
+              <div>
+                <p class="dq-title">Enquiries</p>
+                <p class="dq-sub">View contact forms</p>
+              </div>
+              <span class="dq-arrow">→</span>
+            </div>
+            <div class="dash-quick-card" onclick="showPanel('analytics')">
+              <span class="dq-icon" style="background:#ECFDF5;color:#059669">📊</span>
+              <div>
+                <p class="dq-title">Analytics</p>
+                <p class="dq-sub">Site insights & tracking</p>
               </div>
               <span class="dq-arrow">→</span>
             </div>
@@ -517,6 +550,183 @@
             </ol>
           </div>
 
+        </div>
+
+        <!-- ─── PROMOTIONS ─── -->
+        <div class="admin-panel" id="panel-promotions">
+          <div class="admin-panel-header">
+            <h2>Promotions &amp; Deals</h2>
+            <div style="display:flex;gap:10px">
+              <button class="btn btn-outline" style="color:var(--navy);border-color:var(--navy);padding:8px 16px;font-size:13px" onclick="publishPromosToGitHub()">🚀 Publish to Site</button>
+              <button class="btn btn-gold" style="padding:8px 16px;font-size:13px" onclick="showPromoEditor(null)">+ New Promotion</button>
+            </div>
+          </div>
+          <div class="settings-section" style="margin-bottom:0;border-radius:12px 12px 0 0;box-shadow:none;border-bottom:1px solid var(--light-gray)">
+            <p style="font-size:13px;color:var(--gray);margin:0">Promotions appear as a dismissable announcement bar at the top of your website. Create a deal, set an expiry date, then click <strong>Publish to Site</strong> to push it live (~5 min via Hostinger).</p>
+          </div>
+          <table class="posts-table" role="table" aria-label="Promotions">
+            <thead><tr><th>Title / Tagline</th><th>Badge</th><th>Expires</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="promos-table-body"></tbody>
+          </table>
+          <div id="promo-editor" class="settings-section" style="display:none;margin-top:0;border-radius:0 0 12px 12px;border-top:2px dashed var(--light-gray)">
+            <h3 id="promo-editor-heading" style="margin-bottom:6px">New Promotion</h3>
+            <p>The announcement bar shows the title + tagline + a CTA button across the top of every page.</p>
+            <div class="form-row" style="margin-bottom:0">
+              <div class="form-group" style="grid-column:1/-1">
+                <label>Promo Title <span style="color:#EF4444">*</span></label>
+                <input type="text" id="promo-title-input" placeholder="e.g. Fly Colombo to Dubai from USD 299" style="font-size:16px;font-weight:600">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Tagline <span style="color:var(--gray);font-weight:400;font-size:12px">(optional short line)</span></label>
+                <input type="text" id="promo-tagline-input" placeholder="e.g. Limited seats — book before Jan 31">
+              </div>
+              <div class="form-group">
+                <label>Badge <span style="color:var(--gray);font-weight:400;font-size:12px">(short label chip)</span></label>
+                <input type="text" id="promo-badge-input" placeholder="e.g. ✈️ Hot Deal">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>CTA Button Text</label>
+                <input type="text" id="promo-cta-text-input" placeholder="e.g. Book Now">
+              </div>
+              <div class="form-group">
+                <label>CTA Link</label>
+                <input type="text" id="promo-cta-link-input" placeholder="contact.html or https://wa.me/94779191001">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Bar Colour</label>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px">
+                  <input type="color" id="promo-bg-input" value="#1a2460" style="width:44px;height:38px;padding:2px;border-radius:8px;border:2px solid var(--light-gray);cursor:pointer">
+                  <button type="button" onclick="document.getElementById('promo-bg-input').value='#1a2460'" style="background:#1a2460;color:#fff;border:none;padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Poppins',sans-serif">Navy</button>
+                  <button type="button" onclick="document.getElementById('promo-bg-input').value='#D97706'" style="background:#D97706;color:#fff;border:none;padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Poppins',sans-serif">Gold</button>
+                  <button type="button" onclick="document.getElementById('promo-bg-input').value='#059669'" style="background:#059669;color:#fff;border:none;padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Poppins',sans-serif">Green</button>
+                  <button type="button" onclick="document.getElementById('promo-bg-input').value='#DC2626'" style="background:#DC2626;color:#fff;border:none;padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Poppins',sans-serif">Red</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Active</label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:10px">
+                  <input type="checkbox" id="promo-active-input" checked style="width:18px;height:18px;accent-color:var(--navy);cursor:pointer">
+                  <span style="font-size:14px;color:var(--dark)">Show this promotion on the site</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Start Date</label>
+                <input type="date" id="promo-start-input">
+              </div>
+              <div class="form-group">
+                <label>End Date <span style="color:var(--gray);font-weight:400;font-size:12px">(blank = no expiry)</span></label>
+                <input type="date" id="promo-end-input">
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;padding-top:8px">
+              <button class="btn" style="background:var(--light);color:var(--gray);padding:10px 24px" onclick="hidePromoEditor()">Cancel</button>
+              <button class="btn btn-gold" style="padding:10px 28px" onclick="savePromoForm()">Save Promotion</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── ENQUIRIES ─── -->
+        <div class="admin-panel" id="panel-enquiries">
+          <div class="settings-section">
+            <h3>🔑 Formspree API Key</h3>
+            <p>To view enquiries here, get an API key from <a href="https://formspree.io/account/apikeys" target="_blank" rel="noopener" style="color:var(--navy)">formspree.io/account/apikeys</a> → Create new key → paste it below. Your key is stored only in this browser.</p>
+            <div class="settings-row">
+              <div class="form-group">
+                <label for="formspree-api-key">API Key</label>
+                <input type="password" id="formspree-api-key" placeholder="fkey_…" style="font-family:monospace;letter-spacing:1px">
+              </div>
+              <button class="btn btn-outline" style="color:var(--navy);border-color:var(--navy);padding:11px 18px;font-size:13px;white-space:nowrap;flex-shrink:0" onclick="saveFormspreeKey()">Save Key</button>
+            </div>
+          </div>
+          <div class="settings-section">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px">
+              <div>
+                <h3 style="margin-bottom:4px">📬 Contact Form Submissions</h3>
+                <span id="enquiries-count" style="font-size:12px;color:var(--gray)">Enter your API key above and fetch to view</span>
+              </div>
+              <button id="fetch-enquiries-btn" class="btn btn-navy" style="padding:10px 20px;font-size:13px" onclick="fetchEnquiries()">Fetch Enquiries</button>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="posts-table" style="margin:0" role="table" aria-label="Enquiries">
+                <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th></tr></thead>
+                <tbody id="enquiries-table-body">
+                  <tr><td colspan="5" style="text-align:center;color:var(--gray);padding:40px;font-size:14px">Enter your Formspree API key above and click "Fetch Enquiries".</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── ANALYTICS ─── -->
+        <div class="admin-panel" id="panel-analytics">
+
+          <div class="settings-section">
+            <h3>📊 Google Analytics 4 Setup</h3>
+            <p>Connect GA4 to track visitors, page views, locations, and button clicks (WhatsApp, Call, Quote). Takes 2 minutes.</p>
+            <ol style="font-size:13px;color:var(--dark);line-height:2;padding-left:18px;margin-bottom:20px">
+              <li>Go to <a href="https://analytics.google.com" target="_blank" rel="noopener" style="color:var(--navy)">analytics.google.com</a> → Admin → Create Property</li>
+              <li>Add your website URL (<strong>highflyertravel.com</strong>) and get your Measurement ID (starts with <code>G-</code>)</li>
+              <li>Paste it below and click <strong>Publish Tracking</strong></li>
+              <li>That's it — visitor data starts flowing in minutes</li>
+            </ol>
+            <div class="settings-row">
+              <div class="form-group">
+                <label for="ga-id-input">GA4 Measurement ID</label>
+                <input type="text" id="ga-id-input" placeholder="G-XXXXXXXXXX" style="font-family:monospace;letter-spacing:1px;text-transform:uppercase" oninput="this.value=this.value.toUpperCase()">
+              </div>
+              <button class="btn btn-navy" style="padding:11px 20px;font-size:13px;white-space:nowrap;flex-shrink:0" onclick="publishAnalyticsToGitHub()">🚀 Publish Tracking</button>
+            </div>
+            <div class="token-hint" style="margin-top:12px">
+              Tracking includes: Page views · Visitor locations · WhatsApp FAB clicks · Call button clicks · Email clicks · Quote CTA clicks · Blog post reads
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>📈 Embed Your Analytics Report</h3>
+            <p>Create a <a href="https://lookerstudio.google.com" target="_blank" rel="noopener" style="color:var(--navy)">Looker Studio</a> report connected to your GA4 → Share → Embed → paste the embed URL here to view it in this panel.</p>
+            <div class="settings-row" style="margin-bottom:16px">
+              <div class="form-group">
+                <label for="looker-url-input">Looker Studio Embed URL</label>
+                <input type="text" id="looker-url-input" placeholder="https://lookerstudio.google.com/embed/reporting/…">
+              </div>
+              <button class="btn btn-outline" style="color:var(--navy);border-color:var(--navy);padding:11px 18px;font-size:13px;white-space:nowrap;flex-shrink:0" onclick="saveAnalyticsSettings()">Save &amp; Embed</button>
+            </div>
+            <div id="looker-embed-wrap" style="margin-top:8px;min-height:80px">
+              <div style="text-align:center;padding:48px 20px;color:var(--gray);font-size:14px">No report embedded yet. Follow the steps above to connect Looker Studio.</div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>🔗 Quick Links</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:4px">
+              <a href="https://analytics.google.com" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--light);border-radius:10px;text-decoration:none;color:var(--dark);border:1px solid var(--light-gray);transition:border-color .2s" onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor='var(--light-gray)'">
+                <span style="font-size:22px">📊</span><div><div style="font-size:13px;font-weight:700">Google Analytics</div><div style="font-size:11px;color:var(--gray)">Visitors & page views</div></div>
+              </a>
+              <a href="https://search.google.com/search-console" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--light);border-radius:10px;text-decoration:none;color:var(--dark);border:1px solid var(--light-gray);transition:border-color .2s" onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor='var(--light-gray)'">
+                <span style="font-size:22px">🔍</span><div><div style="font-size:13px;font-weight:700">Search Console</div><div style="font-size:11px;color:var(--gray)">Keywords & indexing</div></div>
+              </a>
+              <a href="https://formspree.io/forms" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--light);border-radius:10px;text-decoration:none;color:var(--dark);border:1px solid var(--light-gray);transition:border-color .2s" onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor='var(--light-gray)'">
+                <span style="font-size:22px">📬</span><div><div style="font-size:13px;font-weight:700">Formspree</div><div style="font-size:11px;color:var(--gray)">Contact submissions</div></div>
+              </a>
+              <a href="https://hpanel.hostinger.com" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--light);border-radius:10px;text-decoration:none;color:var(--dark);border:1px solid var(--light-gray);transition:border-color .2s" onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor='var(--light-gray)'">
+                <span style="font-size:22px">🌐</span><div><div style="font-size:13px;font-weight:700">Hostinger</div><div style="font-size:11px;color:var(--gray)">Hosting & deploy</div></div>
+              </a>
+              <a href="https://github.com/hassenzafrina-a11y/highflyer-travels" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--light);border-radius:10px;text-decoration:none;color:var(--dark);border:1px solid var(--light-gray);transition:border-color .2s" onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor='var(--light-gray)'">
+                <span style="font-size:22px">💻</span><div><div style="font-size:13px;font-weight:700">GitHub Repo</div><div style="font-size:11px;color:var(--gray)">Source code</div></div>
+              </a>
+              <a href="https://lookerstudio.google.com" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--light);border-radius:10px;text-decoration:none;color:var(--dark);border:1px solid var(--light-gray);transition:border-color .2s" onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor='var(--light-gray)'">
+                <span style="font-size:22px">📈</span><div><div style="font-size:13px;font-weight:700">Looker Studio</div><div style="font-size:11px;color:var(--gray)">Custom dashboards</div></div>
+              </a>
+            </div>
+          </div>
         </div>
 
         <!-- ─── USERS ─── -->

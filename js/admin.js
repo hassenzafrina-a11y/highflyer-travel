@@ -84,13 +84,16 @@ function showPanel(name) {
   if (navItem) navItem.classList.add('active');
 
   const topbarTitle = document.getElementById('topbar-title');
-  const titles = { dashboard: 'Dashboard', posts: 'Blog Posts', new: 'New Post', edit: 'Edit Post', settings: 'Settings' };
+  const titles = { dashboard: 'Dashboard', posts: 'Blog Posts', new: 'New Post', edit: 'Edit Post', settings: 'Settings', promotions: 'Promotions & Deals', enquiries: 'Enquiries', analytics: 'Analytics' };
   if (topbarTitle) topbarTitle.textContent = titles[name] || 'Dashboard';
 
   if (name === 'dashboard') renderDashboard();
   if (name === 'posts') renderPostsTable();
   if (name === 'new') resetEditor();
   if (name === 'settings') loadSettings();
+  if (name === 'promotions') renderPromosPanel();
+  if (name === 'enquiries') loadEnquiriesSettings();
+  if (name === 'analytics') loadAnalyticsSettings();
 }
 
 // ─── DASHBOARD ────────────────────────────────
@@ -104,6 +107,7 @@ function renderDashboard() {
   setEl('stat-published', published);
   setEl('stat-drafts', drafts);
   setEl('stat-categories', categories);
+  setEl('stat-promos', getPromos().filter(p => p.active).length);
 
   const recentBody = document.getElementById('recent-posts-body');
   if (!recentBody) return;
@@ -951,6 +955,314 @@ function showToast(msg) {
   document.body.appendChild(toast);
   setTimeout(() => toast.style.opacity = '1', 10);
   setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 4000);
+}
+
+// ─── PROMOTIONS ───────────────────────────────
+const PROMOS_KEY = 'hf_promos_v1';
+const FORMSPREE_API_KEY_STORAGE = 'hf_formspree_api_key';
+let editingPromoId = null;
+
+function getPromos() { return JSON.parse(localStorage.getItem(PROMOS_KEY) || '[]'); }
+function savePromos(p) { localStorage.setItem(PROMOS_KEY, JSON.stringify(p)); }
+
+function renderPromosPanel() {
+  const promos = getPromos();
+  const count = document.getElementById('stat-promos');
+  if (count) count.textContent = promos.filter(p => p.active).length;
+  const tbody = document.getElementById('promos-table-body');
+  if (!tbody) return;
+  const now = new Date();
+  tbody.innerHTML = promos.map(p => {
+    const expired = p.endDate && new Date(p.endDate + 'T23:59:59') < now;
+    const statusClass = !p.active ? 'status-draft' : expired ? 'status-draft' : 'status-published';
+    const statusText = !p.active ? 'Inactive' : expired ? 'Expired' : 'Active';
+    return `<tr>
+      <td><strong style="font-size:14px">${p.title}</strong><br><span style="font-size:12px;color:var(--gray)">${p.tagline || ''}</span></td>
+      <td><span style="background:#EEF0FD;color:#3B4FE4;padding:3px 10px;border-radius:50px;font-size:12px;font-weight:600">${p.badge || '—'}</span></td>
+      <td>${p.endDate ? formatDate(p.endDate) : '—'}</td>
+      <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+      <td><div class="table-actions">
+        <button class="table-btn table-btn-edit" onclick="editPromo('${p.id}')">Edit</button>
+        <button class="table-btn table-btn-delete" onclick="deletePromo('${p.id}')">Delete</button>
+      </div></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--gray);padding:30px">No promotions yet. Click <strong>+ New Promotion</strong> to create your first deal.</td></tr>';
+}
+
+function showPromoEditor(promo) {
+  const editor = document.getElementById('promo-editor');
+  if (!editor) return;
+  editor.style.display = 'block';
+  editingPromoId = promo ? promo.id : null;
+  document.getElementById('promo-editor-heading').textContent = promo ? 'Edit Promotion' : 'New Promotion';
+  document.getElementById('promo-title-input').value = promo?.title || '';
+  document.getElementById('promo-tagline-input').value = promo?.tagline || '';
+  document.getElementById('promo-badge-input').value = promo?.badge || '✈️ Hot Deal';
+  document.getElementById('promo-cta-text-input').value = promo?.ctaText || 'Book Now';
+  document.getElementById('promo-cta-link-input').value = promo?.ctaLink || 'contact.html';
+  document.getElementById('promo-bg-input').value = promo?.bgColor || '#1a2460';
+  document.getElementById('promo-start-input').value = promo?.startDate || new Date().toISOString().split('T')[0];
+  document.getElementById('promo-end-input').value = promo?.endDate || '';
+  document.getElementById('promo-active-input').checked = promo ? promo.active !== false : true;
+  editor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function hidePromoEditor() {
+  const editor = document.getElementById('promo-editor');
+  if (editor) editor.style.display = 'none';
+  editingPromoId = null;
+}
+
+function savePromoForm() {
+  const title = document.getElementById('promo-title-input')?.value.trim();
+  if (!title) { alert('Please enter a promotion title.'); return; }
+  const promos = getPromos();
+  const data = {
+    id: editingPromoId || 'promo-' + Date.now(),
+    title,
+    tagline: document.getElementById('promo-tagline-input')?.value.trim() || '',
+    badge: document.getElementById('promo-badge-input')?.value.trim() || '',
+    ctaText: document.getElementById('promo-cta-text-input')?.value.trim() || '',
+    ctaLink: document.getElementById('promo-cta-link-input')?.value.trim() || '',
+    bgColor: document.getElementById('promo-bg-input')?.value || '#1a2460',
+    startDate: document.getElementById('promo-start-input')?.value || '',
+    endDate: document.getElementById('promo-end-input')?.value || '',
+    active: document.getElementById('promo-active-input')?.checked !== false
+  };
+  const idx = promos.findIndex(p => p.id === data.id);
+  if (idx > -1) promos[idx] = data; else promos.unshift(data);
+  savePromos(promos);
+  hidePromoEditor();
+  renderPromosPanel();
+  showToast('Promotion saved! Click "Publish to Site" to push it live.');
+}
+
+function editPromo(id) {
+  const promo = getPromos().find(p => p.id === id);
+  if (promo) showPromoEditor(promo);
+}
+
+function deletePromo(id) {
+  if (!confirm('Delete this promotion?')) return;
+  savePromos(getPromos().filter(p => p.id !== id));
+  renderPromosPanel();
+  showToast('Promotion deleted.');
+}
+
+async function publishPromosToGitHub() {
+  const token = getGithubToken();
+  if (!token) { showToast('No GitHub token. Add one in Settings.'); showPanel('settings'); return; }
+  const promosJs = generatePromosJs(getPromos());
+  showProgress('Publishing promotions…', 10);
+  try {
+    for (let i = 0; i < GITHUB_REPOS.length; i++) {
+      showProgress('Pushing to ' + GITHUB_REPOS[i].split('/')[1] + '…', 20 + i * 40);
+      await pushFileToRepo(GITHUB_REPOS[i], 'js/promos.js', promosJs, 'feat(promo): update promotions', token);
+    }
+    showProgress('Done!', 100);
+    setTimeout(() => { hideProgress(); showToast('Promotions published! Live in ~5 minutes.'); }, 800);
+  } catch (err) {
+    hideProgress();
+    showToast('Publish failed: ' + err.message);
+  }
+}
+
+function generatePromosJs(promos) {
+  const data = JSON.stringify(promos.filter(p => p.active), null, 2);
+  return `// HighFlyer Travel — Promotions Bar
+// Generated ${new Date().toISOString().split('T')[0]} by Admin Panel
+var hfActivePromos = ${data};
+
+(function(){
+  if(!hfActivePromos||!hfActivePromos.length)return;
+  var now=new Date(),promo=null;
+  for(var i=0;i<hfActivePromos.length;i++){
+    var p=hfActivePromos[i];
+    if(!p.active)continue;
+    if(p.endDate&&new Date(p.endDate+'T23:59:59')<now)continue;
+    if(p.startDate&&new Date(p.startDate+'T00:00:00')>now)continue;
+    promo=p;break;
+  }
+  if(!promo)return;
+  if(sessionStorage.getItem('hf_pd_'+promo.id))return;
+  var s=document.createElement('style');
+  s.textContent='#hf-promo-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 50px 10px 20px;font-family:Poppins,sans-serif;font-size:13px;line-height:1.4;position:relative;flex-wrap:wrap}.hf-pb{background:#F5A623;color:#1a2460;font-weight:800;font-size:11px;padding:3px 10px;border-radius:50px;white-space:nowrap}.hf-pc{font-weight:700;text-decoration:underline;white-space:nowrap;transition:opacity .2s}.hf-pc:hover{opacity:.75}.hf-px{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:22px;cursor:pointer;line-height:1;opacity:.7;padding:4px 8px}.hf-px:hover{opacity:1}';
+  document.head.appendChild(s);
+  var fg=promo.fgColor||'#ffffff';
+  var bar=document.createElement('div');
+  bar.id='hf-promo-bar';
+  bar.style.background=promo.bgColor||'#1a2460';
+  bar.style.color=fg;
+  var html='';
+  if(promo.badge)html+='<span class="hf-pb">'+promo.badge+'</span>';
+  html+='<span>'+promo.title+(promo.tagline?' &mdash; '+promo.tagline:'')+'</span>';
+  if(promo.ctaText&&promo.ctaLink)html+='<a href="'+promo.ctaLink+'" class="hf-pc" style="color:'+fg+'">'+promo.ctaText+' &rarr;</a>';
+  html+='<button class="hf-px" style="color:'+fg+'" aria-label="Dismiss">&times;</button>';
+  bar.innerHTML=html;
+  bar.querySelector('.hf-px').addEventListener('click',function(){sessionStorage.setItem('hf_pd_'+promo.id,'1');bar.remove();});
+  document.body.prepend(bar);
+})();
+`;
+}
+
+// ─── ENQUIRIES ────────────────────────────────
+function getFormspreeApiKey() { return localStorage.getItem(FORMSPREE_API_KEY_STORAGE) || ''; }
+
+function saveFormspreeKey() {
+  const key = document.getElementById('formspree-api-key')?.value.trim() || '';
+  localStorage.setItem(FORMSPREE_API_KEY_STORAGE, key);
+  showToast(key ? 'Formspree API key saved.' : 'API key removed.');
+}
+
+async function fetchEnquiries() {
+  const apiKey = getFormspreeApiKey();
+  if (!apiKey) { showToast('Enter your Formspree API key first.'); return; }
+  const btn = document.getElementById('fetch-enquiries-btn');
+  if (btn) btn.textContent = 'Fetching…';
+  try {
+    const r = await fetch('https://formspree.io/api/0/forms/xbgonayn/submissions', {
+      headers: { Authorization: 'Bearer ' + apiKey, Accept: 'application/json' }
+    });
+    if (!r.ok) throw new Error('API error ' + r.status + ': Check your API key.');
+    const json = await r.json();
+    const submissions = json.submissions || json.data || [];
+    renderEnquiriesTable(submissions);
+    if (btn) btn.textContent = 'Refresh';
+    showToast('Loaded ' + submissions.length + ' enquiries.');
+  } catch (e) {
+    showToast('Failed: ' + e.message);
+    if (btn) btn.textContent = 'Fetch Enquiries';
+  }
+}
+
+function renderEnquiriesTable(submissions) {
+  const tbody = document.getElementById('enquiries-table-body');
+  const count = document.getElementById('enquiries-count');
+  if (!tbody) return;
+  if (count) count.textContent = submissions.length + ' submission' + (submissions.length !== 1 ? 's' : '');
+  if (!submissions.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--gray);padding:30px">No submissions found.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = submissions.map(s => {
+    const date = s._date ? new Date(s._date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+    const name = s.name || s.Name || '—';
+    const email = s.email || s.Email || '—';
+    const subject = s.subject || s.Subject || s._replyto || '—';
+    const msg = (s.message || s.Message || '').substring(0, 90);
+    return `<tr>
+      <td><strong>${name}</strong></td>
+      <td><a href="mailto:${email}" style="color:var(--navy)">${email}</a></td>
+      <td>${subject}</td>
+      <td style="font-size:13px;color:var(--gray)">${msg}${msg.length >= 90 ? '…' : ''}</td>
+      <td style="white-space:nowrap">${date}</td>
+    </tr>`;
+  }).join('');
+}
+
+function loadEnquiriesSettings() {
+  const keyInput = document.getElementById('formspree-api-key');
+  if (keyInput) keyInput.value = getFormspreeApiKey();
+}
+
+// ─── ANALYTICS ────────────────────────────────
+const GA_ID_KEY = 'hf_ga_id';
+const LOOKER_URL_KEY = 'hf_looker_url';
+
+function getGaId() { return localStorage.getItem(GA_ID_KEY) || ''; }
+function getLookerUrl() { return localStorage.getItem(LOOKER_URL_KEY) || ''; }
+
+function loadAnalyticsSettings() {
+  const idInput = document.getElementById('ga-id-input');
+  const lookerInput = document.getElementById('looker-url-input');
+  if (idInput) idInput.value = getGaId();
+  if (lookerInput) lookerInput.value = getLookerUrl();
+  renderLookerEmbed();
+}
+
+function saveAnalyticsSettings() {
+  const id = document.getElementById('ga-id-input')?.value.trim() || '';
+  const looker = document.getElementById('looker-url-input')?.value.trim() || '';
+  if (id && !id.startsWith('G-')) { showToast('GA4 Measurement ID should start with G-'); return; }
+  localStorage.setItem(GA_ID_KEY, id);
+  localStorage.setItem(LOOKER_URL_KEY, looker);
+  showToast('Analytics settings saved.');
+  renderLookerEmbed();
+}
+
+function renderLookerEmbed() {
+  const url = getLookerUrl();
+  const wrap = document.getElementById('looker-embed-wrap');
+  if (!wrap) return;
+  if (!url) {
+    wrap.innerHTML = '<div style="text-align:center;padding:48px 20px;color:var(--gray)"><p style="font-size:14px">No Looker Studio report linked yet.</p><p style="font-size:12px;margin-top:4px">Create a report at <a href="https://lookerstudio.google.com" target="_blank" style="color:var(--navy)">lookerstudio.google.com</a> → Share → Embed → paste the embed URL above.</p></div>';
+    return;
+  }
+  wrap.innerHTML = `<iframe src="${url}" frameborder="0" style="width:100%;height:520px;border-radius:12px" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>`;
+}
+
+async function publishAnalyticsToGitHub() {
+  const id = document.getElementById('ga-id-input')?.value.trim() || getGaId();
+  if (!id) { showToast('Enter your GA4 Measurement ID first.'); return; }
+  if (!id.startsWith('G-')) { showToast('GA4 ID should start with G-'); return; }
+  const token = getGithubToken();
+  if (!token) { showToast('No GitHub token. Add one in Settings.'); showPanel('settings'); return; }
+  localStorage.setItem(GA_ID_KEY, id);
+  const analyticsJs = generateAnalyticsJs(id);
+  showProgress('Publishing analytics tracking…', 10);
+  try {
+    for (let i = 0; i < GITHUB_REPOS.length; i++) {
+      showProgress('Pushing to ' + GITHUB_REPOS[i].split('/')[1] + '…', 20 + i * 40);
+      await pushFileToRepo(GITHUB_REPOS[i], 'js/analytics.js', analyticsJs, 'feat(analytics): add GA4 tracking', token);
+    }
+    showProgress('Done!', 100);
+    setTimeout(() => { hideProgress(); showToast('Analytics tracking live in ~5 minutes! Add the script tag to your pages.'); }, 800);
+  } catch (err) {
+    hideProgress();
+    showToast('Publish failed: ' + err.message);
+  }
+}
+
+function generateAnalyticsJs(gaId) {
+  return `// HighFlyer Travel — Analytics
+// GA4 Measurement ID: ${gaId}
+// Generated ${new Date().toISOString().split('T')[0]} by Admin Panel
+(function(){
+  var id='${gaId}';
+  var s=document.createElement('script');
+  s.src='https://www.googletagmanager.com/gtag/js?id='+id;
+  s.async=true;
+  document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag=gtag;
+  gtag('js',new Date());
+  gtag('config',id,{send_page_view:true});
+
+  document.addEventListener('DOMContentLoaded',function(){
+    // WhatsApp FAB & links
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){
+      el.addEventListener('click',function(){gtag('event','whatsapp_click',{event_category:'CTA',event_label:document.title});});
+    });
+    // Call button
+    document.querySelectorAll('a[href^="tel:"]').forEach(function(el){
+      el.addEventListener('click',function(){gtag('event','call_click',{event_category:'CTA',event_label:document.title});});
+    });
+    // Email links
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function(el){
+      el.addEventListener('click',function(){gtag('event','email_click',{event_category:'CTA',event_label:document.title});});
+    });
+    // Quote / Contact CTAs
+    document.querySelectorAll('.btn-gold,.btn-cta,a[href*="contact"]').forEach(function(el){
+      el.addEventListener('click',function(){gtag('event','cta_click',{event_category:'CTA',event_label:(el.textContent||'').trim().substring(0,50)});});
+    });
+    // Blog read-more
+    document.querySelectorAll('.read-more,a[href^="blog-"]').forEach(function(el){
+      el.addEventListener('click',function(){gtag('event','blog_click',{event_category:'Blog',event_label:(el.closest('[href]')||el).getAttribute('href')||''});});
+    });
+  });
+})();
+`;
 }
 
 // ─── INIT ─────────────────────────────────────
