@@ -123,7 +123,7 @@ function renderDashboard() {
       <td>
         <div class="table-actions">
           <button class="table-btn table-btn-edit" onclick="editPost('${p.id}')">Edit</button>
-          <button class="table-btn table-btn-view" onclick="viewPost('${p.slug}')">View</button>
+          <button class="table-btn table-btn-view" onclick="viewPost('${p.slug}')">${p.published ? 'View' : 'Preview'}</button>
         </div>
       </td>
     </tr>
@@ -154,7 +154,7 @@ function renderPostsTable() {
       <td>
         <div class="table-actions">
           <button class="table-btn table-btn-edit" onclick="editPost('${p.id}')">Edit</button>
-          <button class="table-btn table-btn-view" onclick="viewPost('${p.slug}')">View</button>
+          <button class="table-btn table-btn-view" onclick="viewPost('${p.slug}')">${p.published ? 'View' : 'Preview'}</button>
           <button class="table-btn table-btn-delete" onclick="confirmDelete('${p.id}')">Delete</button>
         </div>
       </td>
@@ -192,7 +192,7 @@ function searchPosts(query) {
       <td>
         <div class="table-actions">
           <button class="table-btn table-btn-edit" onclick="editPost('${p.id}')">Edit</button>
-          <button class="table-btn table-btn-view" onclick="viewPost('${p.slug}')">View</button>
+          <button class="table-btn table-btn-view" onclick="viewPost('${p.slug}')">${p.published ? 'View' : 'Preview'}</button>
           <button class="table-btn table-btn-delete" onclick="confirmDelete('${p.id}')">Delete</button>
         </div>
       </td>
@@ -295,6 +295,23 @@ function savePost(publish) {
 }
 
 function viewPost(slug) {
+  const post = getPosts().find(p => p.slug === slug);
+  if (!post) { window.open(`blog-${slug}.html`, '_blank'); return; }
+
+  if (!post.published) {
+    // Draft: open a local preview with live site CSS
+    let html = generateStaticHTML(post);
+    html = html.replace('href="css/style.css?v=31"', 'href="https://www.highflyertravel.com/css/style.css?v=32"');
+    html = html.replace(/src="(assets\/[^"]+)"/g, 'src="https://www.highflyertravel.com/$1"');
+    html = html.replace(/src="(js\/[^"]+)"/g, 'src="https://www.highflyertravel.com/$1"');
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const win = window.open(url, '_blank');
+    if (!win) showToast('Allow popups in your browser to preview drafts.');
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    return;
+  }
+
   window.open(`blog-${slug}.html`, '_blank');
 }
 
