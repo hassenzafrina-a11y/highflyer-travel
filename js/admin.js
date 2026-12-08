@@ -84,12 +84,12 @@ function showPanel(name) {
   if (navItem) navItem.classList.add('active');
 
   const topbarTitle = document.getElementById('topbar-title');
-  const titles = { dashboard: 'Dashboard', posts: 'Blog Posts', new: 'New Post', edit: 'Edit Post', settings: 'Settings', promotions: 'Promotions & Deals', enquiries: 'Enquiries', analytics: 'Analytics' };
-  if (topbarTitle) topbarTitle.textContent = titles[name] || 'Dashboard';
+  const titles = { dashboard: 'Dashboard', posts: 'Blog Posts', new: 'New Post', settings: 'Settings', promotions: 'Promotions & Deals', enquiries: 'Enquiries', analytics: 'Analytics' };
+  if (topbarTitle) topbarTitle.textContent = (name === 'new' && editingPostId) ? 'Edit Post' : (titles[name] || 'Dashboard');
 
   if (name === 'dashboard') renderDashboard();
   if (name === 'posts') renderPostsTable();
-  if (name === 'new') resetEditor();
+  if (name === 'new' && !editingPostId) resetEditor();
   if (name === 'settings') loadSettings();
   if (name === 'promotions') renderPromosPanel();
   if (name === 'enquiries') loadEnquiriesSettings();
