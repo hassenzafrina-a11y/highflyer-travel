@@ -360,12 +360,12 @@ function updateImagePreview(url) {
 // ─── DELETE ──────────────────────────────────
 function confirmDelete(id) {
   deleteTargetId = id;
-  document.getElementById('delete-modal')?.classList.add('active');
+  document.getElementById('delete-modal')?.classList.add('show');
 }
 
 function cancelDelete() {
   deleteTargetId = null;
-  document.getElementById('delete-modal')?.classList.remove('active');
+  document.getElementById('delete-modal')?.classList.remove('show');
 }
 
 function doDelete() {
@@ -373,7 +373,7 @@ function doDelete() {
   const posts = getPosts().filter(p => p.id !== deleteTargetId);
   savePosts(posts);
   deleteTargetId = null;
-  document.getElementById('delete-modal')?.classList.remove('active');
+  document.getElementById('delete-modal')?.classList.remove('show');
   renderPostsTable();
   showToast('Post deleted locally.');
 }
