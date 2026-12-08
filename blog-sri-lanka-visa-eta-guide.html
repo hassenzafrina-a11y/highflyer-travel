@@ -25,6 +25,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.highflyertravel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.highflyertravel.com/blog.html"},{"@type":"ListItem","position":3,"name":"Sri Lanka Visa & ETA Guide","item":"https://www.highflyertravel.com/blog-sri-lanka-visa-eta-guide.html"}]}
   </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a visa to visit Sri Lanka?","acceptedAnswer":{"@type":"Answer","text":"Most international visitors need an Electronic Travel Authorisation (ETA) which can be applied for online at eta.gov.lk before travel. Citizens of SAARC countries (India, Pakistan, Bangladesh etc.) receive a free ETA. Some nationalities require a traditional visa from a Sri Lankan embassy."}},{"@type":"Question","name":"How much does a Sri Lanka ETA cost?","acceptedAnswer":{"@type":"Answer","text":"The Sri Lanka ETA costs USD 20 for most nationalities. It is free for citizens of SAARC countries. Apply only through the official portal eta.gov.lk — third-party sites charge inflated fees."}},{"@type":"Question","name":"How long does Sri Lanka ETA processing take?","acceptedAnswer":{"@type":"Answer","text":"Most ETAs are approved within 24 hours, often within minutes. Apply at least 48–72 hours before your travel date to allow time for any issues."}},{"@type":"Question","name":"Can I get a Sri Lanka visa on arrival?","acceptedAnswer":{"@type":"Answer","text":"No. Sri Lanka moved to a fully online ETA system. There is no traditional visa on arrival. You must apply and receive approval online before you board your flight."}},{"@type":"Question","name":"Can I extend my Sri Lanka tourist visa?","acceptedAnswer":{"@type":"Answer","text":"Yes. The initial 30-day ETA can be extended up to 90 days total by visiting the Department of Immigration and Emigration in Battaramulla, Colombo. The process takes 1–2 working days and costs approximately LKR 15,000."}}]}</script>
   <link rel="stylesheet" href="css/style.css?v=32">
   <style>
     .post-hero{position:relative;height:65vh;min-height:440px;display:flex;align-items:flex-end;padding:48px 40px;overflow:hidden}
@@ -56,6 +57,12 @@
     .share-btns{display:flex;gap:10px;flex-wrap:wrap}
     .share-btn{padding:8px 18px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'Poppins',sans-serif}
     .share-btn-fb{background:#1877F2;color:white}.share-btn-wa{background:#25D366;color:white}.share-btn-copy{background:var(--light);color:var(--dark);border:1px solid var(--light-gray)}
+    .faq-section{margin-top:40px;padding-top:32px;border-top:2px solid var(--light-gray)}
+    .faq-section h2{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:20px}
+    .faq-item{border:1px solid var(--light-gray);border-radius:10px;margin-bottom:10px;overflow:hidden}
+    .faq-question{padding:16px 20px;font-size:15px;font-weight:700;color:var(--dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff}
+    .faq-question:hover{background:#F8FAFC}.faq-question::after{content:'+';font-size:20px;color:var(--navy);font-weight:400;flex-shrink:0}
+    .faq-question.open::after{content:'−'}.faq-answer{display:none;padding:0 20px 16px;font-size:14px;color:#374151;line-height:1.75}.faq-answer.open{display:block}
     .post-sidebar{align-self:start;position:sticky;top:100px}
     .sidebar-card{background:var(--white);border-radius:var(--radius);padding:22px;box-shadow:var(--card-shadow);margin-bottom:20px}
     .sidebar-card h3{font-size:14px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:16px}
@@ -151,6 +158,15 @@
 
         <p>Visiting Sri Lanka and want help planning your itinerary from the moment you land? <a href="contact.html">HighFlyer Travel</a> arranges airport transfers, accommodation, and complete Sri Lanka packages — we're based in Colombo and know the country inside out.</p>
 
+        <div class="faq-section">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-item"><div class="faq-question">Do I need a visa to visit Sri Lanka?</div><div class="faq-answer">Most international visitors need an Electronic Travel Authorisation (ETA), applied for online at eta.gov.lk before travel. Citizens of SAARC countries (India, Pakistan, Bangladesh, etc.) receive a free ETA. Some nationalities require a traditional visa from a Sri Lankan embassy.</div></div>
+          <div class="faq-item"><div class="faq-question">How much does the Sri Lanka ETA cost?</div><div class="faq-answer">The ETA costs USD 20 for most nationalities and is free for SAARC country citizens. Apply only through the official portal eta.gov.lk — third-party sites charge inflated fees.</div></div>
+          <div class="faq-item"><div class="faq-question">How long does ETA processing take?</div><div class="faq-answer">Most ETAs are approved within 24 hours, often within minutes. Apply at least 48–72 hours before your travel date to allow time for any issues.</div></div>
+          <div class="faq-item"><div class="faq-question">Can I get a Sri Lanka visa on arrival?</div><div class="faq-answer">No. Sri Lanka moved to a fully online ETA system. There is no traditional visa on arrival — you must apply and receive approval online before you board your flight.</div></div>
+          <div class="faq-item"><div class="faq-question">Can I extend my Sri Lanka tourist visa?</div><div class="faq-answer">Yes. The initial 30-day ETA can be extended up to 90 days total by visiting the Department of Immigration and Emigration in Battaramulla, Colombo. The process takes 1–2 working days and costs approximately LKR 15,000.</div></div>
+        </div>
+
         <div class="post-tags">
           <span class="post-tag">Sri Lanka</span><span class="post-tag">Visa</span><span class="post-tag">ETA</span><span class="post-tag">Travel Tips</span><span class="post-tag">Entry Requirements</span>
         </div>
@@ -203,5 +219,6 @@
 
   <script src="js/main.js?v=13"></script>
   <script>function copyUrl(btn){navigator.clipboard.writeText(location.href).then(()=>{btn.textContent='✓ Copied!';setTimeout(()=>btn.textContent='🔗 Copy Link',2000)})}</script>
+  <script>document.querySelectorAll('.faq-question').forEach(q=>{q.addEventListener('click',()=>{q.classList.toggle('open');q.nextElementSibling.classList.toggle('open')})})</script>
 </body>
 </html>

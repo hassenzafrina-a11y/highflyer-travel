@@ -25,6 +25,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.highflyertravel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.highflyertravel.com/blog.html"},{"@type":"ListItem","position":3,"name":"Ella Sri Lanka Travel Guide","item":"https://www.highflyertravel.com/blog-ella-sri-lanka-travel-guide.html"}]}
   </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long should I spend in Ella?","acceptedAnswer":{"@type":"Answer","text":"Two to three nights is the sweet spot — enough time to do Little Adam's Peak, the Nine Arch Bridge, and a morning hike up Ella Rock without feeling rushed. Add a fourth night if you want to explore surrounding tea estates or take a day trip to Ravana Falls."}},{"@type":"Question","name":"What is the best time to visit Ella?","acceptedAnswer":{"@type":"Answer","text":"January to April and July to September are the driest months. Even in the wetter months (May–June and October–November), mornings are usually clear — plan hikes for early in the day."}},{"@type":"Question","name":"How do I get to Ella from Colombo?","acceptedAnswer":{"@type":"Answer","text":"The most popular way is the scenic train from Colombo Fort (or Kandy) to Ella — the Kandy to Ella leg is considered one of the world's most beautiful train journeys. Book second or third class observation-car seats well in advance. By road, Ella is about 6 hours from Colombo."}},{"@type":"Question","name":"Is the Kandy to Ella train worth it?","acceptedAnswer":{"@type":"Answer","text":"Absolutely — it is widely regarded as one of the most scenic train rides in the world. The journey winds through tea estates, past waterfalls, and over the Nine Arch Bridge. Book early as seats sell out quickly, especially the second-class observation carriage."}},{"@type":"Question","name":"How difficult is Little Adam's Peak?","acceptedAnswer":{"@type":"Answer","text":"Little Adam's Peak is an easy 1.5 km walk with a gentle climb — suitable for all fitness levels, including families with older children. The hike takes about 30–40 minutes to the summit and rewards you with panoramic views over the Ella valley."}}]}</script>
   <link rel="stylesheet" href="css/style.css?v=32">
   <style>
     .post-hero{position:relative;height:65vh;min-height:440px;display:flex;align-items:flex-end;padding:48px 40px;overflow:hidden}
@@ -56,6 +57,12 @@
     .share-btns{display:flex;gap:10px;flex-wrap:wrap}
     .share-btn{padding:8px 18px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'Poppins',sans-serif}
     .share-btn-fb{background:#1877F2;color:white}.share-btn-wa{background:#25D366;color:white}.share-btn-copy{background:var(--light);color:var(--dark);border:1px solid var(--light-gray)}
+    .faq-section{margin-top:40px;padding-top:32px;border-top:2px solid var(--light-gray)}
+    .faq-section h2{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:20px}
+    .faq-item{border:1px solid var(--light-gray);border-radius:10px;margin-bottom:10px;overflow:hidden}
+    .faq-question{padding:16px 20px;font-size:15px;font-weight:700;color:var(--dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff}
+    .faq-question:hover{background:#F8FAFC}.faq-question::after{content:'+';font-size:20px;color:var(--navy);font-weight:400;flex-shrink:0}
+    .faq-question.open::after{content:'−'}.faq-answer{display:none;padding:0 20px 16px;font-size:14px;color:#374151;line-height:1.75}.faq-answer.open{display:block}
     .post-sidebar{align-self:start;position:sticky;top:100px}
     .sidebar-card{background:var(--white);border-radius:var(--radius);padding:22px;box-shadow:var(--card-shadow);margin-bottom:20px}
     .sidebar-card h3{font-size:14px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:16px}
@@ -149,6 +156,15 @@
 
         <p>Planning a Sri Lanka itinerary that includes Ella? <a href="contact.html">HighFlyer Travel</a> can arrange train tickets, accommodation, private transfers, and guided hikes — building Ella seamlessly into a wider Sri Lanka tour.</p>
 
+        <div class="faq-section">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-item"><div class="faq-question">How long should I spend in Ella?</div><div class="faq-answer">Two to three nights is the sweet spot — enough time to do Little Adam's Peak, the Nine Arch Bridge, and a morning hike up Ella Rock without feeling rushed. Add a fourth night if you want to explore surrounding tea estates or take a day trip to Ravana Falls.</div></div>
+          <div class="faq-item"><div class="faq-question">What is the best time to visit Ella?</div><div class="faq-answer">January to April and July to September are the driest months. Even in the wetter months (May–June and October–November), mornings are usually clear — plan hikes for early in the day.</div></div>
+          <div class="faq-item"><div class="faq-question">How do I get to Ella from Colombo?</div><div class="faq-answer">The most popular way is the scenic train from Colombo Fort (or Kandy) to Ella. By road, Ella is about 6 hours from Colombo. Book train seats well in advance, especially the second-class observation carriage.</div></div>
+          <div class="faq-item"><div class="faq-question">Is the Kandy to Ella train worth it?</div><div class="faq-answer">Absolutely — it is widely regarded as one of the most scenic train rides in the world. The journey winds through tea estates, past waterfalls, and over the Nine Arch Bridge. Book early as seats sell out quickly.</div></div>
+          <div class="faq-item"><div class="faq-question">How difficult is Little Adam's Peak?</div><div class="faq-answer">Little Adam's Peak is an easy 1.5 km walk with a gentle climb, suitable for all fitness levels including families. The hike takes about 30–40 minutes to the summit with panoramic views over the Ella valley.</div></div>
+        </div>
+
         <div class="post-tags">
           <span class="post-tag">Ella</span><span class="post-tag">Sri Lanka</span><span class="post-tag">Hill Country</span><span class="post-tag">Nine Arch Bridge</span><span class="post-tag">Train Journey</span>
         </div>
@@ -201,5 +217,6 @@
 
   <script src="js/main.js?v=13"></script>
   <script>function copyUrl(btn){navigator.clipboard.writeText(location.href).then(()=>{btn.textContent='✓ Copied!';setTimeout(()=>btn.textContent='🔗 Copy Link',2000)})}</script>
+  <script>document.querySelectorAll('.faq-question').forEach(q=>{q.addEventListener('click',()=>{q.classList.toggle('open');q.nextElementSibling.classList.toggle('open')})})</script>
 </body>
 </html>

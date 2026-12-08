@@ -25,6 +25,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.highflyertravel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.highflyertravel.com/blog.html"},{"@type":"ListItem","position":3,"name":"Sri Lanka Honeymoon Guide","item":"https://www.highflyertravel.com/blog-sri-lanka-honeymoon-guide.html"}]}
   </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Sri Lanka good for a honeymoon?","acceptedAnswer":{"@type":"Answer","text":"Sri Lanka is one of Asia's finest honeymoon destinations. It offers the rare combination of pristine beaches, ancient cultural sites, misty hill-country, and world-class boutique hotels — all within a compact, easy-to-travel island. It is also significantly more affordable than the Maldives or Bali."}},{"@type":"Question","name":"When is the best time for a Sri Lanka honeymoon?","acceptedAnswer":{"@type":"Answer","text":"December to March is the classic honeymoon season — the south and west coasts are at their best, whale watching peaks off Mirissa, and the weather is reliably sunny. July and August are also excellent, with the east coast beaches at their finest and the Kandy Esala Perahera festival as a highlight."}},{"@type":"Question","name":"How much does a Sri Lanka honeymoon cost?","acceptedAnswer":{"@type":"Answer","text":"A luxury 10-night honeymoon in Sri Lanka typically costs USD 3,000–6,000 per couple including accommodation, private transfers, and guided tours, depending on your hotel choices. Sri Lanka offers exceptional value compared to other tropical honeymoon destinations."}},{"@type":"Question","name":"What is the most romantic place in Sri Lanka?","acceptedAnswer":{"@type":"Answer","text":"Mirissa and Tangalle for beach lovers; Kandy for cultural romance with the Temple of the Tooth and lush hills; Nuwara Eliya for cool-climate rose gardens and boutique colonial hotels; and the Cultural Triangle for exploring ancient ruins together."}},{"@type":"Question","name":"Is Sri Lanka safe for tourists?","acceptedAnswer":{"@type":"Answer","text":"Yes, Sri Lanka is generally very safe for tourists. The country is known for its warm, hospitable culture. Exercise normal travel precautions, check your government's travel advisory before you go, and book through a reputable local travel agency for the smoothest experience."}}]}</script>
   <link rel="stylesheet" href="css/style.css?v=32">
   <style>
     .post-hero{position:relative;height:65vh;min-height:440px;display:flex;align-items:flex-end;padding:48px 40px;overflow:hidden}
@@ -53,6 +54,12 @@
     .share-btns{display:flex;gap:10px;flex-wrap:wrap}
     .share-btn{padding:8px 18px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'Poppins',sans-serif}
     .share-btn-fb{background:#1877F2;color:white}.share-btn-wa{background:#25D366;color:white}.share-btn-copy{background:var(--light);color:var(--dark);border:1px solid var(--light-gray)}
+    .faq-section{margin-top:40px;padding-top:32px;border-top:2px solid var(--light-gray)}
+    .faq-section h2{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:20px}
+    .faq-item{border:1px solid var(--light-gray);border-radius:10px;margin-bottom:10px;overflow:hidden}
+    .faq-question{padding:16px 20px;font-size:15px;font-weight:700;color:var(--dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff}
+    .faq-question:hover{background:#F8FAFC}.faq-question::after{content:'+';font-size:20px;color:var(--navy);font-weight:400;flex-shrink:0}
+    .faq-question.open::after{content:'−'}.faq-answer{display:none;padding:0 20px 16px;font-size:14px;color:#374151;line-height:1.75}.faq-answer.open{display:block}
     .post-sidebar{align-self:start;position:sticky;top:100px}
     .sidebar-card{background:var(--white);border-radius:var(--radius);padding:22px;box-shadow:var(--card-shadow);margin-bottom:20px}
     .sidebar-card h3{font-size:14px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:16px}
@@ -164,6 +171,15 @@
 
         <p>At HighFlyer Travel, we specialise in crafting honeymoon packages tailored to exactly what you want — whether that's pure beach luxury, a mix of culture and nature, or an adventure itinerary for active couples. <a href="contact.html">Contact our team</a> for a fully customised honeymoon quote — no two itineraries are the same.</p>
 
+        <div class="faq-section">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-item"><div class="faq-question">Is Sri Lanka good for a honeymoon?</div><div class="faq-answer">Sri Lanka is one of Asia's finest honeymoon destinations. It offers the rare combination of pristine beaches, ancient cultural sites, misty hill-country, and world-class boutique hotels — all within a compact, easy-to-travel island. It is also significantly more affordable than the Maldives or Bali.</div></div>
+          <div class="faq-item"><div class="faq-question">When is the best time for a Sri Lanka honeymoon?</div><div class="faq-answer">December to March is the classic honeymoon season — the south and west coasts are at their best, whale watching peaks off Mirissa, and the weather is reliably sunny. July and August are also excellent, with the east coast beaches at their finest.</div></div>
+          <div class="faq-item"><div class="faq-question">How much does a Sri Lanka honeymoon cost?</div><div class="faq-answer">A luxury 10-night honeymoon typically costs USD 3,000–6,000 per couple including accommodation, private transfers, and guided tours. Sri Lanka offers exceptional value compared to other tropical honeymoon destinations.</div></div>
+          <div class="faq-item"><div class="faq-question">What is the most romantic place in Sri Lanka?</div><div class="faq-answer">Mirissa and Tangalle for beach romance; Kandy for cultural charm with the Temple of the Tooth and lush hills; Nuwara Eliya for cool-climate rose gardens and boutique colonial hotels; and the Cultural Triangle for exploring ancient ruins together.</div></div>
+          <div class="faq-item"><div class="faq-question">Is Sri Lanka safe for tourists?</div><div class="faq-answer">Yes, Sri Lanka is generally very safe for tourists. The country is known for its warm, hospitable culture. Exercise normal travel precautions and check your government's travel advisory before you go.</div></div>
+        </div>
+
         <div class="post-tags">
           <span class="post-tag">Sri Lanka</span><span class="post-tag">Honeymoon</span><span class="post-tag">Romance</span><span class="post-tag">Couples Travel</span><span class="post-tag">Luxury Travel</span>
         </div>
@@ -216,5 +232,6 @@
 
   <script src="js/main.js?v=13"></script>
   <script>function copyUrl(btn){navigator.clipboard.writeText(location.href).then(()=>{btn.textContent='✓ Copied!';setTimeout(()=>btn.textContent='🔗 Copy Link',2000)})}</script>
+  <script>document.querySelectorAll('.faq-question').forEach(q=>{q.addEventListener('click',()=>{q.classList.toggle('open');q.nextElementSibling.classList.toggle('open')})})</script>
 </body>
 </html>

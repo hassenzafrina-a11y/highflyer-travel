@@ -25,6 +25,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.highflyertravel.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.highflyertravel.com/blog.html"},{"@type":"ListItem","position":3,"name":"Best Beaches in Sri Lanka","item":"https://www.highflyertravel.com/blog-best-beaches-sri-lanka.html"}]}
   </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best beach in Sri Lanka?","acceptedAnswer":{"@type":"Answer","text":"Mirissa is widely considered Sri Lanka's best all-round beach — a crescent bay with calm swimming water, lively beach strip, and best blue whale watching in Asia. For seclusion, Tangalle is excellent. For surfing, Arugam Bay is world-class."}},{"@type":"Question","name":"When is the best time to visit Sri Lanka beaches?","acceptedAnswer":{"@type":"Answer","text":"South and west coast (Mirissa, Unawatuna, Hikkaduwa) is best November to April. East coast (Trincomalee, Arugam Bay) is best May to September. There is beach weather somewhere in Sri Lanka year-round."}},{"@type":"Question","name":"Is Mirissa or Unawatuna better?","acceptedAnswer":{"@type":"Answer","text":"Both are excellent but different. Mirissa is more dramatic with better whale watching. Unawatuna is calmer, great for families and snorkelling, and close to UNESCO Galle Fort."}},{"@type":"Question","name":"How far are the beaches from Colombo?","acceptedAnswer":{"@type":"Answer","text":"Unawatuna and Galle are about 1.5 hours via the Southern Expressway. Mirissa is 2.5 hours. All south coast beaches are reachable on arrival day from Colombo airport."}},{"@type":"Question","name":"Are Sri Lanka beaches safe for swimming?","acceptedAnswer":{"@type":"Answer","text":"South coast beaches are calm and safe November to April. During the southwest monsoon (May–September), currents can be strong on the south coast — swim at flagged areas only. East coast beaches are very calm May to September."}}]}</script>
   <link rel="stylesheet" href="css/style.css?v=32">
   <style>
     .post-hero{position:relative;height:65vh;min-height:440px;display:flex;align-items:flex-end;padding:48px 40px;overflow:hidden}
@@ -68,6 +69,15 @@
     .cta-sidebar{background:linear-gradient(135deg,var(--navy),var(--purple));border-radius:var(--radius);padding:24px;color:var(--white);text-align:center}
     .cta-sidebar h3{font-size:16px;font-weight:700;margin-bottom:10px;color:var(--white)}
     .cta-sidebar p{font-size:13px;opacity:0.85;margin-bottom:16px}
+    .faq-section{margin-top:40px;padding-top:32px;border-top:2px solid var(--light-gray)}
+    .faq-section h2{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:20px}
+    .faq-item{border:1px solid var(--light-gray);border-radius:10px;margin-bottom:10px;overflow:hidden}
+    .faq-question{padding:16px 20px;font-size:15px;font-weight:700;color:var(--dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff}
+    .faq-question:hover{background:#F8FAFC}
+    .faq-question::after{content:'+';font-size:20px;color:var(--navy);font-weight:400;flex-shrink:0}
+    .faq-question.open::after{content:'−'}
+    .faq-answer{display:none;padding:0 20px 16px;font-size:14px;color:#374151;line-height:1.75}
+    .faq-answer.open{display:block}
     @media(max-width:900px){.post-body-wrapper{grid-template-columns:1fr;padding:32px 20px}.post-sidebar{position:static}.post-hero{padding:32px 20px}}
   </style>
 </head>
@@ -169,6 +179,15 @@
 
         <p>Not sure which beaches to include in your Sri Lanka itinerary? <a href="contact.html">Talk to our team</a> — we build custom beach-focused itineraries for every type of traveller, from families to honeymooners to solo adventurers.</p>
 
+        <div class="faq-section">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-item"><div class="faq-question">What is the best beach in Sri Lanka?</div><div class="faq-answer">Mirissa is widely considered Sri Lanka's best all-round beach — a beautiful crescent bay with calm swimming water, a lively beach strip, and the best blue whale watching in Asia from November to April. For seclusion and luxury, Tangalle on the south coast is a close second. For surfing, Arugam Bay on the east coast is world-class.</div></div>
+          <div class="faq-item"><div class="faq-question">When is the best time to visit Sri Lanka beaches?</div><div class="faq-answer">It depends on the coast. The south and west coast (Mirissa, Unawatuna, Hikkaduwa, Galle) is best from November to April. The east coast (Trincomalee, Arugam Bay) is best from May to September. Sri Lanka essentially has beach weather somewhere on the island year-round.</div></div>
+          <div class="faq-item"><div class="faq-question">Is Mirissa or Unawatuna better?</div><div class="faq-answer">Both are excellent but different. Mirissa is more dramatic — a steeper crescent bay, better whale watching, and a more vibrant beach scene. Unawatuna near Galle is calmer, great for families and snorkelling, and closer to the UNESCO-listed Galle Fort for cultural sightseeing. Many visitors include both on a south coast itinerary.</div></div>
+          <div class="faq-item"><div class="faq-question">How far are the beaches from Colombo?</div><div class="faq-answer">Unawatuna and Galle are approximately 1.5 hours from Colombo via the Southern Expressway. Mirissa is about 2.5 hours. Trincomalee on the east coast is approximately 4–5 hours by road. All south coast beaches are easily reached on a drive from Colombo airport on arrival day.</div></div>
+          <div class="faq-item"><div class="faq-question">Are Sri Lanka beaches safe for swimming?</div><div class="faq-answer">Most beaches are safe for swimming in season. South coast beaches like Unawatuna and Mirissa are sheltered and calm from November to April. During the southwest monsoon (May–September), south coast beaches can have strong currents — swim at flagged beaches only. East coast beaches are very calm and safe May to September.</div></div>
+        </div>
+
         <div class="post-tags">
           <span class="post-tag">Sri Lanka</span><span class="post-tag">Beaches</span><span class="post-tag">Mirissa</span><span class="post-tag">Arugam Bay</span><span class="post-tag">Inbound Travel</span>
         </div>
@@ -228,6 +247,9 @@
   </footer>
 
   <script src="js/main.js?v=13"></script>
-  <script>function copyUrl(btn){navigator.clipboard.writeText(location.href).then(()=>{btn.textContent='✓ Copied!';setTimeout(()=>btn.textContent='🔗 Copy Link',2000)})}</script>
+  <script>
+    function copyUrl(btn){navigator.clipboard.writeText(location.href).then(()=>{btn.textContent='✓ Copied!';setTimeout(()=>btn.textContent='🔗 Copy Link',2000)})}
+    document.querySelectorAll('.faq-question').forEach(q=>{q.addEventListener('click',()=>{q.classList.toggle('open');q.nextElementSibling.classList.toggle('open')})});
+  </script>
 </body>
 </html>
