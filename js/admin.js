@@ -289,8 +289,18 @@ function savePost(publish) {
     if (token) {
       publishToGitHub(postData);
     } else {
-      showToast('Post saved locally. Add a GitHub token in Settings to push to the live site.');
-      showPanel('posts');
+      // No token — redirect to Settings with the field highlighted
+      showPanel('settings');
+      setTimeout(() => {
+        const field = document.getElementById('github-token');
+        if (field) {
+          field.focus();
+          field.style.borderColor = '#EF4444';
+          field.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.2)';
+          setTimeout(() => { field.style.borderColor = ''; field.style.boxShadow = ''; }, 4000);
+        }
+        showToast('⚠️ Paste your GitHub token below to publish posts live.', 6000);
+      }, 150);
     }
   } else {
     showToast('Draft saved!');
@@ -381,15 +391,23 @@ function doDelete() {
 // ─── SETTINGS ────────────────────────────────
 function loadSettings() {
   const tokenInput = document.getElementById('github-token');
-  if (tokenInput) {
-    tokenInput.value = getGithubToken();
+  const badge = document.getElementById('token-status-badge');
+  const token = getGithubToken();
+  if (tokenInput) tokenInput.value = token;
+  if (badge) {
+    if (token) {
+      badge.innerHTML = '<span style="color:#059669;font-size:13px;font-weight:600">✓ Token saved — publishing is active</span>';
+    } else {
+      badge.innerHTML = '<span style="color:#EF4444;font-size:13px;font-weight:600">⚠️ No token — posts will not go live until you add one</span>';
+    }
   }
 }
 
 function saveSettings() {
   const token = document.getElementById('github-token')?.value.trim() || '';
   setGithubToken(token);
-  showToast(token ? 'Settings saved! GitHub token stored.' : 'Settings saved. Token removed.');
+  showToast(token ? '✅ Token saved! You can now publish posts live.' : 'Token removed.');
+  loadSettings();
 }
 
 async function testGithubToken() {
@@ -940,12 +958,14 @@ ${postUrls}
 }
 
 // ─── TOAST ───────────────────────────────────
-function showToast(msg) {
+function showToast(msg, duration) {
+  const ms = duration || 4000;
+  const isWarn = msg.startsWith('⚠️');
   const toast = document.createElement('div');
   toast.textContent = msg;
   Object.assign(toast.style, {
     position: 'fixed', bottom: '24px', right: '24px',
-    background: 'var(--navy)', color: 'white',
+    background: isWarn ? '#B45309' : 'var(--navy)', color: 'white',
     padding: '14px 24px', borderRadius: '8px',
     fontFamily: 'Poppins, sans-serif', fontSize: '14px',
     boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
@@ -954,7 +974,7 @@ function showToast(msg) {
   });
   document.body.appendChild(toast);
   setTimeout(() => toast.style.opacity = '1', 10);
-  setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 4000);
+  setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, ms);
 }
 
 // ─── PROMOTIONS ───────────────────────────────
