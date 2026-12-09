@@ -825,3 +825,33 @@ footer ul a:hover { color: var(--gold); }
 @media (max-width: 600px) {
   .instagram-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ─── PARALLAX PLANE SKETCHES ─── */
+.hf-sketch {
+  position: absolute;
+  pointer-events: none;
+  color: rgba(255,255,255,0.18);
+  will-change: transform;
+  transition: transform 0.05s linear;
+}
+.hf-sketch--tr {
+  top: 12%;
+  right: 4%;
+  width: clamp(90px, 10vw, 150px);
+  animation: hf-float 7s ease-in-out infinite;
+}
+.hf-sketch--bl {
+  bottom: 18%;
+  left: 3%;
+  width: clamp(60px, 7vw, 110px);
+  animation: hf-float 9s ease-in-out infinite reverse;
+}
+@keyframes hf-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-10px) rotate(1.5deg); }
+  66%       { transform: translateY(6px) rotate(-1deg); }
+}
+@media (max-width: 768px) {
+  .hf-sketch--bl { display: none; }
+  .hf-sketch--tr { width: 70px; opacity: 0.7; }
+}
