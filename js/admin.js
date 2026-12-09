@@ -103,11 +103,16 @@ function renderDashboard() {
   const drafts = posts.filter(p => !p.published).length;
   const categories = [...new Set(posts.map(p => p.category))].length;
 
+  const pending = posts.filter(p => p.pendingReview && !p.published).length;
   setEl('stat-total', posts.length);
   setEl('stat-published', published);
   setEl('stat-drafts', drafts);
   setEl('stat-categories', categories);
   setEl('stat-promos', getPromos().filter(p => p.active).length);
+  // Show pending reviews badge on drafts card if any
+  const draftsCard = document.querySelector('[data-panel="posts"]');
+  const pendingBadge = document.getElementById('pending-review-badge');
+  if (pendingBadge) pendingBadge.textContent = pending > 0 ? ` (${pending} awaiting review)` : '';
 
   const recentBody = document.getElementById('recent-posts-body');
   if (!recentBody) return;
@@ -122,7 +127,7 @@ function renderDashboard() {
         </div>
       </td>
       <td>${p.category}</td>
-      <td><span class="status-badge ${p.published ? 'status-published' : 'status-draft'}">${p.published ? 'Published' : 'Draft'}</span></td>
+      <td><span class="status-badge ${p.published ? 'status-published' : p.pendingReview ? 'status-pending' : 'status-draft'}">${p.published ? 'Published' : p.pendingReview ? '⏳ Pending Review' : 'Draft'}</span></td>
       <td>${formatDate(p.date)}</td>
       <td>
         <div class="table-actions">
@@ -153,7 +158,7 @@ function renderPostsTable() {
       </td>
       <td>${p.category}</td>
       <td>${p.author}</td>
-      <td><span class="status-badge ${p.published ? 'status-published' : 'status-draft'}">${p.published ? 'Published' : 'Draft'}</span></td>
+      <td><span class="status-badge ${p.published ? 'status-published' : p.pendingReview ? 'status-pending' : 'status-draft'}">${p.published ? 'Published' : p.pendingReview ? '⏳ Pending Review' : 'Draft'}</span></td>
       <td>${formatDate(p.date)}</td>
       <td>
         <div class="table-actions">
@@ -191,7 +196,7 @@ function searchPosts(query) {
       </td>
       <td>${p.category}</td>
       <td>${p.author}</td>
-      <td><span class="status-badge ${p.published ? 'status-published' : 'status-draft'}">${p.published ? 'Published' : 'Draft'}</span></td>
+      <td><span class="status-badge ${p.published ? 'status-published' : p.pendingReview ? 'status-pending' : 'status-draft'}">${p.published ? 'Published' : p.pendingReview ? '⏳ Pending Review' : 'Draft'}</span></td>
       <td>${formatDate(p.date)}</td>
       <td>
         <div class="table-actions">
@@ -205,8 +210,17 @@ function searchPosts(query) {
 }
 
 // ─── EDITOR ──────────────────────────────────
+function updatePublishBtnLabel() {
+  const label = isSuperAdmin() ? 'Publish ✈' : '📤 Request Publish';
+  ['publish-btn-top', 'publish-btn-bottom'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) btn.textContent = label;
+  });
+}
+
 function resetEditor() {
   editingPostId = null;
+  updatePublishBtnLabel();
   setVal('post-title', '');
   setVal('post-category', '');
   setVal('post-tags', '');
@@ -230,6 +244,7 @@ function editPost(id) {
 
   editingPostId = id;
   showPanel('new');
+  updatePublishBtnLabel();
 
   const heading = document.getElementById('editor-heading');
   if (heading) heading.textContent = 'Edit Post';
@@ -285,13 +300,18 @@ function savePost(publish) {
   savePosts(posts);
 
   if (shouldPublish) {
+    if (!isSuperAdmin()) {
+      // Non-admin: save as draft and send review request
+      requestPublish(postData);
+      return;
+    }
     const token = getGithubToken();
     if (token) {
       publishToGitHub(postData);
     } else {
-      // No token — redirect to Settings with the field highlighted
       showPanel('settings');
       setTimeout(() => {
+        showTokenEdit();
         const field = document.getElementById('github-token');
         if (field) {
           field.focus();
@@ -305,6 +325,63 @@ function savePost(publish) {
   } else {
     showToast('Draft saved!');
     showPanel('posts');
+  }
+}
+
+function requestPublish(postData) {
+  postData.published = false;
+  postData.pendingReview = true;
+  const posts = getPosts();
+  const idx = posts.findIndex(p => p.id === postData.id);
+  if (idx > -1) posts[idx] = postData; else posts.unshift(postData);
+  savePosts(posts);
+
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(postData))));
+  fetch('https://formspree.io/f/xbgonayn', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      _subject: `📝 Review Request: ${postData.title}`,
+      name: postData.author,
+      post_title: postData.title,
+      post_category: postData.category,
+      post_date: postData.date,
+      message: `A blog post has been submitted for review.\n\nTitle: ${postData.title}\nAuthor: ${postData.author}\nCategory: ${postData.category}\n\nExcerpt:\n${postData.excerpt}\n\n── IMPORT CODE (paste into Admin → Blog Posts → Import Post) ──\n${code}`
+    })
+  }).catch(() => {});
+
+  showToast('✅ Review request sent! Zafrina will be notified by email.', 5000);
+  showPanel('posts');
+}
+
+function showImportModal() {
+  const m = document.getElementById('import-modal');
+  if (m) { m.style.display = m.style.display === 'none' ? 'block' : 'none'; }
+}
+
+function hideImportModal() {
+  const m = document.getElementById('import-modal');
+  if (m) m.style.display = 'none';
+  const inp = document.getElementById('import-code-input');
+  if (inp) inp.value = '';
+}
+
+function importPost() {
+  const code = document.getElementById('import-code-input')?.value.trim();
+  if (!code) { alert('Paste the import code from the email first.'); return; }
+  try {
+    const post = JSON.parse(decodeURIComponent(escape(atob(code))));
+    post.published = false;
+    post.pendingReview = true;
+    const posts = getPosts();
+    const idx = posts.findIndex(p => p.id === post.id || p.slug === post.slug);
+    if (idx > -1) posts[idx] = post; else posts.unshift(post);
+    savePosts(posts);
+    hideImportModal();
+    renderPostsTable();
+    showToast(`"${post.title}" imported as draft. Review and publish when ready.`, 5000);
+  } catch (e) {
+    alert('Invalid import code. Copy the full code block from the email and try again.');
   }
 }
 
@@ -390,17 +467,27 @@ function doDelete() {
 
 // ─── SETTINGS ────────────────────────────────
 function loadSettings() {
-  const tokenInput = document.getElementById('github-token');
-  const badge = document.getElementById('token-status-badge');
   const token = getGithubToken();
-  if (tokenInput) tokenInput.value = token;
-  if (badge) {
-    if (token) {
-      badge.innerHTML = '<span style="color:#059669;font-size:13px;font-weight:600">✓ Token saved — publishing is active</span>';
-    } else {
-      badge.innerHTML = '<span style="color:#EF4444;font-size:13px;font-weight:600">⚠️ No token — posts will not go live until you add one</span>';
-    }
+  const savedView = document.getElementById('token-saved-view');
+  const editView = document.getElementById('token-edit-view');
+  const tokenInput = document.getElementById('github-token');
+  if (token) {
+    if (savedView) savedView.style.display = 'block';
+    if (editView) editView.style.display = 'none';
+    if (tokenInput) tokenInput.value = '';
+  } else {
+    if (savedView) savedView.style.display = 'none';
+    if (editView) editView.style.display = 'block';
+    if (tokenInput) tokenInput.value = '';
+    const badge = document.getElementById('token-status-badge');
+    if (badge) badge.innerHTML = '<span style="color:#EF4444;font-size:13px;font-weight:600">⚠️ No token — posts will not go live until you add one</span>';
   }
+}
+
+function showTokenEdit() {
+  document.getElementById('token-saved-view').style.display = 'none';
+  document.getElementById('token-edit-view').style.display = 'block';
+  setTimeout(() => document.getElementById('github-token')?.focus(), 50);
 }
 
 function saveSettings() {
