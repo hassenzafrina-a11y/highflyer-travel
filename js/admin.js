@@ -999,7 +999,8 @@ function showPromoEditor(promo) {
   document.getElementById('promo-tagline-input').value = promo?.tagline || '';
   document.getElementById('promo-badge-input').value = promo?.badge || '✈️ Hot Deal';
   document.getElementById('promo-cta-text-input').value = promo?.ctaText || 'Book Now';
-  document.getElementById('promo-cta-link-input').value = promo?.ctaLink || 'contact.html';
+  const ctaLinkEl = document.getElementById('promo-cta-link-input');
+  if (ctaLinkEl) ctaLinkEl.value = promo?.ctaLink || 'contact.html';
   document.getElementById('promo-bg-input').value = promo?.bgColor || '#1a2460';
   document.getElementById('promo-start-input').value = promo?.startDate || new Date().toISOString().split('T')[0];
   document.getElementById('promo-end-input').value = promo?.endDate || '';
@@ -1016,6 +1017,13 @@ function hidePromoEditor() {
 function savePromoForm() {
   const title = document.getElementById('promo-title-input')?.value.trim();
   if (!title) { alert('Please enter a promotion title.'); return; }
+  const startDate = document.getElementById('promo-start-input')?.value || '';
+  const endDate = document.getElementById('promo-end-input')?.value || '';
+  if (startDate && endDate && endDate < startDate) {
+    alert('End date cannot be earlier than the start date.');
+    document.getElementById('promo-end-input').focus();
+    return;
+  }
   const promos = getPromos();
   const data = {
     id: editingPromoId || 'promo-' + Date.now(),
@@ -1023,10 +1031,10 @@ function savePromoForm() {
     tagline: document.getElementById('promo-tagline-input')?.value.trim() || '',
     badge: document.getElementById('promo-badge-input')?.value.trim() || '',
     ctaText: document.getElementById('promo-cta-text-input')?.value.trim() || '',
-    ctaLink: document.getElementById('promo-cta-link-input')?.value.trim() || '',
+    ctaLink: document.getElementById('promo-cta-link-input')?.value || 'contact.html',
     bgColor: document.getElementById('promo-bg-input')?.value || '#1a2460',
-    startDate: document.getElementById('promo-start-input')?.value || '',
-    endDate: document.getElementById('promo-end-input')?.value || '',
+    startDate,
+    endDate,
     active: document.getElementById('promo-active-input')?.checked !== false
   };
   const idx = promos.findIndex(p => p.id === data.id);

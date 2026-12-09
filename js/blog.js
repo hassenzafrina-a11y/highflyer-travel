@@ -352,6 +352,19 @@ const seedPosts = [
     author: 'Zafrina Hassen',
     date: '2026-12-05',
     published: true
+  },
+  {
+    title: 'Sri Lanka Travel Guide: Weather, Food, Culture & Places',
+    slug: 'sri-lanka-travel-guide-weather-food-culture-and-places',
+    category: 'Sri Lanka',
+    tags: ['Sri Lanka', 'Travel Guide', 'Weather', 'Food', 'Culture', 'Places to Visit'],
+    image: 'https://images.unsplash.com/photo-1546961342-ea5f62d6a2b1?w=800&q=80',
+    imageAlt: 'Stilt fishermen at sunset on the southern coast of Sri Lanka',
+    excerpt: 'Plan your Sri Lanka trip: best time to visit by month, must-try food, cultural etiquette, top places to see, and practical tips from local experts.',
+    content: '',
+    author: 'Sasanka Atapattu',
+    date: '2026-12-09',
+    published: true
   }
 ];
 
