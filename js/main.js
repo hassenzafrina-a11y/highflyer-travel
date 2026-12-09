@@ -450,9 +450,11 @@ function loadHomeBlogPosts() {
   const container = document.querySelector('.home-blog-grid');
   if (!container) return;
 
-  const posts = JSON.parse(localStorage.getItem('hf_posts_v3') || '[]')
-    .filter(p => p.published)
-    .slice(0, 3);
+  // Use blog.js getPosts() if available (seeds data), else fall back to raw key
+  const allPosts = typeof getPosts === 'function'
+    ? getPosts()
+    : JSON.parse(localStorage.getItem('hf_posts_v4') || localStorage.getItem('hf_posts_v3') || '[]');
+  const posts = allPosts.filter(p => p.published).slice(0, 3);
 
   if (posts.length === 0) {
     container.innerHTML = '<p style="text-align:center;color:var(--gray);grid-column:1/-1">No blog posts yet. Check back soon!</p>';
