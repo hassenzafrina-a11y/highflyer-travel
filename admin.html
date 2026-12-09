@@ -252,45 +252,50 @@
 
           <!-- Stat cards -->
           <div class="admin-stats">
-            <div class="admin-stat-card">
+            <div class="admin-stat-card stat-card-link" onclick="showPanel('new')" role="button" tabindex="0" title="Write a new post" style="cursor:pointer">
               <div class="stat-icon-wrap" style="--ic:#3B4FE4;--ib:#EEF0FD">✍️</div>
               <div class="stat-body">
                 <p class="stat-label">Total Posts</p>
                 <h3 id="stat-total">0</h3>
                 <p class="stat-sub">All blog posts</p>
               </div>
+              <span class="stat-cta">+ New →</span>
             </div>
-            <div class="admin-stat-card" style="--accent:#7C3AED">
+            <div class="admin-stat-card stat-card-link" style="--accent:#7C3AED;cursor:pointer" onclick="showPanel('posts')" role="button" tabindex="0" title="View published posts">
               <div class="stat-icon-wrap" style="--ic:#7C3AED;--ib:#F3E8FF">🌐</div>
               <div class="stat-body">
                 <p class="stat-label">Published</p>
                 <h3 id="stat-published">0</h3>
                 <p class="stat-sub">Live on site</p>
               </div>
+              <span class="stat-cta">View →</span>
             </div>
-            <div class="admin-stat-card" style="--accent:#D97706">
+            <div class="admin-stat-card stat-card-link" style="--accent:#D97706;cursor:pointer" onclick="showPanel('posts')" role="button" tabindex="0" title="View draft posts">
               <div class="stat-icon-wrap" style="--ic:#D97706;--ib:#FFFBEB">📝</div>
               <div class="stat-body">
                 <p class="stat-label">Drafts</p>
                 <h3 id="stat-drafts">0</h3>
                 <p class="stat-sub">Unpublished</p>
               </div>
+              <span class="stat-cta">View →</span>
             </div>
-            <div class="admin-stat-card" style="--accent:#059669">
+            <div class="admin-stat-card stat-card-link" style="--accent:#059669;cursor:pointer" onclick="showPanel('posts')" role="button" tabindex="0" title="Browse all categories">
               <div class="stat-icon-wrap" style="--ic:#059669;--ib:#ECFDF5">🗂️</div>
               <div class="stat-body">
                 <p class="stat-label">Categories</p>
                 <h3 id="stat-categories">0</h3>
                 <p class="stat-sub">Topic areas</p>
               </div>
+              <span class="stat-cta">View →</span>
             </div>
-            <div class="admin-stat-card" style="--accent:#DC2626">
+            <div class="admin-stat-card stat-card-link" style="--accent:#DC2626;cursor:pointer" onclick="showPanel('promotions');setTimeout(()=>showPromoEditor(null),80)" role="button" tabindex="0" title="Add a new promotion">
               <div class="stat-icon-wrap" style="--ic:#DC2626;--ib:#FEE2E2">🎯</div>
               <div class="stat-body">
                 <p class="stat-label">Active Promos</p>
                 <h3 id="stat-promos">0</h3>
                 <p class="stat-sub">Live deals</p>
               </div>
+              <span class="stat-cta">+ New →</span>
             </div>
           </div>
 
