@@ -721,12 +721,26 @@
               <li>Paste it below and click <strong>Publish Tracking</strong></li>
               <li>That's it — visitor data starts flowing in minutes</li>
             </ol>
-            <div class="settings-row">
-              <div class="form-group">
-                <label for="ga-id-input">GA4 Measurement ID</label>
-                <input type="text" id="ga-id-input" placeholder="G-XXXXXXXXXX" style="font-family:monospace;letter-spacing:1px;text-transform:uppercase" oninput="this.value=this.value.toUpperCase()">
+            <!-- GA4 ID — saved view -->
+            <div id="ga-id-saved-view" style="display:none;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px">
+                <span style="color:#059669;font-size:18px">✓</span>
+                <div style="flex:1">
+                  <div style="font-size:12px;font-weight:700;color:#059669">GA4 tracking active</div>
+                  <div id="ga-id-display" style="font-size:13px;color:var(--dark);font-family:monospace;letter-spacing:1px"></div>
+                </div>
+                <button class="btn btn-outline" style="color:var(--navy);border-color:var(--navy);padding:7px 14px;font-size:12px" onclick="showGaIdEdit()">Edit ID</button>
               </div>
-              <button class="btn btn-navy" style="padding:11px 20px;font-size:13px;white-space:nowrap;flex-shrink:0" onclick="publishAnalyticsToGitHub()">🚀 Publish Tracking</button>
+            </div>
+            <!-- GA4 ID — edit view -->
+            <div id="ga-id-edit-view">
+              <div class="settings-row">
+                <div class="form-group">
+                  <label for="ga-id-input">GA4 Measurement ID</label>
+                  <input type="text" id="ga-id-input" placeholder="G-XXXXXXXXXX" style="font-family:monospace;letter-spacing:1px;text-transform:uppercase" oninput="this.value=this.value.toUpperCase()">
+                </div>
+                <button class="btn btn-navy" style="padding:11px 20px;font-size:13px;white-space:nowrap;flex-shrink:0" onclick="publishAnalyticsToGitHub()">🚀 Publish Tracking</button>
+              </div>
             </div>
             <div class="token-hint" style="margin-top:12px">
               Tracking includes: Page views · Visitor locations · WhatsApp FAB clicks · Call button clicks · Email clicks · Quote CTA clicks · Blog post reads
@@ -736,12 +750,26 @@
           <div class="settings-section">
             <h3>📈 Embed Your Analytics Report</h3>
             <p>Create a <a href="https://lookerstudio.google.com" target="_blank" rel="noopener" style="color:var(--navy)">Looker Studio</a> report connected to your GA4 → Share → Embed → paste the embed URL here to view it in this panel.</p>
-            <div class="settings-row" style="margin-bottom:16px">
-              <div class="form-group">
-                <label for="looker-url-input">Looker Studio Embed URL</label>
-                <input type="text" id="looker-url-input" placeholder="https://lookerstudio.google.com/embed/reporting/…">
+            <!-- Looker URL — saved view -->
+            <div id="looker-saved-view" style="display:none;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px">
+                <span style="color:#059669;font-size:18px">✓</span>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:12px;font-weight:700;color:#059669">Looker Studio report embedded</div>
+                  <div id="looker-url-display" style="font-size:12px;color:var(--gray);overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+                </div>
+                <button class="btn btn-outline" style="color:var(--navy);border-color:var(--navy);padding:7px 14px;font-size:12px;flex-shrink:0" onclick="showLookerEdit()">Edit URL</button>
               </div>
-              <button class="btn btn-outline" style="color:var(--navy);border-color:var(--navy);padding:11px 18px;font-size:13px;white-space:nowrap;flex-shrink:0" onclick="saveAnalyticsSettings()">Save &amp; Embed</button>
+            </div>
+            <!-- Looker URL — edit view -->
+            <div id="looker-edit-view" style="margin-bottom:16px">
+              <div class="settings-row">
+                <div class="form-group">
+                  <label for="looker-url-input">Looker Studio Embed URL</label>
+                  <input type="text" id="looker-url-input" placeholder="https://lookerstudio.google.com/embed/reporting/…">
+                </div>
+                <button class="btn btn-outline" style="color:var(--navy);border-color:var(--navy);padding:11px 18px;font-size:13px;white-space:nowrap;flex-shrink:0" onclick="saveAnalyticsSettings()">Save &amp; Embed</button>
+              </div>
             </div>
             <div id="looker-embed-wrap" style="margin-top:8px;min-height:80px">
               <div style="text-align:center;padding:48px 20px;color:var(--gray);font-size:14px">No report embedded yet. Follow the steps above to connect Looker Studio.</div>

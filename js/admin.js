@@ -1288,20 +1288,64 @@ function getGaId() { return localStorage.getItem(GA_ID_KEY) || ''; }
 function getLookerUrl() { return localStorage.getItem(LOOKER_URL_KEY) || ''; }
 
 function loadAnalyticsSettings() {
-  const idInput = document.getElementById('ga-id-input');
+  const gaId = getGaId();
+  const lookerUrl = getLookerUrl();
+
+  // GA4 ID view toggle
+  const gaIdSaved = document.getElementById('ga-id-saved-view');
+  const gaIdEdit = document.getElementById('ga-id-edit-view');
+  const gaIdDisplay = document.getElementById('ga-id-display');
+  const gaIdInput = document.getElementById('ga-id-input');
+  if (gaId) {
+    if (gaIdSaved) gaIdSaved.style.display = 'block';
+    if (gaIdEdit) gaIdEdit.style.display = 'none';
+    if (gaIdDisplay) gaIdDisplay.textContent = gaId;
+    if (gaIdInput) gaIdInput.value = '';
+  } else {
+    if (gaIdSaved) gaIdSaved.style.display = 'none';
+    if (gaIdEdit) gaIdEdit.style.display = 'block';
+    if (gaIdInput) gaIdInput.value = '';
+  }
+
+  // Looker URL view toggle
+  const lookerSaved = document.getElementById('looker-saved-view');
+  const lookerEdit = document.getElementById('looker-edit-view');
+  const lookerDisplay = document.getElementById('looker-url-display');
   const lookerInput = document.getElementById('looker-url-input');
-  if (idInput) idInput.value = getGaId();
-  if (lookerInput) lookerInput.value = getLookerUrl();
+  if (lookerUrl) {
+    if (lookerSaved) lookerSaved.style.display = 'block';
+    if (lookerEdit) lookerEdit.style.display = 'none';
+    if (lookerDisplay) lookerDisplay.textContent = lookerUrl;
+    if (lookerInput) lookerInput.value = '';
+  } else {
+    if (lookerSaved) lookerSaved.style.display = 'none';
+    if (lookerEdit) lookerEdit.style.display = 'block';
+    if (lookerInput) lookerInput.value = '';
+  }
+
   renderLookerEmbed();
+}
+
+function showGaIdEdit() {
+  document.getElementById('ga-id-saved-view').style.display = 'none';
+  document.getElementById('ga-id-edit-view').style.display = 'block';
+  setTimeout(() => document.getElementById('ga-id-input')?.focus(), 50);
+}
+
+function showLookerEdit() {
+  document.getElementById('looker-saved-view').style.display = 'none';
+  document.getElementById('looker-edit-view').style.display = 'block';
+  setTimeout(() => document.getElementById('looker-url-input')?.focus(), 50);
 }
 
 function saveAnalyticsSettings() {
   const id = document.getElementById('ga-id-input')?.value.trim() || '';
   const looker = document.getElementById('looker-url-input')?.value.trim() || '';
   if (id && !id.startsWith('G-')) { showToast('GA4 Measurement ID should start with G-'); return; }
-  localStorage.setItem(GA_ID_KEY, id);
-  localStorage.setItem(LOOKER_URL_KEY, looker);
+  if (id) localStorage.setItem(GA_ID_KEY, id);
+  if (looker) localStorage.setItem(LOOKER_URL_KEY, looker);
   showToast('Analytics settings saved.');
+  loadAnalyticsSettings();
   renderLookerEmbed();
 }
 
