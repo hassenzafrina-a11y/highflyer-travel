@@ -6,6 +6,26 @@ if (navbar) {
   });
 }
 
+// ─── PARALLAX PLANE SKETCHES ─────────────────
+(function() {
+  const sketches = document.querySelectorAll('.hf-sketch');
+  if (!sketches.length) return;
+  const speeds = [0.12, -0.08];
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      sketches.forEach((el, i) => {
+        const offset = y * (speeds[i] || 0.1);
+        el.style.transform = `translateY(${offset}px)`;
+      });
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+
 // ─── ACTIVE NAV LINK ─────────────────────────
 const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 document.querySelectorAll('.nav-links a').forEach(link => {
