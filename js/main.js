@@ -11,10 +11,13 @@ if (navbar) {
   const sketches = document.querySelectorAll('.hf-sketch');
   if (!sketches.length) return;
 
-  const scrollSpeeds  = [0.12, -0.08, 0.09, -0.11, 0.07, -0.13, 0.10, -0.06, 0.08, -0.10, 0.11, -0.07, 0.09, -0.08, 0.06];
-  const cursorDepths  = [0.025, -0.018, 0.020, -0.014, 0.016, -0.022, 0.012, -0.020, 0.018, -0.013, 0.022, -0.016, 0.019, -0.015, 0.011];
+  const scrollSpeeds = [0.12, -0.08, 0.09, -0.11, 0.07, -0.13, 0.10, -0.06, 0.08, -0.10, 0.11, -0.07, 0.09, -0.08, 0.06];
+  const cursorDepths = [0.65, -0.48, 0.55, -0.38, 0.42, -0.60, 0.32, -0.52, 0.48, -0.35, 0.58, -0.44, 0.50, -0.40, 0.30];
 
-  sketches.forEach(el => { el.dataset.baseTransform = el.style.transform || ''; });
+  sketches.forEach(el => {
+    el.dataset.baseTransform = el.style.transform || '';
+    el.style.transition = 'transform 0.18s ease-out';
+  });
 
   let scrollY = 0, cursorX = 0, cursorY = 0, ticking = false;
 
@@ -22,8 +25,8 @@ if (navbar) {
     sketches.forEach((el, i) => {
       const base = el.dataset.baseTransform;
       const sy = scrollY * scrollSpeeds[i % scrollSpeeds.length];
-      const cx = cursorX * cursorDepths[i % cursorDepths.length] * 55;
-      const cy = cursorY * cursorDepths[i % cursorDepths.length] * 38;
+      const cx = cursorX * cursorDepths[i % cursorDepths.length] * 40;
+      const cy = cursorY * cursorDepths[i % cursorDepths.length] * 28;
       el.style.transform = base
         ? `${base} translate(${cx}px, ${sy + cy}px)`
         : `translate(${cx}px, ${sy + cy}px)`;
