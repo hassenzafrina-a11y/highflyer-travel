@@ -529,6 +529,25 @@ function formatDate(dateStr) {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
+// ─── CURSOR-FOLLOWING SUITCASE ────────────────
+(function() {
+  const el = document.getElementById('hf-cursor-suit');
+  if (!el || window.matchMedia('(hover: none)').matches) return;
+  let tx = -200, ty = -200, lx = -200, ly = -200, visible = false;
+  document.addEventListener('mousemove', e => {
+    tx = e.clientX + 22;
+    ty = e.clientY + 22;
+    if (!visible) { el.style.opacity = '1'; visible = true; }
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => { el.style.opacity = '0'; visible = false; });
+  (function loop() {
+    lx += (tx - lx) * 0.14;
+    ly += (ty - ly) * 0.14;
+    el.style.transform = `translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px)`;
+    requestAnimationFrame(loop);
+  })();
+})();
+
 // ─── INIT ─────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   initSearch();
