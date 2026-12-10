@@ -838,9 +838,9 @@ footer ul a:hover { color: var(--gold); }
   transition: none;
 }
 .hf-sketch--tr {
-  top: 12%;
-  right: 4%;
-  width: clamp(90px, 10vw, 150px);
+  top: 15%;
+  right: 6%;
+  width: clamp(55px, 6vw, 90px);
 }
 .hf-sketch--bl {
   bottom: 18%;
