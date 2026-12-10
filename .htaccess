@@ -1,0 +1,10 @@
+Options -Indexes
+
+# Redirect non-www to www (301 permanent)
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^highflyertravel\.com$ [NC]
+RewriteRule ^(.*)$ https://www.highflyertravel.com/$1 [R=301,L]
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
