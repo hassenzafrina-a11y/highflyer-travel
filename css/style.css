@@ -852,9 +852,9 @@ footer ul a:hover { color: var(--gold); }
   66%       { transform: translateY(6px) rotate(-1deg); }
 }
 /* Section sketch colour variants */
-.hf-sketch--on-light { color: rgba(92,13,138,0.07); }
-.hf-sketch--on-white { color: rgba(92,13,138,0.06); }
-.hf-sketch--on-dark  { color: rgba(255,255,255,0.14); }
+.hf-sketch--on-light { color: rgba(92,13,138,0.18); }
+.hf-sketch--on-white { color: rgba(92,13,138,0.15); }
+.hf-sketch--on-dark  { color: rgba(255,255,255,0.28); }
 
 /* Section sketch positions */
 .hf-sketch--sect-tr { top: 7%; right: 2%; width: clamp(65px,7vw,110px); animation: hf-float 8s ease-in-out infinite; }

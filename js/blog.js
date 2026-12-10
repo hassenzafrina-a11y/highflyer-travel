@@ -362,24 +362,25 @@ const seedPosts = [
     imageAlt: 'Sigiriya Rock Fortress rising above the jungle in Sri Lanka at sunrise',
     excerpt: 'Plan your Sri Lanka trip: best time to visit by month, must-try food, cultural etiquette, top places to see, and practical tips from local experts.',
     content: '',
-    author: 'Sasanka Atapattu',
+    author: 'Zafrina Hassen',
     date: '2026-12-09',
     published: true
   }
 ];
 
 function initBlogData() {
-  if (!localStorage.getItem('hf_posts_v5')) {
+  if (!localStorage.getItem('hf_posts_v6')) {
     localStorage.removeItem('hf_posts');
     localStorage.removeItem('hf_posts_v2');
     localStorage.removeItem('hf_posts_v3');
     localStorage.removeItem('hf_posts_v4');
-    localStorage.setItem('hf_posts_v5', JSON.stringify(seedPosts));
+    localStorage.removeItem('hf_posts_v5');
+    localStorage.setItem('hf_posts_v6', JSON.stringify(seedPosts));
   }
 }
 
 function getPosts() {
-  return JSON.parse(localStorage.getItem('hf_posts_v5') || '[]');
+  return JSON.parse(localStorage.getItem('hf_posts_v6') || '[]');
 }
 
 function formatDate(dateStr) {
