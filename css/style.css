@@ -43,6 +43,7 @@ section:has(> .cta-banner) { padding-bottom: 0; }
 
 /* ─── TYPOGRAPHY ─── */
 h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark); line-height: 1.2; }
+.post-hero-content h1 { color: var(--white); }
 
 /* ─── BUTTONS ─── */
 .btn {
@@ -833,7 +834,7 @@ footer ul a:hover { color: var(--gold); }
 .hf-sketch {
   position: absolute;
   pointer-events: none;
-  color: rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.28);
   will-change: transform;
   transition: none;
 }
