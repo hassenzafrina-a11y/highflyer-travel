@@ -39,11 +39,16 @@ button { cursor: pointer; font-family: inherit; }
 
 .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
 section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
-section:has(> .cta-banner) { padding-bottom: 0; }
+section:has(> .cta-banner) { padding-bottom: 80px; }
+main > .cta-banner { width: calc(100% - 80px); max-width: 1120px; margin: 0 auto 80px; }
+section.home-cta { padding: 40px 40px 80px; }
+@media (max-width: 768px) { section.home-cta { padding: 40px 24px 80px; } }
+@media (max-width: 768px) { main > .cta-banner { width: calc(100% - 48px); } }
 
 /* ─── TYPOGRAPHY ─── */
 h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark); line-height: 1.2; }
 .post-hero-content h1 { color: var(--white); }
+.post-hero-content .blog-category { position: static; display: table; margin-bottom: 14px; }
 
 /* ─── BUTTONS ─── */
 .btn {
@@ -386,6 +391,7 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
 
 /* ─── WHY CARDS ─── */
 .why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+.why-grid-3 { grid-template-columns: repeat(3,1fr); }
 .why-card { text-align: center; padding: 36px 24px; border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--card-shadow); transition: all 0.3s; }
 .why-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(92,13,138,0.12); }
 .why-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--light); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px; transition: background 0.3s; }
@@ -780,6 +786,10 @@ footer ul a:hover { color: var(--gold); }
   .stats-inner { flex-direction: column; }
   .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 24px; }
   .stat-item:last-child { border-bottom: none; }
+  .stats-bar { padding: 40px 20px; }
+  .stats-grid { flex-wrap: wrap; row-gap: 24px; }
+  .stats-grid .stat-item { flex: 1 1 50%; min-width: 0; padding: 0 8px; border: none; }
+  .results-layout > * { min-width: 0; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
   .stats-cards { grid-template-columns: repeat(2,1fr); }
