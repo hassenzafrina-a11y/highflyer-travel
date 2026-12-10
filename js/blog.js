@@ -358,8 +358,8 @@ const seedPosts = [
     slug: 'sri-lanka-travel-guide-weather-food-culture-and-places',
     category: 'Sri Lanka',
     tags: ['Sri Lanka', 'Travel Guide', 'Weather', 'Food', 'Culture', 'Places to Visit'],
-    image: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?w=800&q=80',
-    imageAlt: 'Nine Arch Bridge with a blue train winding through lush green jungle in Ella, Sri Lanka',
+    image: 'https://images.unsplash.com/photo-1665849050332-8d5d7e59afb6?w=800&q=80',
+    imageAlt: 'Temple of the Tooth (Dalada Maligawa) in Kandy, Sri Lanka — white walls and golden roof',
     excerpt: 'Plan your Sri Lanka trip: best time to visit by month, must-try food, cultural etiquette, top places to see, and practical tips from local experts.',
     content: '',
     author: 'Zafrina Hassen',
@@ -369,7 +369,7 @@ const seedPosts = [
 ];
 
 function initBlogData() {
-  if (!localStorage.getItem('hf_posts_v8')) {
+  if (!localStorage.getItem('hf_posts_v9')) {
     localStorage.removeItem('hf_posts');
     localStorage.removeItem('hf_posts_v2');
     localStorage.removeItem('hf_posts_v3');
@@ -377,12 +377,13 @@ function initBlogData() {
     localStorage.removeItem('hf_posts_v5');
     localStorage.removeItem('hf_posts_v6');
     localStorage.removeItem('hf_posts_v7');
-    localStorage.setItem('hf_posts_v8', JSON.stringify(seedPosts));
+    localStorage.removeItem('hf_posts_v8');
+    localStorage.setItem('hf_posts_v9', JSON.stringify(seedPosts));
   }
 }
 
 function getPosts() {
-  return JSON.parse(localStorage.getItem('hf_posts_v8') || '[]');
+  return JSON.parse(localStorage.getItem('hf_posts_v9') || '[]');
 }
 
 function formatDate(dateStr) {
