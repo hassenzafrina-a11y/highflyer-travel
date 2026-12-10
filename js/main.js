@@ -10,21 +10,34 @@ if (navbar) {
 (function() {
   const sketches = document.querySelectorAll('.hf-sketch');
   if (!sketches.length) return;
-  const speeds = [0.12, -0.08, 0.09, -0.11, 0.07, -0.13, 0.10, -0.06, 0.08, -0.10, 0.11, -0.07, 0.09, -0.08, 0.06];
+
+  const scrollSpeeds  = [0.12, -0.08, 0.09, -0.11, 0.07, -0.13, 0.10, -0.06, 0.08, -0.10, 0.11, -0.07, 0.09, -0.08, 0.06];
+  const cursorDepths  = [0.025, -0.018, 0.020, -0.014, 0.016, -0.022, 0.012, -0.020, 0.018, -0.013, 0.022, -0.016, 0.019, -0.015, 0.011];
+
   sketches.forEach(el => { el.dataset.baseTransform = el.style.transform || ''; });
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const y = window.scrollY;
-      sketches.forEach((el, i) => {
-        const base = el.dataset.baseTransform;
-        const offset = y * (speeds[i % speeds.length]);
-        el.style.transform = base ? `${base} translateY(${offset}px)` : `translateY(${offset}px)`;
-      });
-      ticking = false;
+
+  let scrollY = 0, cursorX = 0, cursorY = 0, ticking = false;
+
+  function applyTransforms() {
+    sketches.forEach((el, i) => {
+      const base = el.dataset.baseTransform;
+      const sy = scrollY * scrollSpeeds[i % scrollSpeeds.length];
+      const cx = cursorX * cursorDepths[i % cursorDepths.length] * 55;
+      const cy = cursorY * cursorDepths[i % cursorDepths.length] * 38;
+      el.style.transform = base
+        ? `${base} translate(${cx}px, ${sy + cy}px)`
+        : `translate(${cx}px, ${sy + cy}px)`;
     });
+    ticking = false;
+  }
+
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(applyTransforms); } }
+
+  window.addEventListener('scroll',    () => { scrollY = window.scrollY; request(); }, { passive: true });
+  window.addEventListener('mousemove', (e) => {
+    cursorX = (e.clientX / window.innerWidth  - 0.5) * 2;
+    cursorY = (e.clientY / window.innerHeight - 0.5) * 2;
+    request();
   }, { passive: true });
 })();
 
@@ -475,7 +488,7 @@ function loadHomeBlogPosts() {
   // Use blog.js getPosts() if available (seeds data), else fall back to raw key
   const allPosts = typeof getPosts === 'function'
     ? getPosts()
-    : JSON.parse(localStorage.getItem('hf_posts_v4') || localStorage.getItem('hf_posts_v3') || '[]');
+    : JSON.parse(localStorage.getItem('hf_posts_v5') || localStorage.getItem('hf_posts_v4') || '[]');
   const posts = allPosts.filter(p => p.published).slice(0, 3);
 
   if (posts.length === 0) {
