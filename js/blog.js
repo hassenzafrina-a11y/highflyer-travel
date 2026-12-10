@@ -358,8 +358,8 @@ const seedPosts = [
     slug: 'sri-lanka-travel-guide-weather-food-culture-and-places',
     category: 'Sri Lanka',
     tags: ['Sri Lanka', 'Travel Guide', 'Weather', 'Food', 'Culture', 'Places to Visit'],
-    image: 'https://images.unsplash.com/photo-1546961342-ea5f62d6a2b1?w=800&q=80',
-    imageAlt: 'Stilt fishermen at sunset on the southern coast of Sri Lanka',
+    image: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?w=800&q=80',
+    imageAlt: 'Sigiriya Rock Fortress rising above the jungle in Sri Lanka at sunrise',
     excerpt: 'Plan your Sri Lanka trip: best time to visit by month, must-try food, cultural etiquette, top places to see, and practical tips from local experts.',
     content: '',
     author: 'Sasanka Atapattu',
@@ -369,16 +369,17 @@ const seedPosts = [
 ];
 
 function initBlogData() {
-  if (!localStorage.getItem('hf_posts_v4')) {
+  if (!localStorage.getItem('hf_posts_v5')) {
     localStorage.removeItem('hf_posts');
     localStorage.removeItem('hf_posts_v2');
     localStorage.removeItem('hf_posts_v3');
-    localStorage.setItem('hf_posts_v4', JSON.stringify(seedPosts));
+    localStorage.removeItem('hf_posts_v4');
+    localStorage.setItem('hf_posts_v5', JSON.stringify(seedPosts));
   }
 }
 
 function getPosts() {
-  return JSON.parse(localStorage.getItem('hf_posts_v4') || '[]');
+  return JSON.parse(localStorage.getItem('hf_posts_v5') || '[]');
 }
 
 function formatDate(dateStr) {
@@ -408,7 +409,9 @@ function initBlogPage() {
 
     grid.innerHTML = filtered.map(p => `
       <a class="blog-card animate-in" href="blog-${p.slug}.html" style="text-decoration:none;color:inherit">
-        <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80'}" alt="${p.imageAlt || p.title}" loading="lazy">
+        <div class="blog-card-img">
+          <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80'}" alt="${p.imageAlt || p.title}" loading="lazy">
+        </div>
         <div class="blog-card-body">
           <div class="blog-meta">
             <span class="blog-category">${p.category}</span>
