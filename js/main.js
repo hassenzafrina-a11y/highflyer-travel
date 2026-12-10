@@ -530,6 +530,7 @@ function formatDate(dateStr) {
 }
 
 // ─── CURSOR FRIEND ────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
 (function() {
   if (window.matchMedia('(hover: none)').matches) return;
   var el = document.getElementById('hf-friend');
@@ -566,6 +567,7 @@ function formatDate(dateStr) {
     requestAnimationFrame(tick);
   })(0);
 })();
+});
 
 // ─── INIT ─────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
