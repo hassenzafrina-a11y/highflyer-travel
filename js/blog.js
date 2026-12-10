@@ -18,7 +18,7 @@ const seedPosts = [
 <h3>3. Koh Lipe, Thailand</h3>
 <p>Crystal-clear turquoise waters, pristine coral reefs, and none of the overcrowding of Phuket. This tiny island near the Malaysia border is paradise redefined.</p>
 <p>At HighFlyer Travel, we specialise in crafting itineraries that take you beyond the postcard — <a href="contact.html" style="color:var(--navy);font-weight:600">contact us</a> to plan your Southeast Asian adventure.</p>`,
-    author: 'Highflyer Travel',
+    author: 'Zafrina Hassen',
     date: '2026-06-15',
     published: true
   },
@@ -43,7 +43,7 @@ const seedPosts = [
 <p>Nine Arch Bridge, Little Adam's Peak, and the world's most scenic train ride. Ella is the highlight for many visitors.</p>
 <h3>Days 9–10: South Coast Beaches</h3>
 <p>Wind down in Mirissa or Unawatuna. If you're lucky, spot blue whales on a morning boat trip.</p>`,
-    author: 'Zafrina Hassen',
+    author: 'Sasanka Atapattu',
     date: '2026-06-10',
     published: true
   },
@@ -88,7 +88,7 @@ const seedPosts = [
 <p>The cultural heart of Japan. Fushimi Inari's thousands of torii gates, the bamboo groves of Arashiyama, and countless geisha walking through Gion.</p>
 <h3>Osaka</h3>
 <p>Japan's food capital. Takoyaki, ramen, okonomiyaki — and the spectacular Dotonbori entertainment district that never sleeps.</p>`,
-    author: 'Sasanka Atapattu',
+    author: 'Zafrina Hassen',
     date: '2026-05-18',
     published: true
   },
@@ -369,19 +369,20 @@ const seedPosts = [
 ];
 
 function initBlogData() {
-  if (!localStorage.getItem('hf_posts_v7')) {
+  if (!localStorage.getItem('hf_posts_v8')) {
     localStorage.removeItem('hf_posts');
     localStorage.removeItem('hf_posts_v2');
     localStorage.removeItem('hf_posts_v3');
     localStorage.removeItem('hf_posts_v4');
     localStorage.removeItem('hf_posts_v5');
     localStorage.removeItem('hf_posts_v6');
-    localStorage.setItem('hf_posts_v7', JSON.stringify(seedPosts));
+    localStorage.removeItem('hf_posts_v7');
+    localStorage.setItem('hf_posts_v8', JSON.stringify(seedPosts));
   }
 }
 
 function getPosts() {
-  return JSON.parse(localStorage.getItem('hf_posts_v7') || '[]');
+  return JSON.parse(localStorage.getItem('hf_posts_v8') || '[]');
 }
 
 function formatDate(dateStr) {
