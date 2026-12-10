@@ -11,37 +11,43 @@ if (navbar) {
   const sketches = document.querySelectorAll('.hf-sketch');
   if (!sketches.length) return;
 
-  const scrollSpeeds = [0.12, -0.08, 0.09, -0.11, 0.07, -0.13, 0.10, -0.06, 0.08, -0.10, 0.11, -0.07, 0.09, -0.08, 0.06];
-  const cursorDepths = [0.65, -0.48, 0.55, -0.38, 0.42, -0.60, 0.32, -0.52, 0.48, -0.35, 0.58, -0.44, 0.50, -0.40, 0.30];
+  // scroll drift per pixel of page scroll
+  const scrollSpeeds = [0.10, -0.07, 0.08, -0.09, 0.06, -0.11, 0.09, -0.05, 0.07, -0.08, 0.10, -0.06, 0.08, -0.07, 0.05];
+  // cursor follow strength (all positive = all planes follow cursor)
+  const cursorDepths = [0.80, 0.55, 0.70, 0.45, 0.60, 0.75, 0.40, 0.65, 0.55, 0.50, 0.70, 0.55, 0.65, 0.50, 0.40];
+  // float amplitude (px) and period (seconds) per plane
+  const floatAmps    = [10, 8, 12, 9, 11, 7, 10, 9, 8, 11, 10, 8, 12, 9, 10];
+  const floatPeriods = [7,  9,  8, 10, 11, 8,  9, 7, 10,  8,  9, 11,  7, 10,  8];
 
-  sketches.forEach(el => {
-    el.dataset.baseTransform = el.style.transform || '';
-    el.style.transition = 'transform 0.18s ease-out';
-  });
+  // store inline transform (e.g. scaleX(-1)) set at authoring time
+  sketches.forEach(el => { el.dataset.baseTransform = el.style.transform || ''; });
 
-  let scrollY = 0, cursorX = 0, cursorY = 0, ticking = false;
+  let scrollY = 0, cursorX = 0, cursorY = 0;
+  const t0 = performance.now();
 
-  function applyTransforms() {
+  function loop(now) {
+    const t = (now - t0) / 1000;
     sketches.forEach((el, i) => {
-      const base = el.dataset.baseTransform;
-      const sy = scrollY * scrollSpeeds[i % scrollSpeeds.length];
-      const cx = cursorX * cursorDepths[i % cursorDepths.length] * 40;
-      const cy = cursorY * cursorDepths[i % cursorDepths.length] * 28;
-      el.style.transform = base
-        ? `${base} translate(${cx}px, ${sy + cy}px)`
-        : `translate(${cx}px, ${sy + cy}px)`;
+      const base  = el.dataset.baseTransform;
+      const sy    = scrollY  * scrollSpeeds[i % scrollSpeeds.length];
+      const cx    = cursorX  * cursorDepths[i % cursorDepths.length] * 55;
+      const cy    = cursorY  * cursorDepths[i % cursorDepths.length] * 38;
+      const phase = (i * 2.09) % (Math.PI * 2);
+      const fy    = Math.sin(t / floatPeriods[i % floatPeriods.length] * Math.PI * 2 + phase) * floatAmps[i % floatAmps.length];
+      const fr    = Math.sin(t / floatPeriods[i % floatPeriods.length] * Math.PI * 2 + phase) * 1.5;
+      const tf    = `translate(${cx.toFixed(1)}px,${(sy+cy+fy).toFixed(1)}px) rotate(${fr.toFixed(2)}deg)`;
+      el.style.transform = base ? `${base} ${tf}` : tf;
     });
-    ticking = false;
+    requestAnimationFrame(loop);
   }
 
-  function request() { if (!ticking) { ticking = true; requestAnimationFrame(applyTransforms); } }
-
-  window.addEventListener('scroll',    () => { scrollY = window.scrollY; request(); }, { passive: true });
-  window.addEventListener('mousemove', (e) => {
+  window.addEventListener('scroll',    () => { scrollY = window.scrollY; }, { passive: true });
+  window.addEventListener('mousemove', e => {
     cursorX = (e.clientX / window.innerWidth  - 0.5) * 2;
     cursorY = (e.clientY / window.innerHeight - 0.5) * 2;
-    request();
   }, { passive: true });
+
+  requestAnimationFrame(loop);
 })();
 
 // ─── ACTIVE NAV LINK ─────────────────────────
