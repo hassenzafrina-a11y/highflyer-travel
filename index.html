@@ -46,7 +46,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=32">
+  <link rel="stylesheet" href="css/style.css?v=34">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <!-- Google Analytics GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5GJ1ZRWY8T"></script>
@@ -189,7 +189,20 @@
     </div>
 
     <!-- ─── TRAVEL STYLES ─── -->
-    <section aria-labelledby="styles-heading" style="background:var(--light);max-width:none;padding:80px 40px">
+    <section aria-labelledby="styles-heading" style="background:var(--light);max-width:none;padding:80px 40px;position:relative;overflow:hidden">
+      <!-- Side-view jet, top-right -->
+      <div class="hf-sketch hf-sketch--on-light hf-sketch--sect-tr" aria-hidden="true">
+        <svg viewBox="0 0 240 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 50 Q40 44 80 44 L170 42 Q200 42 220 50 Q200 58 170 58 L80 56 Q40 56 15 50Z"/>
+          <path d="M105 44 L88 12 L148 44Z"/>
+          <path d="M105 56 L88 88 L148 56Z"/>
+          <path d="M32 46 L22 36 L38 46Z"/>
+          <path d="M32 54 L22 64 L38 54Z"/>
+          <path d="M38 44 L44 32 L48 44Z"/>
+          <ellipse cx="118" cy="62" rx="20" ry="5"/>
+          <path d="M110 48 L160 48" stroke-dasharray="5 5" opacity="0.4"/>
+        </svg>
+      </div>
       <div style="max-width:1200px;margin:0 auto">
         <div class="section-header animate-in">
           <span class="section-label">How Would You Like to Travel?</span>
@@ -256,7 +269,17 @@
     </section>
 
     <!-- ─── DESTINATIONS ─── -->
-    <section aria-labelledby="dest-heading">
+    <section aria-labelledby="dest-heading" style="position:relative;overflow:hidden">
+      <!-- Paper plane, bottom-left -->
+      <div class="hf-sketch hf-sketch--on-white hf-sketch--sect-bl" aria-hidden="true">
+        <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 82 L142 28 L92 142 L77 97 Z"/>
+          <path d="M77 97 L142 28"/>
+          <path d="M77 97 L92 142"/>
+          <path d="M18 82 Q40 65 77 97"/>
+          <path d="M55 115 Q62 108 77 97" stroke-dasharray="4 5" opacity="0.5"/>
+        </svg>
+      </div>
       <div class="section-header animate-in">
         <span class="section-label">Popular Destinations</span>
         <h2 id="dest-heading">Where Do You Want to Go?</h2>
@@ -305,7 +328,22 @@
     </section>
 
     <!-- ─── WHY HIGHFLYER ─── -->
-    <section aria-labelledby="why-heading" style="background:var(--light);max-width:none;padding:80px 40px">
+    <section aria-labelledby="why-heading" style="background:var(--light);max-width:none;padding:80px 40px;position:relative;overflow:hidden">
+      <!-- Propeller plane, top-left -->
+      <div class="hf-sketch hf-sketch--on-light hf-sketch--sect-tl" aria-hidden="true">
+        <svg viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="75" rx="82" ry="14" transform="rotate(-2 100 75)"/>
+          <path d="M180 72 Q196 75 180 78Z"/>
+          <path d="M100 63 L92 30 L128 63Z"/>
+          <path d="M100 87 L92 120 L128 87Z"/>
+          <line x1="183" y1="55" x2="183" y2="95"/>
+          <ellipse cx="183" cy="75" rx="3" ry="3"/>
+          <path d="M22 68 L10 52 L30 68Z"/>
+          <path d="M22 68 L10 84 L30 68Z"/>
+          <path d="M55 71 L80 71" stroke-dasharray="4 4" opacity="0.4"/>
+          <path d="M110 71 L145 71" stroke-dasharray="4 4" opacity="0.4"/>
+        </svg>
+      </div>
       <div style="max-width:1200px;margin:0 auto">
         <div class="section-header animate-in">
           <span class="section-label">Why Travel With Us</span>
@@ -349,7 +387,15 @@
     </section>
 
     <!-- ─── STATS ─── -->
-    <div class="stats-bar" aria-label="Company statistics">
+    <div class="stats-bar" aria-label="Company statistics" style="position:relative;overflow:hidden">
+      <!-- Tiny paper plane, top-right, white on dark -->
+      <div class="hf-sketch hf-sketch--on-dark hf-sketch--sect-tr hf-sketch--xs" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 60 L108 20 L68 108 L56 72 Z"/>
+          <path d="M56 72 L108 20"/>
+          <path d="M56 72 L68 108"/>
+        </svg>
+      </div>
       <div class="stats-inner">
         <div class="stat-item">
           <span class="stat-number" data-target="5000" id="stat-1">0</span>
@@ -372,7 +418,20 @@
     </div>
 
     <!-- ─── FEATURED PACKAGES ─── -->
-    <section aria-labelledby="packages-heading">
+    <section aria-labelledby="packages-heading" style="position:relative;overflow:hidden">
+      <!-- Commercial jet, top-left, mirrored -->
+      <div class="hf-sketch hf-sketch--on-white hf-sketch--sect-tl" aria-hidden="true" style="transform:scaleX(-1)">
+        <svg viewBox="0 0 240 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 50 Q40 44 80 44 L170 42 Q200 42 220 50 Q200 58 170 58 L80 56 Q40 56 15 50Z"/>
+          <path d="M105 44 L88 12 L148 44Z"/>
+          <path d="M105 56 L88 88 L148 56Z"/>
+          <path d="M32 46 L22 36 L38 46Z"/>
+          <path d="M32 54 L22 64 L38 54Z"/>
+          <path d="M38 44 L44 32 L48 44Z"/>
+          <ellipse cx="118" cy="62" rx="20" ry="5"/>
+          <path d="M110 48 L160 48" stroke-dasharray="5 5" opacity="0.4"/>
+        </svg>
+      </div>
       <div class="section-header animate-in">
         <span class="section-label">Featured Packages</span>
         <h2 id="packages-heading">Most Popular Right Now</h2>
@@ -458,7 +517,16 @@
     </section>
 
     <!-- ─── TESTIMONIALS ─── -->
-    <section aria-labelledby="reviews-heading" style="background:var(--light);max-width:none;padding:80px 40px">
+    <section aria-labelledby="reviews-heading" style="background:var(--light);max-width:none;padding:80px 40px;position:relative;overflow:hidden">
+      <!-- Paper plane, bottom-right -->
+      <div class="hf-sketch hf-sketch--on-light hf-sketch--sect-br hf-sketch--sm" aria-hidden="true">
+        <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 82 L142 28 L92 142 L77 97 Z"/>
+          <path d="M77 97 L142 28"/>
+          <path d="M77 97 L92 142"/>
+          <path d="M18 82 Q40 65 77 97"/>
+        </svg>
+      </div>
       <div style="max-width:1200px;margin:0 auto">
         <div class="section-header animate-in">
           <span class="section-label">Real Reviews</span>
@@ -500,7 +568,18 @@
     </section>
 
     <!-- ─── INSTAGRAM ─── -->
-    <section aria-labelledby="instagram-heading" style="max-width:none;padding:80px 40px">
+    <section aria-labelledby="instagram-heading" style="max-width:none;padding:80px 40px;position:relative;overflow:hidden">
+      <!-- Side jet, top-right -->
+      <div class="hf-sketch hf-sketch--on-white hf-sketch--sect-tr hf-sketch--sm" aria-hidden="true">
+        <svg viewBox="0 0 240 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 50 Q40 44 80 44 L170 42 Q200 42 220 50 Q200 58 170 58 L80 56 Q40 56 15 50Z"/>
+          <path d="M105 44 L88 12 L148 44Z"/>
+          <path d="M105 56 L88 88 L148 56Z"/>
+          <path d="M32 46 L22 36 L38 46Z"/>
+          <path d="M38 44 L44 32 L48 44Z"/>
+          <path d="M110 48 L155 48" stroke-dasharray="5 5" opacity="0.4"/>
+        </svg>
+      </div>
       <div style="max-width:1200px;margin:0 auto">
         <div class="section-header animate-in">
           <span class="section-label">Follow the Journey</span>
@@ -540,7 +619,20 @@
     </section>
 
     <!-- ─── BLOG ─── -->
-    <section aria-labelledby="blog-heading">
+    <section aria-labelledby="blog-heading" style="position:relative;overflow:hidden">
+      <!-- Propeller plane, bottom-left -->
+      <div class="hf-sketch hf-sketch--on-white hf-sketch--sect-bl hf-sketch--sm" aria-hidden="true">
+        <svg viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="75" rx="82" ry="14" transform="rotate(-2 100 75)"/>
+          <path d="M180 72 Q196 75 180 78Z"/>
+          <path d="M100 63 L92 30 L128 63Z"/>
+          <path d="M100 87 L92 120 L128 87Z"/>
+          <line x1="183" y1="55" x2="183" y2="95"/>
+          <ellipse cx="183" cy="75" rx="3" ry="3"/>
+          <path d="M22 68 L10 52 L30 68Z"/>
+          <path d="M22 68 L10 84 L30 68Z"/>
+        </svg>
+      </div>
       <div class="section-header animate-in">
         <span class="section-label">Travel Inspiration</span>
         <h2 id="blog-heading">From Our Travel Blog</h2>
@@ -555,7 +647,23 @@
     </section>
 
     <!-- ─── EMAIL CAPTURE ─── -->
-    <section style="background:var(--primary);padding:64px 40px">
+    <section style="background:var(--primary);padding:64px 40px;position:relative;overflow:hidden">
+      <!-- Tiny paper plane, top-right, white on primary -->
+      <div class="hf-sketch hf-sketch--on-dark hf-sketch--sect-tr hf-sketch--sm" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 60 L108 20 L68 108 L56 72 Z"/>
+          <path d="M56 72 L108 20"/>
+          <path d="M56 72 L68 108"/>
+        </svg>
+      </div>
+      <!-- Tiny paper plane, bottom-left, white on primary, mirrored -->
+      <div class="hf-sketch hf-sketch--on-dark hf-sketch--sect-bl hf-sketch--xs" aria-hidden="true" style="transform:scaleX(-1) scaleY(-1)">
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 60 L108 20 L68 108 L56 72 Z"/>
+          <path d="M56 72 L108 20"/>
+          <path d="M56 72 L68 108"/>
+        </svg>
+      </div>
       <div class="animate-in" style="max-width:560px;margin:0 auto;text-align:center">
         <span class="section-label" style="background:rgba(255,255,255,0.15);color:#fff">Travel Inspiration</span>
         <h2 style="color:#fff;margin:16px 0 10px;font-size:clamp(22px,4vw,32px)">Get Exclusive Deals in Your Inbox</h2>
@@ -573,7 +681,17 @@
     </section>
 
     <!-- ─── FAQ ─── -->
-    <section aria-labelledby="faq-heading">
+    <section aria-labelledby="faq-heading" style="position:relative;overflow:hidden">
+      <!-- Side jet, top-right, tiny -->
+      <div class="hf-sketch hf-sketch--on-white hf-sketch--sect-tr hf-sketch--xs" aria-hidden="true">
+        <svg viewBox="0 0 240 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 50 Q40 44 80 44 L170 42 Q200 42 220 50 Q200 58 170 58 L80 56 Q40 56 15 50Z"/>
+          <path d="M105 44 L88 12 L148 44Z"/>
+          <path d="M105 56 L88 88 L148 56Z"/>
+          <path d="M38 44 L44 32 L48 44Z"/>
+          <path d="M110 48 L155 48" stroke-dasharray="5 5" opacity="0.4"/>
+        </svg>
+      </div>
       <div class="faq-section animate-in">
         <div class="section-header" style="text-align:center;margin-bottom:48px">
           <span class="section-label">Got Questions?</span>
@@ -607,7 +725,15 @@
     </section>
 
     <!-- ─── CTA ─── -->
-    <section style="padding:40px 40px 80px;max-width:1200px;margin:0 auto">
+    <section style="padding:40px 40px 80px;max-width:1200px;margin:0 auto;position:relative;overflow:hidden">
+      <!-- Paper plane, bottom-right, tiny -->
+      <div class="hf-sketch hf-sketch--on-white hf-sketch--sect-br hf-sketch--xs" aria-hidden="true">
+        <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 82 L142 28 L92 142 L77 97 Z"/>
+          <path d="M77 97 L142 28"/>
+          <path d="M77 97 L92 142"/>
+        </svg>
+      </div>
       <div class="cta-banner animate-in">
         <h2>Your Next Adventure Is One Message Away</h2>
         <p>Tell us where you want to go — we'll take care of everything from the first fare search to your hotel door.</p>

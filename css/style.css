@@ -851,7 +851,22 @@ footer ul a:hover { color: var(--gold); }
   33%       { transform: translateY(-10px) rotate(1.5deg); }
   66%       { transform: translateY(6px) rotate(-1deg); }
 }
+/* Section sketch colour variants */
+.hf-sketch--on-light { color: rgba(92,13,138,0.07); }
+.hf-sketch--on-white { color: rgba(92,13,138,0.06); }
+.hf-sketch--on-dark  { color: rgba(255,255,255,0.14); }
+
+/* Section sketch positions */
+.hf-sketch--sect-tr { top: 7%; right: 2%; width: clamp(65px,7vw,110px); animation: hf-float 8s ease-in-out infinite; }
+.hf-sketch--sect-tl { top: 7%; left:  2%; width: clamp(65px,7vw,110px); animation: hf-float 10s ease-in-out infinite reverse; }
+.hf-sketch--sect-br { bottom: 7%; right: 2%; width: clamp(55px,6vw,90px); animation: hf-float 9s ease-in-out infinite 1s; }
+.hf-sketch--sect-bl { bottom: 7%; left:  2%; width: clamp(55px,6vw,90px); animation: hf-float 11s ease-in-out infinite reverse 0.5s; }
+.hf-sketch--sm { width: clamp(45px,5vw,75px) !important; }
+.hf-sketch--xs { width: clamp(36px,4vw,58px) !important; }
+
 @media (max-width: 768px) {
   .hf-sketch--bl { display: none; }
   .hf-sketch--tr { width: 70px; opacity: 0.7; }
+  .hf-sketch--sect-tl, .hf-sketch--sect-bl { display: none; }
+  .hf-sketch--sect-tr, .hf-sketch--sect-br { opacity: 0.6; }
 }
