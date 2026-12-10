@@ -529,23 +529,42 @@ function formatDate(dateStr) {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-// ─── CURSOR-FOLLOWING SUITCASE ────────────────
+// ─── CURSOR FRIEND ────────────────────────────
 (function() {
-  const el = document.getElementById('hf-cursor-suit');
-  if (!el || window.matchMedia('(hover: none)').matches) return;
-  let tx = -200, ty = -200, lx = -200, ly = -200, visible = false;
-  document.addEventListener('mousemove', e => {
-    tx = e.clientX + 22;
-    ty = e.clientY + 22;
-    if (!visible) { el.style.opacity = '1'; visible = true; }
+  if (window.matchMedia('(hover: none)').matches) return;
+  var el = document.getElementById('hf-friend');
+  if (!el) return;
+  el.innerHTML = '<svg viewBox="0 0 100 130" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 42 L38 26 Q38 18 50 18 Q62 18 62 26 L62 42"/><rect x="12" y="42" width="76" height="70" rx="8"/><line x1="12" y1="77" x2="88" y2="77"/><rect x="43" y="71" width="14" height="12" rx="3"/><circle cx="28" cy="118" r="4"/><circle cx="72" cy="118" r="4"/></svg>';
+  var tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, ang = 0, seen = false, lastB = 0;
+  window.addEventListener('mousemove', function(e) {
+    var t = e.target;
+    el.classList.toggle('hf-hushed', !!(t && t.closest && t.closest('form,input,select,textarea,label,button,.nav-links')));
+    tx = e.clientX + 26; ty = e.clientY + 22;
+    if (!seen) { seen = true; x = tx; y = ty; el.classList.add('hf-on'); }
   }, { passive: true });
-  document.addEventListener('mouseleave', () => { el.style.opacity = '0'; visible = false; });
-  (function loop() {
-    lx += (tx - lx) * 0.14;
-    ly += (ty - ly) * 0.14;
-    el.style.transform = `translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px)`;
-    requestAnimationFrame(loop);
-  })();
+  document.addEventListener('mouseleave', function() { el.classList.remove('hf-on'); seen = false; });
+  (function tick(now) {
+    if (seen) {
+      var dx = tx - x, dy = ty - y, d = Math.sqrt(dx * dx + dy * dy);
+      x += dx * 0.07; y += dy * 0.07;
+      if (d > 5) {
+        var a = Math.atan2(dy, dx) * 180 / Math.PI;
+        var da = ((a - ang + 540) % 360) - 180;
+        ang += da * 0.12;
+        ang = Math.max(-18, Math.min(18, ang));
+      } else { ang *= 0.88; }
+      el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + ang.toFixed(2) + 'deg)';
+      if (d > 40 && now - lastB > 280) {
+        lastB = now;
+        var b = document.createElement('i');
+        b.style.cssText = 'position:fixed;width:5px;height:5px;border-radius:50%;background:var(--primary);opacity:0.5;pointer-events:none;z-index:8999;left:' + x + 'px;top:' + y + 'px;transition:opacity 0.9s,transform 0.9s';
+        document.body.appendChild(b);
+        setTimeout(function() { b.style.opacity = '0'; b.style.transform = 'scale(2)'; }, 10);
+        setTimeout(function() { b.remove(); }, 950);
+      }
+    }
+    requestAnimationFrame(tick);
+  })(0);
 })();
 
 // ─── INIT ─────────────────────────────────────
