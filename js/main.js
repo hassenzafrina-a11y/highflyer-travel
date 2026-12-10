@@ -30,8 +30,8 @@ if (navbar) {
     sketches.forEach((el, i) => {
       const base  = el.dataset.baseTransform;
       const sy    = scrollY  * scrollSpeeds[i % scrollSpeeds.length];
-      const cx    = cursorX  * cursorDepths[i % cursorDepths.length] * 55;
-      const cy    = cursorY  * cursorDepths[i % cursorDepths.length] * 38;
+      const cx    = cursorX  * cursorDepths[i % cursorDepths.length] * 120;
+      const cy    = cursorY  * cursorDepths[i % cursorDepths.length] * 80;
       const phase = (i * 2.09) % (Math.PI * 2);
       const fy    = Math.sin(t / floatPeriods[i % floatPeriods.length] * Math.PI * 2 + phase) * floatAmps[i % floatAmps.length];
       const fr    = Math.sin(t / floatPeriods[i % floatPeriods.length] * Math.PI * 2 + phase) * 1.5;
