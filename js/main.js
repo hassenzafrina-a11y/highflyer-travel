@@ -10,7 +10,8 @@ if (navbar) {
 (function() {
   const sketches = document.querySelectorAll('.hf-sketch');
   if (!sketches.length) return;
-  const speeds = [0.12, -0.08];
+  const speeds = [0.12, -0.08, 0.09, -0.11, 0.07, -0.13, 0.10, -0.06, 0.08, -0.10, 0.11, -0.07, 0.09, -0.08, 0.06];
+  sketches.forEach(el => { el.dataset.baseTransform = el.style.transform || ''; });
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (ticking) return;
@@ -18,8 +19,9 @@ if (navbar) {
     requestAnimationFrame(() => {
       const y = window.scrollY;
       sketches.forEach((el, i) => {
-        const offset = y * (speeds[i] || 0.1);
-        el.style.transform = `translateY(${offset}px)`;
+        const base = el.dataset.baseTransform;
+        const offset = y * (speeds[i % speeds.length]);
+        el.style.transform = base ? `${base} translateY(${offset}px)` : `translateY(${offset}px)`;
       });
       ticking = false;
     });
