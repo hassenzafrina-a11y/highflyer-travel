@@ -358,8 +358,8 @@ const seedPosts = [
     slug: 'sri-lanka-travel-guide-weather-food-culture-and-places',
     category: 'Sri Lanka',
     tags: ['Sri Lanka', 'Travel Guide', 'Weather', 'Food', 'Culture', 'Places to Visit'],
-    image: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?w=800&q=80',
-    imageAlt: 'Sigiriya Rock Fortress rising above the jungle in Sri Lanka at sunrise',
+    image: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?w=800&q=80',
+    imageAlt: 'Nine Arch Bridge with a blue train winding through lush green jungle in Ella, Sri Lanka',
     excerpt: 'Plan your Sri Lanka trip: best time to visit by month, must-try food, cultural etiquette, top places to see, and practical tips from local experts.',
     content: '',
     author: 'Zafrina Hassen',
@@ -369,18 +369,19 @@ const seedPosts = [
 ];
 
 function initBlogData() {
-  if (!localStorage.getItem('hf_posts_v6')) {
+  if (!localStorage.getItem('hf_posts_v7')) {
     localStorage.removeItem('hf_posts');
     localStorage.removeItem('hf_posts_v2');
     localStorage.removeItem('hf_posts_v3');
     localStorage.removeItem('hf_posts_v4');
     localStorage.removeItem('hf_posts_v5');
-    localStorage.setItem('hf_posts_v6', JSON.stringify(seedPosts));
+    localStorage.removeItem('hf_posts_v6');
+    localStorage.setItem('hf_posts_v7', JSON.stringify(seedPosts));
   }
 }
 
 function getPosts() {
-  return JSON.parse(localStorage.getItem('hf_posts_v6') || '[]');
+  return JSON.parse(localStorage.getItem('hf_posts_v7') || '[]');
 }
 
 function formatDate(dateStr) {
