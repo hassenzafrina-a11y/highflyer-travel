@@ -830,6 +830,23 @@ footer ul a:hover { color: var(--gold); }
   .instagram-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* ─── CURSOR FRIEND ─── */
+#hf-friend {
+  position: fixed; left: 0; top: 0;
+  width: 44px;
+  margin: -22px 0 0 -22px;
+  z-index: 9000;
+  pointer-events: none;
+  color: var(--primary);
+  opacity: 0;
+  transition: opacity 0.3s;
+  will-change: transform;
+  filter: drop-shadow(0 0 2.5px rgba(255,255,255,0.9)) drop-shadow(0 0 1px rgba(255,255,255,0.7));
+}
+#hf-friend.hf-on { opacity: 0.88; }
+#hf-friend.hf-hushed.hf-on { opacity: 0; }
+@media (hover: none) { #hf-friend { display: none; } }
+
 /* ─── PARALLAX PLANE SKETCHES ─── */
 .hf-sketch {
   position: absolute;
