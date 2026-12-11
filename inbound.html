@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <title>Inbound Sri Lanka Tourism | HighFlyer Travel — Visit Sri Lanka</title>
-  <meta name="description" content="Discover Sri Lanka with HighFlyer Travel's inbound tourism packages. Ancient temples, misty highlands, wildlife safaris, golden beaches — the Pearl of the Indian Ocean awaits.">
+  <title>Visit Sri Lanka — Tours, Travel Tips &amp; When to Go | HighFlyer Travel</title>
+  <meta name="description" content="Plan your Sri Lanka trip with a local team: where to go, when to visit, visa and practical tips, sample itineraries and a free tailor-made quote.">
   <meta name="keywords" content="Sri Lanka tourism, visit Sri Lanka, inbound travel Sri Lanka, Sigiriya, Yala, Ella, Kandy, Sri Lanka packages, Sri Lanka holiday, Pearl of the Indian Ocean">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.highflyertravel.com/inbound.html">
@@ -38,6 +38,15 @@
     "geo": {"@type": "GeoCoordinates", "latitude": "7.8731", "longitude": "80.7718"},
     "provider": {"@type": "TravelAgency", "name": "HighFlyer Travel"}
   }
+  </script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"How many days do I need in Sri Lanka?","acceptedAnswer":{"@type":"Answer","text":"Seven days covers the highlights at a quick pace. Ten to fourteen days lets you add wildlife, the east coast or more beach time."}},
+    {"@type":"Question","name":"Do I need a visa for Sri Lanka?","acceptedAnswer":{"@type":"Answer","text":"Most visitors need an ETA, applied for online at eta.gov.lk before travel. Since 25 May 2026 it is free for nationals of 40 countries."}},
+    {"@type":"Question","name":"Is Sri Lanka safe for tourists?","acceptedAnswer":{"@type":"Answer","text":"Sri Lanka is generally safe and welcoming. Take normal care with valuables and check your government's travel advice before you go."}},
+    {"@type":"Question","name":"What is the best time to visit Sri Lanka?","acceptedAnswer":{"@type":"Answer","text":"December to March for the south, west and hill country; May to September for the east coast."}}
+  ]}
   </script>
 
   <link rel="stylesheet" href="css/style.css?v=45">
@@ -196,6 +205,61 @@
       font-weight: 700;
       flex-shrink: 0;
     }
+
+    /* ── Visit Sri Lanka: informative sections ── */
+    .facts-bar { background: var(--navy); color: #fff; padding: 28px 24px; max-width: none; }
+    .facts-bar-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+    .facts-bar strong { display: block; font-size: 22px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+    .facts-bar span { font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.5; }
+    .why-us-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; max-width: 1100px; margin: 36px auto 0; }
+    .why-us-card { background: var(--white); border: 1px solid var(--light-gray); border-radius: var(--radius-lg); padding: 24px; text-align: left; }
+    .why-us-card .ico { font-size: 28px; margin-bottom: 10px; display: block; }
+    .why-us-card h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .why-us-card p { font-size: 14px; color: var(--gray); line-height: 1.65; margin: 0; }
+    .region-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
+    .region-card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--card-shadow); padding: 26px; display: flex; flex-direction: column; }
+    .region-card h3 { font-size: 19px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .region-best { display: inline-block; align-self: flex-start; background: rgba(245,184,0,0.18); color: #6b4d00; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 50px; margin-bottom: 12px; }
+    .region-card p { font-size: 14px; color: var(--gray); line-height: 1.65; margin-bottom: 12px; }
+    .region-card ul { list-style: none; margin: 0 0 16px; padding: 0; }
+    .region-card li { font-size: 14px; color: var(--dark); padding: 4px 0 4px 18px; position: relative; }
+    .region-card li::before { content: '•'; color: var(--gold); font-weight: 900; position: absolute; left: 2px; }
+    .region-card .region-link { margin-top: auto; font-size: 14px; font-weight: 700; color: var(--primary); text-decoration: none; }
+    .region-card .region-link:hover { text-decoration: underline; }
+    .seasons { max-width: 1000px; margin: 0 auto; display: grid; gap: 14px; }
+    .season-row { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: start; background: var(--white); border-radius: 14px; padding: 18px 22px; box-shadow: var(--card-shadow); }
+    .season-row h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin: 0; }
+    .season-row p { font-size: 14px; color: var(--gray); line-height: 1.65; margin: 0; }
+    .festivals { max-width: 1000px; margin: 28px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .festival { border-left: 4px solid var(--gold); background: rgba(27,43,107,0.05); border-radius: 10px; padding: 14px 16px; }
+    .festival strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
+    .festival span { font-size: 13px; color: var(--gray); line-height: 1.55; }
+    .practical-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+    .practical-card { background: var(--white); border: 1px solid var(--light-gray); border-radius: var(--radius-lg); padding: 22px 24px; }
+    .practical-card h3 { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 8px; display: flex; gap: 10px; align-items: center; }
+    .practical-card p { font-size: 14px; color: var(--gray); line-height: 1.7; margin: 0 0 8px; }
+    .practical-card a { color: var(--primary); font-weight: 600; }
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+    .food-item { background: var(--white); border-radius: 14px; padding: 18px; box-shadow: var(--card-shadow); }
+    .food-item strong { display: block; font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+    .food-item span { font-size: 14px; color: var(--gray); line-height: 1.6; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; counter-reset: step; }
+    .step-card { background: var(--white); border-radius: var(--radius-lg); padding: 26px 22px; box-shadow: var(--card-shadow); position: relative; }
+    .step-card::before { counter-increment: step; content: counter(step); display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: var(--navy); font-weight: 900; margin-bottom: 14px; }
+    .step-card h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .step-card p { font-size: 14px; color: var(--gray); line-height: 1.6; margin: 0; }
+    .read-guide { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--primary); }
+    .center-cta { text-align: center; margin-top: 32px; }
+    .faq-question::after { content: '+'; font-size: 22px; font-weight: 400; color: var(--primary); flex-shrink: 0; }
+    @media (max-width: 900px) {
+      .facts-bar-inner { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .season-row { grid-template-columns: 1fr; gap: 6px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .facts-bar strong { font-size: 19px; }
+    }
   </style>
   <!-- Google Analytics GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5GJ1ZRWY8T"></script>
@@ -240,6 +304,16 @@
       </div>
     </header>
 
+    <!-- Quick facts -->
+    <section class="facts-bar" aria-label="Sri Lanka at a glance">
+      <div class="facts-bar-inner">
+        <div><strong>8</strong><span>UNESCO World Heritage Sites</span></div>
+        <div><strong>All year</strong><span>Two monsoons, so one coast is always in season</span></div>
+        <div><strong>Smaller than Ireland</strong><span>Temples, tea hills, safaris and beaches within a few hours</span></div>
+        <div><strong>Online visa</strong><span>Apply for your ETA before you fly — free for 40 countries</span></div>
+      </div>
+    </section>
+
     <!-- Intro -->
     <section aria-labelledby="intro-heading">
       <div class="inbound-intro animate-in">
@@ -255,6 +329,67 @@
           <span class="highlight-chip">🐋 Whale Watching</span>
           <span class="highlight-chip">🌿 Eco Tourism</span>
         </div>
+
+        <div class="why-us-grid">
+          <div class="why-us-card"><span class="ico">🇱🇰</span><h3>A Sri Lankan team</h3><p>We live here. We know which roads are slow, which hotels are worth it, and when the trains are quiet — and we plan around it.</p></div>
+          <div class="why-us-card"><span class="ico">✏️</span><h3>Planned around you</h3><p>Every itinerary below is a starting point. Change the hotels, the pace, the number of days or the whole route.</p></div>
+          <div class="why-us-card"><span class="ico">🚗</span><h3>Transfers taken care of</h3><p>Our sample itineraries include accommodation and transfers, so you are not left working out buses and tuk-tuks.</p></div>
+          <div class="why-us-card"><span class="ico">💬</span><h3>Easy to reach</h3><p>Talk to a real person on WhatsApp, phone or email, Monday to Saturday, 9am to 6pm Sri Lanka time.</p></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Regions -->
+    <section aria-labelledby="regions-heading">
+      <div class="section-header animate-in">
+        <span class="section-tag">Where to Go</span>
+        <h2 id="regions-heading">Sri Lanka, Region by Region</h2>
+        <p>Each part of the island feels like a different country. Most first trips combine three or four of these.</p>
+      </div>
+      <div class="region-grid">
+        <article class="region-card">
+          <h3>The Cultural Triangle</h3>
+          <span class="region-best">Good all year · best January–April</span>
+          <p>The heart of ancient Sri Lanka, with five UNESCO World Heritage Sites within a few hours of each other.</p>
+          <ul><li>Climb Sigiriya Rock Fortress</li><li>Dambulla's painted cave temples</li><li>The ruined royal cities of Polonnaruwa and Anuradhapura</li><li>Elephant safaris at Minneriya and Kaudulla</li></ul>
+          <a class="region-link" href="blog-sri-lanka-cultural-triangle-guide.html">Read our Cultural Triangle guide →</a>
+        </article>
+        <article class="region-card">
+          <h3>Kandy & the Hill Country</h3>
+          <span class="region-best">Best January–April</span>
+          <p>Cool air, waterfalls and tea estates that roll for miles. Ride one of the world's most beautiful train journeys.</p>
+          <ul><li>Temple of the Tooth Relic in Kandy</li><li>Tea factory visits around Nuwara Eliya</li><li>The Kandy to Ella train</li><li>Little Adam's Peak and the Nine Arch Bridge</li></ul>
+          <a class="region-link" href="blog-ella-sri-lanka-travel-guide.html">Read our Ella guide →</a>
+        </article>
+        <article class="region-card">
+          <h3>The South & West Coast</h3>
+          <span class="region-best">Best November–April</span>
+          <p>Golden beaches, surf towns and colonial history, all an easy drive along the Southern Expressway.</p>
+          <ul><li>Walk the ramparts of Galle Fort</li><li>Whale watching from Mirissa</li><li>Turtle hatcheries and quiet bays near Tangalle</li><li>Snorkelling at Unawatuna</li></ul>
+          <a class="region-link" href="blog-best-beaches-sri-lanka.html">See the best beaches →</a>
+        </article>
+        <article class="region-card">
+          <h3>The East Coast</h3>
+          <span class="region-best">Best May–September</span>
+          <p>When the south-west gets its rain, the east has calm seas and long empty beaches.</p>
+          <ul><li>Trincomalee and Nilaveli's white sand</li><li>Pigeon Island snorkelling</li><li>Surfing at Arugam Bay</li></ul>
+          <a class="region-link" href="blog-best-beaches-sri-lanka.html">See the best beaches →</a>
+        </article>
+        <article class="region-card">
+          <h3>Wildlife & National Parks</h3>
+          <span class="region-best">Yala best February–July</span>
+          <p>Leopards, elephants, sloth bears and hundreds of bird species, often on the same game drive.</p>
+          <ul><li>Leopard spotting in Yala</li><li>Elephant herds at Udawalawe</li><li>The Gathering at Minneriya (around August)</li><li>Rainforest walks in Sinharaja</li></ul>
+          <a class="region-link" href="blog-yala-national-park-guide.html">Read our Yala guide →</a>
+        </article>
+        <article class="region-card">
+          <h3>Colombo & the North</h3>
+          <span class="region-best">Good all year</span>
+          <p>Start in the busy capital, or go north to Jaffna for Tamil culture, Hindu temples and a cuisine all its own.</p>
+          <ul><li>Colombo's markets, cafés and Gangaramaya Temple</li><li>Nallur Kandaswamy Temple in Jaffna</li><li>Jaffna crab curry and palmyra treats</li></ul>
+          <a class="region-link" href="blog-sri-lanka-travel-guide-weather-food-culture-and-places.html">Read our Sri Lanka travel guide →</a>
+        </article>
       </div>
     </section>
 
@@ -267,15 +402,15 @@
       </div>
       <div class="experiences-full-grid">
 
-        <a href="dest-sri-lanka.html" class="exp-full-card animate-in" style="text-decoration:none;color:inherit;display:block">
-          <img src="https://images.unsplash.com/photo-1612862862126-865765df2ded?w=600&q=80" alt="Sigiriya Rock Fortress rising above the Sri Lankan jungle" loading="lazy">
+        <a href="blog-sri-lanka-cultural-triangle-guide.html" class="exp-full-card animate-in" style="text-decoration:none;color:inherit;display:block">
+          <img src="https://images.unsplash.com/photo-1580794749460-76f97b7180d8?w=600&q=80" alt="Path leading to Sigiriya Rock Fortress" loading="lazy">
           <div class="exp-full-card-body">
             <h3>Sigiriya Rock Fortress</h3>
             <p>A 5th-century palace rising 200m above the jungle. One of Asia's most dramatic ancient sites and a UNESCO World Heritage treasure.</p>
           </div>
         </a>
 
-        <a href="dest-sri-lanka.html" class="exp-full-card animate-in" style="text-decoration:none;color:inherit;display:block">
+        <a href="blog-yala-national-park-guide.html" class="exp-full-card animate-in" style="text-decoration:none;color:inherit;display:block">
           <img src="https://images.unsplash.com/photo-1728455470905-156f4278056a?w=600&q=80" alt="Leopard resting in Yala National Park Sri Lanka" loading="lazy">
           <div class="exp-full-card-body">
             <h3>Yala National Park</h3>
@@ -283,7 +418,7 @@
           </div>
         </a>
 
-        <a href="dest-sri-lanka.html" class="exp-full-card animate-in" style="text-decoration:none;color:inherit;display:block">
+        <a href="blog-ella-sri-lanka-travel-guide.html" class="exp-full-card animate-in" style="text-decoration:none;color:inherit;display:block">
           <img src="https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?w=600&q=80" alt="Nine Arch Bridge in Ella Sri Lanka surrounded by tea estates" loading="lazy">
           <div class="exp-full-card-body">
             <h3>Ella & The Nine Arch Bridge</h3>
@@ -291,7 +426,7 @@
           </div>
         </a>
 
-        <a href="dest-sri-lanka.html" class="exp-full-card animate-in" style="text-decoration:none;color:inherit;display:block">
+        <a href="blog-sri-lanka-travel-guide-weather-food-culture-and-places.html" class="exp-full-card animate-in" style="text-decoration:none;color:inherit;display:block">
           <img src="https://images.unsplash.com/photo-1665849050332-8d5d7e59afb6?w=600&q=80" alt="Temple of the Tooth Relic in Kandy Sri Lanka" loading="lazy">
           <div class="exp-full-card-body">
             <h3>Kandy & The Temple of the Tooth</h3>
@@ -299,15 +434,15 @@
           </div>
         </a>
 
-        <a href="dest-sri-lanka.html" class="exp-full-card animate-in" style="text-decoration:none;color:inherit;display:block">
-          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Pristine tropical beach at sunset with turquoise water and white sand on Sri Lanka's south coast" loading="lazy">
+        <a href="blog-best-beaches-sri-lanka.html" class="exp-full-card animate-in" style="text-decoration:none;color:inherit;display:block">
+          <img src="https://images.unsplash.com/photo-1580910527739-556eb89f9d65?w=600&q=80" alt="Palm-lined beach on Sri Lanka's south coast" loading="lazy">
           <div class="exp-full-card-body">
             <h3>Southern Coast Beaches</h3>
             <p>Mirissa, Unawatuna, and Tangalle offer world-class beaches with crystal-clear waters, excellent surf, and spectacular whale watching from November to April.</p>
           </div>
         </a>
 
-        <a href="dest-sri-lanka.html" class="exp-full-card animate-in" style="text-decoration:none;color:inherit;display:block">
+        <a href="blog-sri-lanka-travel-guide-weather-food-culture-and-places.html" class="exp-full-card animate-in" style="text-decoration:none;color:inherit;display:block">
           <img src="https://images.unsplash.com/photo-1544015759-237f87d55ef3?w=600&q=80" alt="Tea plantations in Nuwara Eliya Sri Lanka" loading="lazy">
           <div class="exp-full-card-body">
             <h3>Tea Country</h3>
@@ -316,6 +451,29 @@
         </a>
 
       </div>
+    </section>
+
+
+    <!-- When to visit -->
+    <section aria-labelledby="when-heading">
+      <div class="section-header animate-in">
+        <span class="section-tag">When to Visit</span>
+        <h2 id="when-heading">There's No Bad Time — Just a Better Coast</h2>
+        <p>Sri Lanka has two monsoons that arrive at different times, so somewhere on the island is always sunny.</p>
+      </div>
+      <div class="seasons">
+        <div class="season-row"><h3>December – March</h3><p>Peak season on the south and west coasts and in the hill country. Dry, sunny and the best time for whale watching off Mirissa. Book hotels early.</p></div>
+        <div class="season-row"><h3>April</h3><p>Hot and humid, with afternoon showers starting. Sinhala and Tamil New Year in mid-April is a lovely time to see local life.</p></div>
+        <div class="season-row"><h3>May – September</h3><p>The south-west monsoon brings rain to the south and west coasts. The east coast (Trincomalee, Arugam Bay) is at its best, and the Cultural Triangle stays mostly dry.</p></div>
+        <div class="season-row"><h3>October – November</h3><p>Between the monsoons, with short showers anywhere on the island. Fewer visitors and good hotel rates.</p></div>
+      </div>
+      <div class="festivals">
+        <div class="festival"><strong>Avurudu — mid-April</strong><span>Sinhala and Tamil New Year: family feasts, games and sweets.</span></div>
+        <div class="festival"><strong>Vesak — May full moon</strong><span>Lanterns and lights across the island to mark the Buddha's birth, enlightenment and passing.</span></div>
+        <div class="festival"><strong>Esala Perahera — July/August</strong><span>Kandy's great procession of dancers, drummers and decorated elephants.</span></div>
+        <div class="festival"><strong>Deepavali — October/November</strong><span>The Hindu festival of lights, celebrated in Tamil communities.</span></div>
+      </div>
+      <div class="center-cta"><a href="blog-best-time-to-visit-sri-lanka.html" class="btn btn-navy">Month-by-month guide</a></div>
     </section>
 
     <!-- Packages -->
@@ -389,6 +547,75 @@
       </div>
     </section>
 
+
+    <!-- Practical information -->
+    <section style="background:var(--light);max-width:none" aria-labelledby="practical-heading">
+      <div class="section-header animate-in">
+        <span class="section-tag">Before You Go</span>
+        <h2 id="practical-heading">Everything Visitors Ask Us</h2>
+        <p>The practical things first-time visitors want to know. Always check official sources before you travel, as rules can change.</p>
+      </div>
+      <div class="practical-grid">
+        <div class="practical-card"><h3>🛂 Visa (ETA)</h3><p>Most visitors need an Electronic Travel Authorisation before arrival. Apply only on the official site, <a href="https://www.eta.gov.lk" target="_blank" rel="noopener">eta.gov.lk</a>. Since 25 May 2026 it is free for nationals of 40 countries; others pay a fee by nationality.</p><a class="read-guide" href="blog-sri-lanka-visa-eta-guide.html">Our step-by-step ETA guide →</a></div>
+        <div class="practical-card"><h3>✈️ Getting here</h3><p>International flights land at Bandaranaike International Airport (CMB), about 35 km north of Colombo. There are good connections through the Gulf, India, Singapore and Kuala Lumpur.</p></div>
+        <div class="practical-card"><h3>🚗 Getting around</h3><p>Distances look short on a map but roads are slow — plan on 40–50 km an hour. A private car with a driver is the most comfortable way to tour; the hill-country train is a highlight in itself.</p></div>
+        <div class="practical-card"><h3>💵 Money</h3><p>The currency is the Sri Lankan rupee (LKR). Cards work in most hotels and larger restaurants, and ATMs are in every town. Carry some cash for markets, temples and tuk-tuks.</p></div>
+        <div class="practical-card"><h3>🙏 Temples & etiquette</h3><p>Cover shoulders and knees at temples, take off shoes and hats, and never pose with your back to a Buddha statue. Ask before photographing monks or people.</p></div>
+        <div class="practical-card"><h3>💉 Health</h3><p>Drink bottled or filtered water and use insect repellent. A yellow fever certificate is needed only if you arrive from a country with yellow fever. See your doctor about routine vaccines before travel.</p></div>
+        <div class="practical-card"><h3>📱 Phone & power</h3><p>Local SIM cards with data are cheap and sold at the airport. Power is 230V with Type D and G sockets, so bring an adapter.</p></div>
+        <div class="practical-card"><h3>🤝 Safety & tipping</h3><p>Sri Lanka is generally safe and friendly for visitors; take the usual care with valuables. Many bills include a 10% service charge; tipping drivers and guides is customary.</p></div>
+      </div>
+    </section>
+
+    <!-- Food -->
+    <section aria-labelledby="food-heading">
+      <div class="section-header animate-in">
+        <span class="section-tag">Taste Sri Lanka</span>
+        <h2 id="food-heading">Food You'll Talk About for Years</h2>
+        <p>Spice, coconut and fresh seafood. Tell us how hot you like it — we'll point you to the right places.</p>
+      </div>
+      <div class="food-grid">
+        <div class="food-item"><strong>Rice & curry</strong><span>A plate of rice with five or six small curries, sambols and papadum. The everyday national dish.</span></div>
+        <div class="food-item"><strong>Hoppers</strong><span>Bowl-shaped crispy pancakes, often with an egg cooked in the middle. Try them with lunu miris.</span></div>
+        <div class="food-item"><strong>Kottu roti</strong><span>Chopped flatbread stir-fried with vegetables, egg or meat — you'll hear the clatter before you see it.</span></div>
+        <div class="food-item"><strong>String hoppers</strong><span>Steamed nests of rice noodles, served with dhal and coconut sambol for breakfast.</span></div>
+        <div class="food-item"><strong>Fresh seafood</strong><span>Grilled fish, prawns and the famous crab curry along the coast.</span></div>
+        <div class="food-item"><strong>Ceylon tea</strong><span>Taste it where it grows, on a tea estate in the hills.</span></div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section aria-labelledby="how-heading">
+      <div class="section-header animate-in">
+        <span class="section-tag">How It Works</span>
+        <h2 id="how-heading">Planning With HighFlyer</h2>
+        <p>No forms full of jargon and no obligation until you're happy.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card"><h3>Tell us about your trip</h3><p>Your dates, how many of you, what you love and your rough budget.</p></div>
+        <div class="step-card"><h3>Get a draft itinerary</h3><p>We send a day-by-day plan with hotels and a free quote.</p></div>
+        <div class="step-card"><h3>Make it yours</h3><p>Swap hotels, add a safari, slow the pace — we adjust until it's right.</p></div>
+        <div class="step-card"><h3>Confirm and travel</h3><p>Once you're happy, we book everything and send your full confirmation.</p></div>
+      </div>
+      <div class="center-cta"><a href="contact.html?from=inbound" class="btn btn-gold">Start Planning My Trip</a></div>
+    </section>
+
+    <!-- FAQ -->
+    <section style="background:var(--light);max-width:none" aria-labelledby="inbound-faq-heading">
+      <div class="faq-section" style="padding-top:0;padding-bottom:0">
+        <div class="section-header">
+          <span class="section-tag">Questions</span>
+          <h2 id="inbound-faq-heading">Visiting Sri Lanka: FAQs</h2>
+        </div>
+        <div class="faq-item"><button class="faq-question" aria-expanded="false">How many days do I need in Sri Lanka?</button><div class="faq-answer"><p>Seven days covers the highlights at a quick pace. Ten to fourteen days lets you add wildlife, the east coast or simply more beach time without rushing.</p></div></div>
+        <div class="faq-item"><button class="faq-question" aria-expanded="false">Do I need a visa?</button><div class="faq-answer"><p>Most visitors need an ETA, applied for online at eta.gov.lk before travel. Since 25 May 2026 it is free for nationals of 40 countries. Read our <a href="blog-sri-lanka-visa-eta-guide.html">ETA guide</a>.</p></div></div>
+        <div class="faq-item"><button class="faq-question" aria-expanded="false">Is Sri Lanka safe for tourists?</button><div class="faq-answer"><p>Yes, Sri Lanka is generally safe and welcoming. Take normal care with valuables, use registered taxis or ride apps, and check your government's travel advice before you go.</p></div></div>
+        <div class="faq-item"><button class="faq-question" aria-expanded="false">Can you change a sample itinerary?</button><div class="faq-answer"><p>Yes. Every itinerary is a starting point — change the length, the hotels, the route or the pace and we'll quote it for you.</p></div></div>
+        <div class="faq-item"><button class="faq-question" aria-expanded="false">Are flights included?</button><div class="faq-answer"><p>Our Sri Lanka itineraries cover accommodation and transfers on the island. Ask us if you'd like help with flights too.</p></div></div>
+        <div class="faq-item"><button class="faq-question" aria-expanded="false">What's the best time to visit?</button><div class="faq-answer"><p>December to March for the south, west and hills; May to September for the east coast. See our <a href="blog-best-time-to-visit-sri-lanka.html">month-by-month guide</a>.</p></div></div>
+      </div>
+    </section>
+
     <section>
       <div class="cta-banner animate-in" aria-labelledby="cta-heading">
         <h2 id="cta-heading">Ready to Discover Sri Lanka?</h2>
@@ -454,6 +681,12 @@
 
   <script src="js/promos.js?v=1"></script>
   <script src="js/analytics.js?v=1"></script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(q => q.addEventListener('click', () => {
+      const item = q.closest('.faq-item'); const open = !item.classList.contains('open');
+      item.classList.toggle('open', open); q.classList.toggle('open', open); q.setAttribute('aria-expanded', String(open));
+    }));
+  </script>
   <script src="js/main.js?v=45"></script>
 </body>
 </html>
