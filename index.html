@@ -46,7 +46,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/style.css?v=44">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <!-- Google Analytics GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5GJ1ZRWY8T"></script>
@@ -97,7 +97,7 @@
               <input type="text" id="dest-input" placeholder="Destination" autocomplete="off"><button class="dest-clear-btn" id="dest-clear" onclick="clearDest()" style="display:none" title="Clear">✕</button>
               <div class="dest-dropdown" id="dest-dropdown-list" role="listbox"></div>
             </div>
-            <div class="search-field" id="date-field" onclick="toggleDateDropdown(event)">
+            <div class="search-field" id="date-field">
               <label>WHEN?</label>
               <div class="search-value" id="date-display">Select month</div>
               <div class="date-dropdown" id="date-dropdown">
@@ -109,8 +109,8 @@
                 <div class="month-grid" id="month-grid"></div>
               </div>
             </div>
-            <div class="search-field" id="travelers-field" style="border-right:none" onclick="toggleTravelersDropdown(event)">
-              <label>TRAVELERS</label>
+            <div class="search-field" id="travelers-field" style="border-right:none">
+              <label>Travellers</label>
               <div class="search-value" id="travelers-display">2 Adults</div>
               <div class="travelers-dropdown" id="travelers-dropdown">
                 <div class="traveler-row">
@@ -377,8 +377,7 @@
               </div>
               <div class="pkg-rating"><span style="color:#FBBC04">★</span> 4.8 (240)</div>
             </div>
-            <p class="pkg-urgency">Only 4 spots left for January</p>
-            <a href="contact.html?ref=deal" class="btn-pkg-cta">Get a Free Quote →</a>
+            <a href="contact.html?tour=Bali%3A+Island+of+the+Gods&amp;dest=Bali" class="btn-pkg-cta">Get a Free Quote →</a>
           </div>
         </article>
         <article class="package-card">
@@ -401,8 +400,7 @@
               </div>
               <div class="pkg-rating"><span style="color:#FBBC04">★</span> 4.7 (178)</div>
             </div>
-            <p class="pkg-urgency">Book by Dec 31 for early-bird rate</p>
-            <a href="contact.html?ref=deal" class="btn-pkg-cta">Get a Free Quote →</a>
+            <a href="contact.html?tour=Dubai%3A+City+of+Wonders&amp;dest=Dubai" class="btn-pkg-cta">Get a Free Quote →</a>
           </div>
         </article>
         <article class="package-card">
@@ -425,8 +423,7 @@
               </div>
               <div class="pkg-rating"><span style="color:#FBBC04">★</span> 4.9 (312)</div>
             </div>
-            <p class="pkg-urgency">Most popular — filling fast this season</p>
-            <a href="contact.html?ref=deal" class="btn-pkg-cta">Get a Free Quote →</a>
+            <a href="contact.html?tour=Sri+Lanka%3A+Complete+Island&amp;dest=Sri+Lanka" class="btn-pkg-cta">Get a Free Quote →</a>
           </div>
         </article>
       </div>
@@ -543,7 +540,7 @@
         <span class="section-label" style="background:rgba(255,255,255,0.15);color:#fff">Travel Inspiration</span>
         <h2 style="color:#fff;margin:16px 0 10px;font-size:clamp(22px,4vw,32px)">Get Exclusive Deals in Your Inbox</h2>
         <p style="color:rgba(255,255,255,0.8);margin-bottom:28px;font-size:15px">Early-bird offers, hidden gems and travel tips — delivered straight to you. No spam, unsubscribe anytime.</p>
-        <form id="email-capture-form" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <form id="email-capture-form" novalidate style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
           <input type="email" name="email" placeholder="Your email address" required
             style="flex:1;min-width:220px;padding:14px 18px;border-radius:50px;border:none;font-size:15px;outline:none">
           <button type="submit" id="email-capture-btn"
@@ -552,6 +549,7 @@
           </button>
         </form>
         <p id="email-capture-msg" style="display:none;color:#fff;margin-top:16px;font-weight:600">✅ You're in! Watch your inbox for exclusive deals.</p>
+        <p id="email-capture-err" role="alert" style="display:none;color:#FFE08A;margin-top:16px;font-weight:600"></p>
       </div>
     </section>
 
@@ -658,8 +656,8 @@
 
   <script src="js/promos.js?v=1"></script>
   <script src="js/analytics.js?v=1"></script>
-  <script src="js/main.js?v=43"></script>
-  <script src="js/blog.js?v=9"></script>
+  <script src="js/main.js?v=44"></script>
+  <script src="js/blog.js?v=10"></script>
   <script>
     document.querySelectorAll('.faq-question').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -678,6 +676,11 @@
     document.getElementById('email-capture-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('email-capture-btn');
+      const err = document.getElementById('email-capture-err');
+      const showErr = (msg) => { err.textContent = msg; err.style.display = 'block'; btn.textContent = 'Subscribe →'; btn.disabled = false; };
+      err.style.display = 'none';
+      const email = e.target.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showErr('Please enter a valid email address, like you@example.com.'); return; }
       btn.textContent = 'Subscribing...';
       btn.disabled = true;
       try {
@@ -690,12 +693,10 @@
           e.target.style.display = 'none';
           document.getElementById('email-capture-msg').style.display = 'block';
         } else {
-          btn.textContent = 'Subscribe →';
-          btn.disabled = false;
+          showErr('Sorry, that did not go through. Please try again, or message us on WhatsApp.');
         }
       } catch {
-        btn.textContent = 'Subscribe →';
-        btn.disabled = false;
+        showErr('No connection. Please check your internet and try again.');
       }
     });
 

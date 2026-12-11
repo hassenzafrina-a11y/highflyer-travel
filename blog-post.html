@@ -30,7 +30,7 @@
 
   <script type="application/ld+json" id="post-schema"></script>
 
-  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/style.css?v=44">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <style>
     .post-hero {
@@ -297,7 +297,7 @@
         <h1 id="post-hero-title">Loading…</h1>
         <div class="post-hero-meta">
           <span>✍ <span id="post-hero-author"></span></span>
-          <span>📅 <span id="post-hero-date"></span></span>
+          <span><span id="post-hero-date"></span></span>
         </div>
       </div>
     </header>
@@ -326,12 +326,12 @@
         <div class="sidebar-card">
           <h3>Categories</h3>
           <div style="display:flex;flex-direction:column;gap:8px">
-            <a href="blog.html" style="font-size:13px;color:var(--gray);transition:color 0.2s" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--gray)'">Destinations</a>
-            <a href="blog.html" style="font-size:13px;color:var(--gray);transition:color 0.2s" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--gray)'">Travel Tips</a>
-            <a href="blog.html" style="font-size:13px;color:var(--gray);transition:color 0.2s" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--gray)'">Sri Lanka</a>
-            <a href="blog.html" style="font-size:13px;color:var(--gray);transition:color 0.2s" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--gray)'">Tours</a>
-            <a href="blog.html" style="font-size:13px;color:var(--gray);transition:color 0.2s" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--gray)'">Airlines & Flights</a>
-            <a href="blog.html" style="font-size:13px;color:var(--gray);transition:color 0.2s" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--gray)'">Travel Stories</a>
+            <a href="blog.html?category=Destinations" style="font-size:13px;color:var(--gray);transition:color 0.2s" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--gray)'">Destinations</a>
+            <a href="blog.html?category=Travel%20Tips" style="font-size:13px;color:var(--gray);transition:color 0.2s" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--gray)'">Travel Tips</a>
+            <a href="blog.html?category=Sri%20Lanka" style="font-size:13px;color:var(--gray);transition:color 0.2s" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--gray)'">Sri Lanka</a>
+            <a href="blog.html?category=Tours" style="font-size:13px;color:var(--gray);transition:color 0.2s" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--gray)'">Tours</a>
+            <a href="blog.html?category=Airlines%20%26%20Flights" style="font-size:13px;color:var(--gray);transition:color 0.2s" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--gray)'">Airlines & Flights</a>
+            <a href="blog.html?category=Travel%20Stories" style="font-size:13px;color:var(--gray);transition:color 0.2s" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--gray)'">Travel Stories</a>
           </div>
         </div>
 
@@ -410,8 +410,8 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=43"></script>
-  <script src="js/blog.js?v=9"></script>
+  <script src="js/main.js?v=44"></script>
+  <script src="js/blog.js?v=10"></script>
   <script>
     function formatDate(dateStr) {
       if (!dateStr) return '';

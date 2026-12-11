@@ -15,7 +15,7 @@
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://www.highflyertravel.com/search.html">
 
-  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/style.css?v=44">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <style>
     .search-results-hero {
@@ -113,6 +113,7 @@
       cursor: pointer;
     }
 
+    .filters-toggle { display: none !important; }
     .results-layout {
       max-width: 1200px;
       margin: 0 auto;
@@ -398,6 +399,9 @@
       .results-layout { grid-template-columns: 1fr; }
       .filters-sidebar { position: static; }
       .results-layout > * { min-width: 0; margin-left: 0; margin-right: 0; }
+      .filters-toggle { display: inline-flex !important; justify-content: center; }
+      .filters-sidebar { display: none; }
+      .filters-sidebar.open { display: block; }
       .tour-card { flex-direction: column; }
       .tour-card-img { width: 100%; height: 200px; }
       .expert-actions { grid-template-columns: 1fr; }
@@ -444,26 +448,26 @@
         <div class="search-field" style="position:relative">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
           <div class="search-field-inner">
-            <label for="dest-input-sr">Where to?</label>
-            <input type="text" id="dest-input-sr" class="dest-input" placeholder="Destination" aria-label="Destination" autocomplete="off">
+            <label for="dest-input">Where to?</label>
+            <input type="text" id="dest-input" class="dest-input" placeholder="Destination" aria-label="Destination" autocomplete="off">
           </div>
-          <div class="dest-dropdown" role="listbox" aria-label="Destination suggestions"></div>
+          <div class="dest-dropdown" id="dest-dropdown-list" role="listbox" aria-label="Destination suggestions"></div>
         </div>
-        <div class="search-field date-field" style="position:relative" role="button" aria-haspopup="true">
+        <div class="search-field date-field" id="date-field" style="position:relative" role="button" aria-haspopup="true">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
           <div class="search-field-inner">
             <label>When?</label>
-            <span class="field-value date-value">Select month</span>
+            <span class="field-value date-value" id="date-display">Select month</span>
           </div>
-          <div class="search-dropdown date-dropdown"></div>
+          <div class="search-dropdown date-dropdown" id="date-dropdown"></div>
         </div>
-        <div class="search-field travelers-field" style="position:relative" role="button" aria-haspopup="true">
+        <div class="search-field travelers-field" id="travelers-field" style="position:relative" role="button" aria-haspopup="true">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <div class="search-field-inner">
-            <label>Travelers</label>
-            <span class="field-value travelers-value">2 Adults</span>
+            <label>Travellers</label>
+            <span class="field-value travelers-value" id="travelers-display">2 Adults</span>
           </div>
-          <div class="search-dropdown travelers-dropdown"></div>
+          <div class="search-dropdown travelers-dropdown" id="travelers-dropdown"></div>
         </div>
         <button class="search-btn" onclick="doSearch()">
           <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -494,24 +498,29 @@
     <div class="results-layout">
 
       <!-- Filters -->
-      <aside class="filters-sidebar" aria-label="Filter results">
+      <button type="button" class="filters-toggle btn btn-navy" aria-expanded="false" aria-controls="filters-panel" onclick="toggleFilters(this)">Filter tours</button>
+      <aside class="filters-sidebar" id="filters-panel" aria-label="Filter results">
         <div class="filter-card">
           <h3>Tour Type</h3>
           <div class="filter-option">
-            <label><input type="checkbox" checked onchange="applyFilters()"> All Tours</label>
-            <span class="count" id="count-all">0</span>
+            <label><input type="checkbox" class="type-filter" value="all" checked onchange="onTypeFilter(this)"> All Tours</label>
+            <span class="count" data-count="all">0</span>
           </div>
           <div class="filter-option">
-            <label><input type="checkbox" onchange="applyFilters()"> Beach & Relaxation</label>
+            <label><input type="checkbox" class="type-filter" value="Beach & Relaxation" onchange="onTypeFilter(this)"> Beach & Relaxation</label>
+            <span class="count" data-count="Beach & Relaxation">0</span>
           </div>
           <div class="filter-option">
-            <label><input type="checkbox" onchange="applyFilters()"> Cultural & Heritage</label>
+            <label><input type="checkbox" class="type-filter" value="Cultural & Heritage" onchange="onTypeFilter(this)"> Cultural & Heritage</label>
+            <span class="count" data-count="Cultural & Heritage">0</span>
           </div>
           <div class="filter-option">
-            <label><input type="checkbox" onchange="applyFilters()"> Adventure</label>
+            <label><input type="checkbox" class="type-filter" value="Adventure" onchange="onTypeFilter(this)"> Adventure</label>
+            <span class="count" data-count="Adventure">0</span>
           </div>
           <div class="filter-option">
-            <label><input type="checkbox" onchange="applyFilters()"> Wildlife & Nature</label>
+            <label><input type="checkbox" class="type-filter" value="Wildlife & Nature" onchange="onTypeFilter(this)"> Wildlife & Nature</label>
+            <span class="count" data-count="Wildlife & Nature">0</span>
           </div>
         </div>
 
@@ -592,7 +601,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=43"></script>
+  <script src="js/main.js?v=44"></script>
   <script>
     // ── Tour package data ──────────────────────
     const allTours = [
@@ -936,12 +945,12 @@
               <div>
                 <div class="tour-price">From $${t.price.toLocaleString()} <span>/ person</span></div>
                 <div class="tour-rating">
-                  <span class="stars">★★★★★</span>
+                  <span class="stars" aria-label="${t.rating} out of 5">${starHtml(t.rating)}</span>
                   <strong>${t.rating}</strong>
                   <span style="color:var(--gray)">(${t.reviews} reviews)</span>
                 </div>
               </div>
-              <a href="contact.html?tour=${encodeURIComponent(t.title)}" class="btn btn-gold">Enquire Now</a>
+              <a href="${enquiryUrl(t)}" class="btn btn-gold">Get a Free Quote</a>
             </div>
           </div>
         </article>
@@ -968,13 +977,13 @@
           <ul class="expert-perks">
             <li>Personalised itinerary built around your preferences</li>
             <li>Best-value fares and accommodation</li>
-            <li>24/7 support throughout your journey</li>
+            <li>Support from our team, Monday to Saturday, 9am to 6pm</li>
           </ul>
           <div class="expert-actions">
             <div class="expert-action-card">
               <div class="action-icon">✉️</div>
               <p>Send us your travel requirements and we'll get back to you within 24 hours.</p>
-              <a href="contact.html" class="btn btn-navy" style="width:100%;justify-content:center">Ask a Question</a>
+              <a href="${enquiryUrl(null)}" class="btn btn-navy" style="width:100%;justify-content:center">Ask a Question</a>
             </div>
             <div class="expert-action-card">
               <div class="action-icon">📞</div>
@@ -986,13 +995,70 @@
       `;
     }
 
+    function toggleFilters(btn) {
+      const panel = document.getElementById('filters-panel');
+      const open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Hide filters' : 'Filter tours';
+    }
+
+    function selectedTypes() {
+      return [...document.querySelectorAll('.type-filter:checked')].map(c => c.value).filter(v => v !== 'all');
+    }
+
+    function onTypeFilter(box) {
+      const all = document.querySelector('.type-filter[value="all"]');
+      if (box.value === 'all') {
+        document.querySelectorAll('.type-filter').forEach(c => { if (c !== all) c.checked = false; });
+        all.checked = true;
+      } else {
+        all.checked = selectedTypes().length === 0;
+      }
+      applyFilters();
+    }
+
     function applyFilters() {
-      filteredTours = allTours.filter(t =>
+      const base = allTours.filter(t =>
         matchesQuery(t, currentQuery) &&
         t.days <= maxDays &&
         t.price <= maxBudget
       );
+      const types = selectedTypes();
+      filteredTours = types.length ? base.filter(t => types.includes(t.type)) : base;
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const k = el.dataset.count;
+        el.textContent = k === 'all' ? base.length : base.filter(t => t.type === k).length;
+      });
+      const sort = document.getElementById('sort-select');
+      if (sort && sort.value !== 'recommended') { sortResults(sort.value); return; }
       renderResults();
+    }
+
+    function starHtml(r) {
+      // Fill each of the 5 stars by how much of it the rating covers (4.7 = 4 full + 70% of the fifth).
+      let out = '';
+      for (let i = 0; i < 5; i++) {
+        const pct = Math.round(Math.max(0, Math.min(1, r - i)) * 100);
+        out += `<span style="background:linear-gradient(90deg,#F5B800 ${pct}%,#D1D5DB ${pct}%);-webkit-background-clip:text;background-clip:text;color:transparent">★</span>`;
+      }
+      return out;
+    }
+
+    function tripParams() {
+      return new URLSearchParams(window.location.search);
+    }
+
+    function enquiryUrl(tour) {
+      const src = tripParams();
+      const p = new URLSearchParams();
+      if (tour) { p.set('tour', tour.title); p.set('dest', tour.destination); }
+      else if (currentQuery) p.set('dest', currentQuery);
+      ['month', 'adults', 'children', 'infants'].forEach(k => { if (src.get(k)) p.set(k, src.get(k)); });
+      return 'contact.html?' + p.toString();
+    }
+
+    function titleCase(s) {
+      return s.replace(/\b\w/g, c => c.toUpperCase());
     }
 
     function sortResults(by) {
@@ -1020,7 +1086,7 @@
       const q = input?.value.trim();
       if (q) {
         const url = new URL(window.location.href);
-        url.searchParams.set('q', q);
+        url.search = buildTripParams(q).toString();
         window.history.pushState({}, '', url);
         currentQuery = q;
         applyFilters();
@@ -1032,11 +1098,11 @@
       const titleEl = document.getElementById('results-title');
       if (titleEl) {
         titleEl.textContent = currentQuery
-          ? `${currentQuery} Tours & Packages`
+          ? `${titleCase(currentQuery)} Tours & Packages`
           : 'All Tours & Packages';
       }
       document.title = currentQuery
-        ? `${currentQuery} Tours | HighFlyer Travel`
+        ? `${titleCase(currentQuery)} Tours | HighFlyer Travel`
         : 'Search Tours | HighFlyer Travel';
     }
 
@@ -1053,7 +1119,23 @@
       if (sliders[0]) { sliders[0].value = 21; maxDays = 21; }
       if (sliders[1]) { sliders[1].value = 5000; maxBudget = 5000; }
 
-      document.getElementById('count-all').textContent = allTours.length;
+      // Restore month and travellers chosen on the home page.
+      const tp = tripParams();
+      const m = tp.get('month');
+      if (m) {
+        const [mn, yr] = m.split(' ');
+        const mi = months.indexOf(mn);
+        if (mi > -1) { selectedMonth = mi; selectedYear = parseInt(yr) || selectedYear; renderDateDropdown(); }
+        const dd = document.getElementById('date-display');
+        if (dd) { dd.textContent = m; dd.classList.add('selected'); }
+      }
+      adults = Math.max(1, parseInt(tp.get('adults')) || 2);
+      children = Math.max(0, parseInt(tp.get('children')) || 0);
+      infants = Math.max(0, parseInt(tp.get('infants')) || 0);
+      renderTravelersDropdown();
+      const td = document.getElementById('travelers-display');
+      if (td) td.textContent = travellersLabel(adults, children, infants);
+
       applyFilters();
       updateTitle();
     });

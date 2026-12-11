@@ -46,7 +46,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/style.css?v=44">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <style>
     .contact-social-links {
@@ -230,18 +230,18 @@
               <div class="form-row">
                 <div class="form-group">
                   <label for="first-name">First Name <span style="color:#EF4444">*</span></label>
-                  <input type="text" id="first-name" name="first_name" placeholder="Kasun" required>
+                  <input type="text" id="first-name" name="first_name" placeholder="First name" required>
                 </div>
                 <div class="form-group">
                   <label for="last-name">Last Name <span style="color:#EF4444">*</span></label>
-                  <input type="text" id="last-name" name="last_name" placeholder="Perera" required>
+                  <input type="text" id="last-name" name="last_name" placeholder="Last name" required>
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
                   <label for="email">Email Address <span style="color:#EF4444">*</span></label>
-                  <input type="email" id="email" name="email" placeholder="kasun@email.com" required>
+                  <input type="email" id="email" name="email" placeholder="you@example.com" required>
                 </div>
                 <div class="form-group">
                   <label for="phone">Phone Number</label>
@@ -274,21 +274,43 @@
                   <input type="month" id="travel-date" name="travel_date">
                 </div>
                 <div class="form-group">
-                  <label for="travelers">No. of Travelers</label>
+                  <label for="travelers">No. of Travellers</label>
                   <select id="travelers" name="travelers">
-                    <option value="1" selected>1 Person</option>
-                    <option value="2">2 People</option>
+                    <option value="1">1 Person</option>
+                    <option value="2" selected>2 People</option>
                     <option value="3-5">3 – 5 People</option>
-                    <option value="6-10">6 – 10 People</option>
-                    <option value="10+">10+ People</option>
+                    <option value="6-9">6 – 9 People</option>
+                    <option value="10+">10 or more People</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="budget">Budget per person</label>
+                  <select id="budget" name="budget">
+                    <option value="">Not sure yet</option>
+                    <option value="under-150k">Under LKR 150,000</option>
+                    <option value="150k-300k">LKR 150,000 – 300,000</option>
+                    <option value="300k-500k">LKR 300,000 – 500,000</option>
+                    <option value="500k+">Over LKR 500,000</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="contact-method">Best way to reach you</label>
+                  <select id="contact-method" name="contact_method">
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="phone">Phone call</option>
+                    <option value="email">Email</option>
                   </select>
                 </div>
               </div>
 
               <div class="form-group" style="margin-bottom:0">
                 <label for="message">Message <span style="color:#EF4444">*</span></label>
-                <textarea id="message" name="message" placeholder="Tell us about your dream trip — destination, dates, special requests, budget range, or anything else..." required></textarea>
+                <textarea id="message" name="message" placeholder="Tell us about your dream trip — places, dates, special requests or anything else..." required></textarea>
               </div>
+              <p style="font-size:12px;color:var(--gray);margin:12px 0 0">We only use your details to reply to this enquiry. See our <a href="privacy.html" style="color:var(--primary)">Privacy Policy</a>.</p>
 
               <button type="submit" class="btn btn-navy" style="width:100%;justify-content:center;padding:16px;margin-top:8px" id="submit-btn">
                 Send Message ✈
@@ -344,7 +366,7 @@
             What's included in your tour packages?
             <span style="font-size:20px;color:var(--gold)">+</span>
           </summary>
-          <p style="margin-top:14px;font-size:14px;color:var(--gray);line-height:1.7">Each package varies, but typically includes flights, accommodation, airport transfers, guided excursions, and 24/7 support. We'll give you a full breakdown when we send your quote.</p>
+          <p style="margin-top:14px;font-size:14px;color:var(--gray);line-height:1.7">Each package varies, but typically includes flights, accommodation, airport transfers, guided excursions, and support while you travel. We'll give you a full breakdown when we send your quote.</p>
         </details>
 
       </div>
@@ -406,7 +428,7 @@
 
   <script src="js/promos.js?v=1"></script>
   <script src="js/analytics.js?v=1"></script>
-  <script src="js/main.js?v=43"></script>
+  <script src="js/main.js?v=44"></script>
   <script>
     window.addEventListener('load', () => {
       const form = document.getElementById('form-area');
@@ -447,17 +469,35 @@
       if (msgField) msgField.value = "Hi, I'm interested in planning an inbound Sri Lanka tour. I'd love to explore the highlights — Sigiriya, Kandy, Ella, and the beaches. Please send me available packages, dates, and pricing.";
     }
 
-    // Pre-fill tour if coming from search page or outbound tours page
+    // Pre-fill tour if coming from search page, home packages, Visit Sri Lanka or Outbound Tours
     const tour = params.get('tour');
+    const tripMonth = params.get('month');
+    const nAdults = parseInt(params.get('adults')) || 0;
+    const nChildren = parseInt(params.get('children')) || 0;
+    const nInfants = parseInt(params.get('infants')) || 0;
+    const party = nAdults ? [nAdults + ' adult' + (nAdults !== 1 ? 's' : ''), nChildren ? nChildren + ' child' + (nChildren !== 1 ? 'ren' : '') : '', nInfants ? nInfants + ' infant' + (nInfants !== 1 ? 's' : '') : ''].filter(Boolean).join(', ') : '';
     if (tour) {
       const typeField = document.getElementById('enquiry-type');
-      if (typeField) typeField.value = 'outbound';
+      if (typeField) typeField.value = params.get('from') === 'inbound' ? 'inbound' : 'outbound';
       const tourPrice = params.get('price');
       const priceText = tourPrice ? ' (starting from LKR ' + Number(tourPrice).toLocaleString() + ')' : '';
       const destField = document.getElementById('destination');
-      if (destField) destField.value = tour.replace(/\+/g, ' ');
+      if (destField) destField.value = params.get('dest') || '';
       const msgField = document.getElementById('message');
-      if (msgField) msgField.value = `Hi, I'm interested in the "${tour.replace(/\+/g, ' ')}" package${priceText}. Please send me more details and a quote.`;
+      if (msgField) msgField.value = `Hi, I'm interested in the "${tour}" package${priceText}${tripMonth ? ', travelling in ' + tripMonth : ''}${party ? ', for ' + party : ''}. Please send me more details and a quote.`;
+    } else if (dest && type !== 'flight') {
+      const destField = document.getElementById('destination');
+      if (destField && !destField.value) destField.value = dest;
+    }
+    // Month and number of travellers from the search
+    if (tripMonth) {
+      const mIdx = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(tripMonth.split(' ')[0]);
+      const yr = tripMonth.split(' ')[1];
+      if (mIdx > -1 && yr) document.getElementById('travel-date').value = `${yr}-${String(mIdx + 1).padStart(2, '0')}`;
+    }
+    const total = nAdults + nChildren + nInfants;
+    if (total) {
+      document.getElementById('travelers').value = total === 1 ? '1' : total === 2 ? '2' : total <= 5 ? '3-5' : total <= 9 ? '6-9' : '10+';
     }
 
     async function submitForm(e) {

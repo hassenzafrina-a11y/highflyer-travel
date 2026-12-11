@@ -52,9 +52,14 @@ if (navbar) {
 
 // ─── ACTIVE NAV LINK ─────────────────────────
 const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+// Pages that aren't in the menu light up the section they belong to.
+const navSection = /^(dest-|search|outbound-tours)/.test(currentPage) ? 'destinations.html'
+  : /^blog-/.test(currentPage) ? 'blog.html'
+  : currentPage === 'flights.html' ? 'services.html'
+  : currentPage;
 document.querySelectorAll('.nav-links a').forEach(link => {
   const href = link.getAttribute('href');
-  if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+  if (href === navSection || (currentPage === '' && href === 'index.html')) {
     link.classList.add('active');
   }
 });
@@ -63,9 +68,24 @@ document.querySelectorAll('.nav-links a').forEach(link => {
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
 if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-  });
+  const navbar = document.querySelector('.navbar');
+  navToggle.setAttribute('aria-expanded', 'false');
+  const setMenu = (open) => {
+    navLinks.classList.toggle('open', open);
+    navbar && navbar.classList.toggle('menu-open', open);
+    document.body.classList.toggle('menu-lock', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) {
+      // Only one panel at a time: close any search dropdowns.
+      document.querySelectorAll('.dest-dropdown, .search-dropdown, #date-dropdown, #travelers-dropdown').forEach(d => d.classList.remove('active'));
+      document.activeElement && document.activeElement.blur && document.activeElement.blur();
+    }
+  };
+  navToggle.addEventListener('click', (e) => { e.stopPropagation(); setMenu(!navLinks.classList.contains('open')); });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', () => { if (innerWidth > 768) setMenu(false); });
 }
 
 // ─── SEARCH BAR ──────────────────────────────
@@ -74,6 +94,7 @@ let selectedYear = new Date().getFullYear();
 let selectedMonth = null;
 let adults = 2;
 let children = 0;
+let infants = 0;
 
 // Destination data — organized by region (G Adventures style)
 const destinationRegions = [
@@ -81,63 +102,67 @@ const destinationRegions = [
     name: 'Sri Lanka',
     tagline: 'The pearl of the Indian Ocean',
     destinations: [
-      { name: 'Colombo',       badge: 'Popular'    },
-      { name: 'Kandy',         badge: 'Top Seller' },
-      { name: 'Sigiriya',      badge: 'Trending'   },
-      { name: 'Galle',         badge: null          },
-      { name: 'Ella',          badge: 'Trending'   },
-      { name: 'Nuwara Eliya',  badge: null          },
-      { name: 'Mirissa',       badge: null          },
-      { name: 'Trincomalee',   badge: null          },
+      { name: 'Sri Lanka',     badge: 'Top Seller' },
+      { name: 'Colombo',       badge: null },
+      { name: 'Kandy',         badge: null },
+      { name: 'Sigiriya',      badge: 'Popular' },
+      { name: 'Galle',         badge: null },
     ]
   },
   {
     name: 'Asia',
     tagline: 'Ancient temples, vibrant cities, world-class cuisine',
     destinations: [
-      { name: 'Bali',          badge: 'Popular'    },
-      { name: 'Bangkok',       badge: 'Popular'    },
-      { name: 'Tokyo',         badge: 'Top Seller' },
-      { name: 'Singapore',     badge: null          },
-      { name: 'Vietnam',       badge: 'Trending'   },
-      { name: 'Kuala Lumpur',  badge: null          },
-      { name: 'Thailand',      badge: null          },
-      { name: 'Japan',         badge: null          },
+      { name: 'Bali',          badge: 'Popular' },
+      { name: 'Thailand',      badge: null },
+      { name: 'Bangkok',       badge: null },
+      { name: 'Japan',         badge: 'Top Seller' },
+      { name: 'Tokyo',         badge: null },
+      { name: 'Singapore',     badge: null },
+      { name: 'Kuala Lumpur',  badge: null },
+      { name: 'Vietnam',       badge: 'Trending' },
+      { name: 'India',         badge: null },
     ]
   },
   {
     name: 'Indian Ocean',
-    tagline: 'Crystal lagoons, islands, and luxury retreats',
+    tagline: 'Crystal lagoons and luxury island retreats',
     destinations: [
       { name: 'Maldives',      badge: 'Top Seller' },
-      { name: 'India',         badge: 'Popular'    },
-      { name: 'Seychelles',    badge: null          },
-      { name: 'Mauritius',     badge: null          },
     ]
   },
   {
     name: 'Middle East',
     tagline: 'Ancient wonders and dazzling modernity',
     destinations: [
-      { name: 'Dubai',         badge: 'Popular'    },
-      { name: 'Abu Dhabi',     badge: null          },
-      { name: 'Morocco',       badge: 'Trending'   },
-      { name: 'Jordan',        badge: null          },
+      { name: 'Dubai',         badge: 'Popular' },
+      { name: 'Turkey',        badge: 'Trending' },
     ]
   },
   {
-    name: 'Europe',
-    tagline: 'History, culture, and breathtaking landscapes',
+    name: 'Africa',
+    tagline: 'Safaris, souks and ancient monuments',
     destinations: [
-      { name: 'Paris',         badge: null          },
-      { name: 'Santorini',     badge: 'Popular'    },
-      { name: 'Iceland',       badge: 'Trending'   },
-      { name: 'Rome',          badge: null          },
+      { name: 'Morocco',       badge: null },
+      { name: 'Egypt',         badge: null },
+      { name: 'Kenya',         badge: null },
+    ]
+  },
+  {
+    name: 'Europe & Oceania',
+    tagline: 'History, islands and breathtaking landscapes',
+    destinations: [
+      { name: 'Paris',         badge: null },
+      { name: 'Santorini',     badge: 'Popular' },
+      { name: 'New Zealand',   badge: null },
     ]
   },
 ];
 
 function initSearch() {
+  // Pages may call this as well as main.js; binding twice made the fields toggle open and shut in one click.
+  if (initSearch.done) return;
+  initSearch.done = true;
   const dateField = document.getElementById('date-field');
   const travelersField = document.getElementById('travelers-field');
   const dateDropdown = document.getElementById('date-dropdown');
@@ -295,17 +320,8 @@ function initSearch() {
     destDropdown?.classList.remove('active');
   });
 
-  const searchBtn = document.querySelector('.search-btn');
-  if (searchBtn) {
-    searchBtn.addEventListener('click', () => {
-      const dest = document.getElementById('dest-input')?.value?.trim();
-      if (!dest) {
-        document.getElementById('dest-input')?.focus();
-        return;
-      }
-      window.location.href = `search.html?q=${encodeURIComponent(dest)}`;
-    });
-  }
+  // Clicks inside the dropdowns must not bubble to the field and re-open them.
+  [dateDropdown, travelersDropdown].forEach(dd => dd && dd.addEventListener('click', e => e.stopPropagation()));
 }
 
 function toggleDateDropdown(e) {
@@ -328,10 +344,22 @@ function toggleTravelersDropdown(e) {
   td && td.classList.toggle('active');
 }
 
+function buildTripParams(dest) {
+  const p = new URLSearchParams();
+  if (dest) p.set('q', dest);
+  if (selectedMonth !== null && selectedMonth !== undefined && selectedMonth > -1) {
+    p.set('month', `${months[selectedMonth]} ${selectedYear}`);
+  }
+  p.set('adults', adults);
+  if (children) p.set('children', children);
+  if (infants) p.set('infants', infants);
+  return p;
+}
+
 function doSearch() {
   const dest = document.getElementById('dest-input')?.value?.trim();
   if (!dest) { document.getElementById('dest-input')?.focus(); return; }
-  window.location.href = `search.html?q=${encodeURIComponent(dest)}`;
+  window.location.href = `search.html?${buildTripParams(dest).toString()}`;
 }
 
 function selectDest(name) {
@@ -428,6 +456,17 @@ function renderTravelersDropdown() {
           <button class="counter-btn" onclick="changeCount('children', 1);event.stopPropagation()">+</button>
         </div>
       </div>
+      <div class="counter-row">
+        <div>
+          <div class="counter-label">Infants</div>
+          <div class="counter-sub">Under 2</div>
+        </div>
+        <div class="counter-controls">
+          <button class="counter-btn" onclick="changeCount('infants', -1);event.stopPropagation()">−</button>
+          <span class="counter-num" id="infants-count">${infants}</span>
+          <button class="counter-btn" onclick="changeCount('infants', 1);event.stopPropagation()">+</button>
+        </div>
+      </div>
       <button class="btn btn-navy" style="width:100%;justify-content:center" onclick="applyTravelers();event.stopPropagation()">Done</button>
     </div>
   `;
@@ -435,12 +474,20 @@ function renderTravelersDropdown() {
 
 function changeCount(type, dir) {
   if (type === 'adults') adults = Math.max(1, adults + dir);
+  else if (type === 'infants') infants = Math.max(0, Math.min(adults, infants + dir));
   else children = Math.max(0, children + dir);
   renderTravelersDropdown();
 }
 
+function travellersLabel(a, c, i) {
+  let v = `${a} Adult${a !== 1 ? 's' : ''}`;
+  if (c > 0) v += `, ${c} Child${c !== 1 ? 'ren' : ''}`;
+  if (i > 0) v += `, ${i} Infant${i !== 1 ? 's' : ''}`;
+  return v;
+}
+
 function applyTravelers() {
-  const val = `${adults} Adult${adults !== 1 ? 's' : ''}${children > 0 ? `, ${children} Child${children !== 1 ? 'ren' : ''}` : ''}`;
+  const val = travellersLabel(adults, children, infants);
   const el = document.getElementById('travelers-display');
   if (el) { el.textContent = val; el.classList.add('selected'); }
   document.getElementById('travelers-dropdown')?.classList.remove('active');
@@ -544,7 +591,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, ang = 0, seen = false, lastB = 0, lastT = 0;
   window.addEventListener('mousemove', function(e) {
     var t = e.target;
-    el.classList.toggle('hf-hushed', !!(t && t.closest && t.closest('form,input,select,textarea,label,button,.nav-links')));
+    el.classList.toggle('hf-hushed', !!(t && t.closest && t.closest('form,input,select,textarea,label,button,.nav-links,[role=search],.search-field,.dest-dropdown,.search-dropdown,.date-dropdown,.travelers-dropdown')));
     tx = e.clientX + 26; ty = e.clientY + 22;
     if (!seen) { seen = true; x = tx; y = ty; el.classList.add('hf-on'); }
   }, { passive: true });

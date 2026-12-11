@@ -84,6 +84,8 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
   z-index: 1000;
   transition: background 0.35s ease, box-shadow 0.35s ease;
 }
+/* Dark wash behind the see-through header so the logo tagline and links stay readable over photos. */
+.navbar:not(.scrolled):not(.menu-open) { background: linear-gradient(to bottom, rgba(17,6,30,0.55) 0%, rgba(17,6,30,0.25) 70%, rgba(17,6,30,0) 100%); }
 .navbar.scrolled {
   background: var(--white);
   box-shadow: 0 4px 20px rgba(0,0,0,0.10);
@@ -207,13 +209,13 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
   white-space: nowrap; display: flex; align-items: center; gap: 8px;
   font-family: 'Poppins',sans-serif; transition: background 0.2s; min-height: 68px;
 }
-.search-btn:hover { background: var(--gold); color: var(--dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(245,184,0,0.4); }
+@media (hover: hover) { .search-btn:hover { background: var(--gold); color: var(--dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(245,184,0,0.4); } }
 
 /* Dropdowns */
 .dest-dropdown, .search-dropdown {
-  position: absolute; bottom: calc(100% + 10px); top: auto; left: 0;
+  position: absolute; top: calc(100% + 10px); bottom: auto; left: 0;
   background: var(--white); border-radius: 16px;
-  box-shadow: 0 -8px 48px rgba(0,0,0,0.18);
+  box-shadow: 0 8px 48px rgba(0,0,0,0.18);
   width: 560px; max-height: 360px; overflow-y: auto;
   display: none; z-index: 500;
 }
@@ -288,7 +290,7 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
 .dest-badge-new        { background: #CCE5FF; color: #004085; }
 
 .date-dropdown, .travelers-dropdown {
-  position: absolute; bottom: calc(100% + 10px); top: auto; left: 0;
+  position: absolute; top: calc(100% + 10px); bottom: auto; left: 0;
   background: var(--white); border-radius: 16px;
   box-shadow: 0 8px 40px rgba(0,0,0,0.15);
   min-width: 280px; padding: 20px; display: none; z-index: 500;
@@ -426,7 +428,9 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
 
 /* ─── BLOG ─── */
 .blog-grid, .home-blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
-.blog-card { background: var(--white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--card-shadow); transition: all 0.3s; cursor: pointer; display: flex; flex-direction: column; }
+.blog-meta .blog-category { position: static; }
+.blog-card > img { width: 100%; height: 200px; object-fit: cover; }
+.blog-card { position: relative; background: var(--white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--card-shadow); transition: all 0.3s; cursor: pointer; display: flex; flex-direction: column; }
 .blog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(92,13,138,0.12); }
 .blog-card-img { position: relative; overflow: hidden; }
 .blog-card-img img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.4s; }
@@ -735,7 +739,8 @@ footer ul a:hover { color: var(--gold); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 /* ─── ANIMATIONS ─── */
-.animate-in { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+/* Content is always visible; no fade-in gaps while scrolling. */
+.animate-in { opacity: 1; transform: none; }
 .animate-in.visible { opacity: 1; transform: translateY(0); }
 
 /* ─── RESPONSIVE ─── */
@@ -766,7 +771,16 @@ footer ul a:hover { color: var(--gold); }
 @media (max-width: 768px) {
   .navbar { padding: 0 20px; }
   .nav-links { display: none; flex-direction: column; position: absolute; top: var(--nav-h); left: 0; right: 0; background: var(--white); padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); gap: 4px; }
-  .nav-links.open { display: flex; }
+  .nav-links.open { display: flex; height: calc(100vh - var(--nav-h)); height: calc(100dvh - var(--nav-h)); overflow-y: auto; padding: 16px 20px 32px; }
+  .nav-links.open li { width: 100%; }
+  .nav-links.open a { display: block; }
+  .nav-links.open .nav-cta { margin: 12px 0 0; text-align: center; padding: 14px 22px; }
+  .navbar.menu-open { background: var(--white); box-shadow: 0 4px 20px rgba(0,0,0,0.10); }
+  .navbar.menu-open .nav-toggle span { background: var(--dark); }
+  .navbar.menu-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .navbar.menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
+  .navbar.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  body.menu-lock { overflow: hidden; }
   .nav-links.open a { color: var(--dark); }
   .nav-links.open a.active { color: var(--primary); }
   .nav-links.open .nav-cta { background: var(--primary); color: var(--white); }
@@ -774,7 +788,7 @@ footer ul a:hover { color: var(--gold); }
   .nav-toggle { display: flex; }
   .hero { padding-top: calc(var(--nav-h) + 40px); align-items: flex-start; padding-bottom: 60px; }
   .hero-content { padding-top: 20px; }
-  .hero-badge { font-size: 10px; padding: 5px 12px; white-space: nowrap; }
+  .hero-badge { font-size: 12px; padding: 6px 14px; white-space: normal; text-align: center; }
   .hero h1 { font-size: 36px; }
   .search-bar { flex-direction: column; border-radius: 20px; }
   .search-field { border-right: none; border-bottom: 1px solid var(--light-gray); min-height: 56px; }
@@ -895,3 +909,21 @@ footer ul a:hover { color: var(--gold); }
   .hf-sketch--sect-tl, .hf-sketch--sect-bl { display: none; }
   .hf-sketch--sect-tr, .hf-sketch--sect-br { opacity: 0.6; }
 }
+
+/* Keep the floating WhatsApp button off the footer links. */
+.footer-bottom { padding-right: 84px; }
+@media (max-width: 768px) {
+  .footer-bottom { padding-right: 0; padding-bottom: 92px; }
+  .whatsapp-float { bottom: 20px; right: 20px; }
+}
+/* Tour cards on phones: price above a full-width button. */
+@media (max-width: 600px) {
+  .tour-card-footer { flex-direction: column; align-items: stretch !important; gap: 12px; }
+  .tour-card-footer .btn { width: 100%; justify-content: center; white-space: nowrap; }
+  .tour-price span { white-space: nowrap; }
+}
+/* FAQ: show a minus sign when an answer is open. */
+.faq-item .faq-question.open::after { content: '\2212'; }
+
+/* Search dropdowns open downward; let them spill out of the hero while open (the photo stays clipped by .hero-media). */
+.hero:has(.show, .active, .open) { overflow: visible; z-index: 20; }
