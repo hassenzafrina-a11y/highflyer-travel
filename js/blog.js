@@ -124,7 +124,7 @@ const seedPosts = [
   },
   {
     id: 'post-6',
-    title: 'Our Bali 7-Day Tour Package: What\'s Included',
+    title: 'Bali in 7 Days: The Complete Tour Guide',
     slug: 'bali-7-day-tour-guide',
     category: 'Tours',
     tags: ['Bali', 'Indonesia', 'Tour Package', 'Outbound'],
@@ -206,7 +206,7 @@ const seedPosts = [
     id: 'post-9',
     title: 'Best Time to Visit Sri Lanka: A Month-by-Month Guide',
     slug: 'best-time-to-visit-sri-lanka',
-    category: 'Destinations',
+    category: 'Sri Lanka',
     tags: ['Sri Lanka', 'Travel Tips', 'Weather', 'When to Visit'],
     image: 'https://images.unsplash.com/photo-1609681980718-340e7f4b11d7?w=800&q=80',
     imageAlt: 'Sri Lanka hill country waterfall cascading through lush green jungle landscape',
@@ -266,9 +266,9 @@ const seedPosts = [
 <p>Citizens of most countries need an ETA or visa to enter Sri Lanka. The ETA is available to nationals of approximately 50 countries online, covering most Western European, North American, Australian, and East Asian passport holders.</p>
 <h3>The Sri Lanka ETA (Electronic Travel Authorisation)</h3>
 <p>The ETA is the standard entry for tourists. Key details:</p>
-<p><strong>Duration:</strong> 30 days, extendable up to 90 days after arrival at the Department of Immigration in Colombo.<br><strong>Cost:</strong> USD 20 for most nationalities (free for citizens of SAARC countries).<br><strong>Processing time:</strong> Usually within 24 hours; apply at least 48 hours before travel.<br><strong>Where to apply:</strong> Official Sri Lanka ETA portal (eta.gov.lk) — beware unofficial third-party sites that charge extra fees.</p>
+<p><strong>Duration:</strong> 30 days, extendable up to 90 days after arrival at the Department of Immigration in Colombo.<br><strong>Cost:</strong> free for nationals of 40 countries since 25 May 2026; others pay a fee by nationality (see eta.gov.lk).<br><strong>Processing time:</strong> Usually within 24 hours; apply at least 48 hours before travel.<br><strong>Where to apply:</strong> Official Sri Lanka ETA portal (eta.gov.lk) — beware unofficial third-party sites that charge extra fees.</p>
 <h3>What You'll Need to Apply</h3>
-<p>• Passport valid for at least 6 months beyond your arrival date<br>• Return or onward ticket<br>• Proof of sufficient funds (bank statement)<br>• Accommodation details for your first night<br>• Credit or debit card for the USD 20 fee</p>
+<p>• Passport valid for at least 6 months beyond your arrival date<br>• Return or onward ticket<br>• Proof of sufficient funds (bank statement)<br>• Accommodation details for your first night<br>• Credit or debit card, if a fee applies to your nationality</p>
 <h3>On Arrival</h3>
 <p>Your approved ETA is linked to your passport electronically — you don't need to print anything, though keeping a copy is recommended. At Bandaranaike International Airport (Colombo), immigration is generally efficient for ETA holders.</p>
 <h3>Extending Your Stay</h3>
@@ -383,7 +383,9 @@ function initBlogData() {
 }
 
 function getPosts() {
-  return JSON.parse(localStorage.getItem('hf_posts_v9') || '[]');
+  // Newest first everywhere (blog list, home cards, sidebars).
+  return JSON.parse(localStorage.getItem('hf_posts_v9') || '[]')
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 }
 
 function formatDate(dateStr) {
@@ -400,7 +402,8 @@ function initBlogPage() {
 
   initBlogData();
 
-  let activeCategory = 'All';
+  let activeCategory = new URLSearchParams(window.location.search).get('category') || 'All';
+  filters.forEach(b => b.classList.toggle('active', b.dataset.category === activeCategory));
 
   function render() {
     const posts = getPosts().filter(p => p.published);

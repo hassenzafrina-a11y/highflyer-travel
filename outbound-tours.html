@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Browse beach getaways, cultural tours, honeymoon packages, luxury escapes and adventure trips from Sri Lanka.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80">
 
-  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/style.css?v=44">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <style>
     .results-meta {
@@ -151,23 +151,23 @@
           <h3>Tour Type</h3>
           <div class="filter-option">
             <label><input type="checkbox" class="type-filter" value="Beach & Relaxation" onchange="applyFilters()"> Beach & Relaxation</label>
-            <span class="count">3</span>
+            <span class="count" data-count="Beach & Relaxation">3</span>
           </div>
           <div class="filter-option">
             <label><input type="checkbox" class="type-filter" value="Cultural" onchange="applyFilters()"> Cultural</label>
-            <span class="count">4</span>
+            <span class="count" data-count="Cultural">4</span>
           </div>
           <div class="filter-option">
             <label><input type="checkbox" class="type-filter" value="Luxury" onchange="applyFilters()"> Luxury</label>
-            <span class="count">2</span>
+            <span class="count" data-count="Luxury">2</span>
           </div>
           <div class="filter-option">
             <label><input type="checkbox" class="type-filter" value="Honeymoon" onchange="applyFilters()"> Honeymoon</label>
-            <span class="count">2</span>
+            <span class="count" data-count="Honeymoon">2</span>
           </div>
           <div class="filter-option">
             <label><input type="checkbox" class="type-filter" value="Adventure" onchange="applyFilters()"> Adventure</label>
-            <span class="count">3</span>
+            <span class="count" data-count="Adventure">3</span>
           </div>
         </div>
 
@@ -257,7 +257,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=43"></script>
+  <script src="js/main.js?v=44"></script>
   <script>
     const tours = [
       { title: 'Bali Bliss', destination: 'Bali', type: 'Beach & Relaxation', nights: 4, price: 189000, rating: 4.9, badge: 'Popular', image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80', imageAlt: 'Balinese temple reflected in a still mountain lake at dawn', description: 'Rice terraces, ancient temples, surf beaches and vibrant nightlife. Includes Ubud, Seminyak and Tanah Lot.', highlights: ['5D / 4N', '4★ Hotel', 'Private Guide', 'Transfers'] },
@@ -270,7 +270,7 @@
       { title: 'Paris Romance', destination: 'Paris', type: 'Honeymoon', nights: 7, price: 399000, rating: 4.8, badge: 'Romantic', image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80', imageAlt: 'Eiffel Tower reflected in the Seine River at dusk, Paris', description: 'The Eiffel Tower, Seine river cruises, Louvre galleries and Michelin-starred dining.', highlights: ['8D / 7N', 'Boutique Hotel', 'Seine Cruise', 'Louvre Entry'] },
       { title: 'Vietnam Heritage Tour', destination: 'Vietnam', type: 'Adventure', nights: 6, price: 199000, rating: 4.8, badge: 'Trending', image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=600&q=80', imageAlt: 'Ho Chi Minh City skyline with Bitexco Financial Tower at sunset', description: 'Ha Long Bay cruises, Hoi An lantern streets, Hanoi\'s Old Quarter and the Mekong Delta.', highlights: ['7D / 6N', '4★ Hotels', 'Ha Long Cruise', 'Local Guides'] },
       { title: 'Santorini Sunset', destination: 'Santorini', type: 'Luxury', nights: 6, price: 429000, rating: 5.0, badge: 'Luxury', image: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80', imageAlt: 'Whitewashed Cycladic buildings and blue-domed church in Oia, Santorini at dusk', description: 'Caldera-view infinity pools, volcanic beaches, exquisite Greek cuisine and legendary Oia sunsets.', highlights: ['7D / 6N', 'Cave Suite', 'Wine Tasting', 'Caldera Cruise'] },
-      { title: 'Malaysia Discovery', destination: 'Malaysia', type: 'Adventure', nights: 4, price: 139000, rating: 4.6, badge: null, image: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80', imageAlt: 'Petronas Twin Towers illuminated at night against the Kuala Lumpur skyline', description: 'Twin Towers, rainforest treetop walks, Penang street art and Cameron Highlands tea estates.', highlights: ['5D / 4N', '4★ Hotel', 'Airport Transfers', 'City Tour'] },
+      { title: 'Malaysia Discovery', destination: 'Malaysia', type: 'Cultural', nights: 4, price: 139000, rating: 4.6, badge: null, image: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80', imageAlt: 'Petronas Twin Towers illuminated at night against the Kuala Lumpur skyline', description: 'Twin Towers, rainforest treetop walks, Penang street art and Cameron Highlands tea estates.', highlights: ['5D / 4N', '4★ Hotel', 'Airport Transfers', 'City Tour'] },
       { title: 'Azerbaijan Adventure', destination: 'Azerbaijan', type: 'Adventure', nights: 5, price: 279000, rating: 4.7, badge: 'Trending', image: 'https://images.unsplash.com/photo-1596306499398-8d88944a5ec4?w=600&q=80', imageAlt: 'Baku Flame Towers rising above the city skyline at dusk, Azerbaijan', description: 'Baku\'s futuristic skyline, ancient fire temples, mud volcanoes and the Caucasus mountains.', highlights: ['6D / 5N', '4★ Hotel', 'Fire Temple Visit', 'Mountain Day Trip'] },
     ];
 
@@ -280,10 +280,13 @@
 
     function applyFilters() {
       const checked = [...document.querySelectorAll('.type-filter:checked')].map(c => c.value);
-      filtered = tours.filter(t => {
-        const typeMatch = checked.length === 0 || checked.includes(t.type);
-        return typeMatch && t.nights <= maxNights && t.price <= maxBudget;
+      const base = tours.filter(t => t.nights <= maxNights && t.price <= maxBudget);
+      filtered = base.filter(t => checked.length === 0 || checked.includes(t.type));
+      document.querySelectorAll('[data-count]').forEach(el => {
+        el.textContent = base.filter(t => t.type === el.dataset.count).length;
       });
+      const sort = document.getElementById('sort-select');
+      if (sort && sort.value !== 'recommended') { sortResults(sort.value); return; }
       render();
     }
 
@@ -308,6 +311,15 @@
       applyFilters();
     }
 
+    function starHtml(r) {
+      let out = '';
+      for (let i = 0; i < 5; i++) {
+        const pct = Math.round(Math.max(0, Math.min(1, r - i)) * 100);
+        out += `<span style="background:linear-gradient(90deg,#F5B800 ${pct}%,#D1D5DB ${pct}%);-webkit-background-clip:text;background-clip:text;color:transparent">★</span>`;
+      }
+      return out;
+    }
+
     function render() {
       const c = document.getElementById('results-container');
       document.getElementById('results-count').textContent = `${filtered.length} package${filtered.length !== 1 ? 's' : ''} found`;
@@ -323,7 +335,7 @@
           <div class="tour-card-body">
             <div class="tour-card-meta">
               <span class="tour-badge tour-badge-type">${t.type}</span>
-              ${t.badge ? `<span class="tour-badge tour-badge-hot">${t.badge}</span>` : ''}
+              ${t.badge && t.badge !== t.type ? `<span class="tour-badge tour-badge-hot">${t.badge}</span>` : ''}
             </div>
             <h3>${t.title}</h3>
             <div class="tour-highlights">
@@ -335,11 +347,11 @@
                 <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray);margin-bottom:2px">Starting From</div>
                 <div class="tour-price">LKR ${t.price.toLocaleString()} <span>/ person</span></div>
                 <div class="tour-rating" style="margin-top:4px">
-                  <span class="stars">★★★★★</span>
+                  <span class="stars" aria-label="${t.rating} out of 5">${starHtml(t.rating)}</span>
                   <strong style="margin-left:4px">${t.rating}</strong>
                 </div>
               </div>
-              <a href="contact.html?type=outbound&tour=${encodeURIComponent(t.title)}&price=${t.price}" class="btn btn-gold">Enquire Now</a>
+              <a href="contact.html?type=outbound&tour=${encodeURIComponent(t.title)}&dest=${encodeURIComponent(t.destination)}&price=${t.price}" class="btn btn-gold">Get a Free Quote</a>
             </div>
           </div>
         </article>
@@ -347,8 +359,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('results-count').textContent = `${tours.length} packages found`;
-      render();
+      applyFilters();
     });
   </script>
 </body>
