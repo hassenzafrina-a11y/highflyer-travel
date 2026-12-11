@@ -534,9 +534,14 @@ document.addEventListener('DOMContentLoaded', function() {
 (function() {
   if (window.matchMedia('(hover: none)').matches) return;
   var el = document.getElementById('hf-friend');
-  if (!el) return;
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'hf-friend';
+    el.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(el);
+  }
   el.innerHTML = '<svg viewBox="0 0 100 130" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 42 L38 26 Q38 18 50 18 Q62 18 62 26 L62 42"/><rect x="12" y="42" width="76" height="70" rx="8"/><line x1="12" y1="77" x2="88" y2="77"/><rect x="43" y="71" width="14" height="12" rx="3"/><circle cx="28" cy="118" r="4"/><circle cx="72" cy="118" r="4"/></svg>';
-  var tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, ang = 0, seen = false, lastB = 0;
+  var tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, ang = 0, seen = false, lastB = 0, lastT = 0;
   window.addEventListener('mousemove', function(e) {
     var t = e.target;
     el.classList.toggle('hf-hushed', !!(t && t.closest && t.closest('form,input,select,textarea,label,button,.nav-links')));
@@ -545,9 +550,13 @@ document.addEventListener('DOMContentLoaded', function() {
   }, { passive: true });
   document.addEventListener('mouseleave', function() { el.classList.remove('hf-on'); seen = false; });
   (function tick(now) {
+    var dt = lastT ? Math.min(now - lastT, 100) : 16.7;
+    lastT = now;
     if (seen) {
       var dx = tx - x, dy = ty - y, d = Math.sqrt(dx * dx + dy * dy);
-      x += dx * 0.07; y += dy * 0.07;
+      // Same follow speed on every screen: closes 25% of the gap per 60fps frame.
+      var k = 1 - Math.pow(0.75, dt / 16.7);
+      x += dx * k; y += dy * k;
       if (d > 5) {
         var a = Math.atan2(dy, dx) * 180 / Math.PI;
         var da = ((a - ang + 540) % 360) - 180;
