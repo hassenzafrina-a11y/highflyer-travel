@@ -588,14 +588,17 @@ document.addEventListener('DOMContentLoaded', function() {
     document.body.appendChild(el);
   }
   el.innerHTML = '<svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hfBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B2FBE"/><stop offset="1" stop-color="#5C0D8A"/></linearGradient></defs><path d="M38 42 V27 Q38 18 50 18 Q62 18 62 27 V42" fill="none" stroke="#3D0960" stroke-width="9" stroke-linecap="round"/><path d="M38 42 V27 Q38 18 50 18 Q62 18 62 27 V42" fill="none" stroke="#F5B800" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="118" r="6" fill="#111827"/><circle cx="72" cy="118" r="6" fill="#111827"/><circle cx="28" cy="118" r="2.2" fill="#F5B800"/><circle cx="72" cy="118" r="2.2" fill="#F5B800"/><rect x="12" y="40" width="76" height="72" rx="10" fill="url(#hfBody)" stroke="#3D0960" stroke-width="3"/><path d="M32 46 V106 M50 46 V106 M68 46 V106" stroke="#9B5BD6" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/><rect x="12" y="72" width="76" height="8" fill="#F5B800" stroke="#3D0960" stroke-width="1.5"/><rect x="42" y="68" width="16" height="16" rx="3" fill="#D9A300" stroke="#3D0960" stroke-width="2"/><circle cx="50" cy="76" r="2" fill="#3D0960"/><path d="M12 52 V50 Q12 40 22 40 H24" fill="none" stroke="#F5B800" stroke-width="4" stroke-linecap="round"/><path d="M76 40 H78 Q88 40 88 50 V52" fill="none" stroke="#F5B800" stroke-width="4" stroke-linecap="round"/><path d="M12 100 V102 Q12 112 22 112 H24" fill="none" stroke="#F5B800" stroke-width="4" stroke-linecap="round"/><path d="M76 112 H78 Q88 112 88 102 V100" fill="none" stroke="#F5B800" stroke-width="4" stroke-linecap="round"/><path d="M19 50 V64" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.45"/><path d="M62 36 Q70 40 74 50" fill="none" stroke="#3D0960" stroke-width="1.5"/><rect x="68" y="48" width="14" height="19" rx="2.5" transform="rotate(14 75 57)" fill="#FFFFFF" stroke="#3D0960" stroke-width="1.5"/><rect x="70.5" y="53" width="9" height="3" rx="1" transform="rotate(14 75 57)" fill="#F5B800"/></svg>';
-  var tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, ang = 0, seen = false, lastB = 0, lastT = 0;
+  var tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, ang = 0, seen = false, lastT = 0;
+  var sx = null, sy = null, foot = 0;
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var STEP_SVG = '<svg viewBox="0 0 10 18" width="8" height="14"><ellipse cx="5" cy="8" rx="3.4" ry="4.6"/><ellipse cx="5.2" cy="15.2" rx="2.5" ry="2.4"/><circle cx="2.2" cy="2.3" r="1"/><circle cx="4.2" cy="1.4" r="1.05"/><circle cx="6.3" cy="1.6" r="0.95"/><circle cx="8" cy="2.8" r="0.85"/></svg>';
   window.addEventListener('mousemove', function(e) {
     var t = e.target;
     el.classList.toggle('hf-hushed', !!(t && t.closest && t.closest('form,input,select,textarea,label,button,.nav-links,[role=search],.search-field,.dest-dropdown,.search-dropdown,.date-dropdown,.travelers-dropdown')));
     tx = e.clientX + 26; ty = e.clientY + 22;
     if (!seen) { seen = true; x = tx; y = ty; el.classList.add('hf-on'); }
   }, { passive: true });
-  document.addEventListener('mouseleave', function() { el.classList.remove('hf-on'); seen = false; });
+  document.addEventListener('mouseleave', function() { el.classList.remove('hf-on'); seen = false; sx = null; });
   (function tick(now) {
     var dt = lastT ? Math.min(now - lastT, 100) : 16.7;
     lastT = now;
@@ -611,13 +614,24 @@ document.addEventListener('DOMContentLoaded', function() {
         ang = Math.max(-18, Math.min(18, ang));
       } else { ang *= 0.88; }
       el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + ang.toFixed(2) + 'deg)';
-      if (d > 40 && now - lastB > 280) {
-        lastB = now;
-        var b = document.createElement('i');
-        b.style.cssText = 'position:fixed;width:5px;height:5px;border-radius:50%;background:var(--primary);opacity:0.5;pointer-events:none;z-index:8999;left:' + x + 'px;top:' + y + 'px;transition:opacity 0.9s,transform 0.9s';
-        document.body.appendChild(b);
-        setTimeout(function() { b.style.opacity = '0'; b.style.transform = 'scale(2)'; }, 10);
-        setTimeout(function() { b.remove(); }, 950);
+      // Fading footsteps: a left and right print every ~26px of travel, pointing the way it moves.
+      var px = x, py = y + 30;
+      if (sx === null || el.classList.contains('hf-hushed')) { sx = px; sy = py; }
+      var mx = px - sx, my = py - sy;
+      if (!reduceMotion && Math.sqrt(mx * mx + my * my) > 30) {
+        var dir = Math.atan2(my, mx);
+        foot = 1 - foot;
+        var side = foot ? 1 : -1;
+        var fp = document.createElement('i');
+        fp.className = 'hf-step';
+        fp.innerHTML = STEP_SVG;
+        fp.style.left = (px - Math.sin(dir) * 6 * side) + 'px';
+        fp.style.top = (py + Math.cos(dir) * 6 * side) + 'px';
+        fp.style.transform = 'translate(-50%,-50%) rotate(' + (dir * 180 / Math.PI + 90).toFixed(1) + 'deg)' + (foot ? '' : ' scaleX(-1)');
+        document.body.appendChild(fp);
+        setTimeout(function() { fp.classList.add('hf-step-fade'); }, 30);
+        setTimeout(function() { fp.remove(); }, 1900);
+        sx = px; sy = py;
       }
     }
     requestAnimationFrame(tick);
