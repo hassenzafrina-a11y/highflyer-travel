@@ -106,6 +106,7 @@ const destinationRegions = [
       { name: 'Colombo',       badge: null },
       { name: 'Kandy',         badge: null },
       { name: 'Sigiriya',      badge: 'Popular' },
+      { name: 'Ella',          badge: null },
       { name: 'Galle',         badge: null },
     ]
   },

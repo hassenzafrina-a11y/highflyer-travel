@@ -667,7 +667,7 @@
         id: 5,
         title: 'Sri Lanka Complete Experience',
         destination: 'Sri Lanka',
-        region: ['sri lanka', 'indian ocean'],
+        region: ['sri lanka', 'indian ocean', 'colombo', 'kandy', 'ella', 'yala', 'sigiriya', 'galle'],
         type: 'Wildlife & Nature',
         days: 10,
         price: 799,
@@ -781,7 +781,7 @@
         id: 13,
         title: 'Sri Lanka: Complete Island Tour',
         destination: 'Sri Lanka',
-        region: ['asia', 'sri lanka', 'colombo', 'kandy', 'galle', 'sigiriya'],
+        region: ['asia', 'sri lanka', 'colombo', 'kandy', 'galle', 'sigiriya', 'ella'],
         type: 'Cultural & Heritage',
         days: 10,
         price: 1100,
@@ -1027,7 +1027,7 @@
       filteredTours = types.length ? base.filter(t => types.includes(t.type)) : base;
       document.querySelectorAll('[data-count]').forEach(el => {
         const k = el.dataset.count;
-        el.textContent = k === 'all' ? base.length : base.filter(t => t.type === k).length;
+        el.textContent = k === 'all' ? filteredTours.length : base.filter(t => t.type === k).length;
       });
       const sort = document.getElementById('sort-select');
       if (sort && sort.value !== 'recommended') { sortResults(sort.value); return; }
