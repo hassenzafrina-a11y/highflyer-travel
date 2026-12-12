@@ -397,11 +397,27 @@
 
     @media (max-width: 900px) {
       .results-layout { grid-template-columns: 1fr; }
-      .filters-sidebar { position: static; }
       .results-layout > * { min-width: 0; margin-left: 0; margin-right: 0; }
       .filters-toggle { display: inline-flex !important; justify-content: center; }
-      .filters-sidebar { display: none; }
+      .filters-sidebar {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--white);
+        z-index: 999;
+        overflow-y: auto;
+        padding: 20px 20px 100px;
+      }
       .filters-sidebar.open { display: block; }
+      .filters-close { display: block !important; position: sticky; bottom: 0; }
+      .filters-sidebar.open::before {
+        content: 'Filters';
+        display: block;
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--navy);
+        margin-bottom: 20px;
+      }
       .tour-card { flex-direction: column; }
       .tour-card-img { width: 100%; height: 200px; }
       .expert-actions { grid-template-columns: 1fr; }
@@ -511,36 +527,41 @@
             <span class="count" data-count="Beach & Relaxation">0</span>
           </div>
           <div class="filter-option">
-            <label><input type="checkbox" class="type-filter" value="Cultural & Heritage" onchange="onTypeFilter(this)"> Cultural & Heritage</label>
-            <span class="count" data-count="Cultural & Heritage">0</span>
+            <label><input type="checkbox" class="type-filter" value="Cultural" onchange="onTypeFilter(this)"> Cultural</label>
+            <span class="count" data-count="Cultural">0</span>
           </div>
           <div class="filter-option">
             <label><input type="checkbox" class="type-filter" value="Adventure" onchange="onTypeFilter(this)"> Adventure</label>
             <span class="count" data-count="Adventure">0</span>
           </div>
           <div class="filter-option">
-            <label><input type="checkbox" class="type-filter" value="Wildlife & Nature" onchange="onTypeFilter(this)"> Wildlife & Nature</label>
-            <span class="count" data-count="Wildlife & Nature">0</span>
+            <label><input type="checkbox" class="type-filter" value="Honeymoon" onchange="onTypeFilter(this)"> Honeymoon</label>
+            <span class="count" data-count="Honeymoon">0</span>
+          </div>
+          <div class="filter-option">
+            <label><input type="checkbox" class="type-filter" value="Luxury" onchange="onTypeFilter(this)"> Luxury</label>
+            <span class="count" data-count="Luxury">0</span>
           </div>
         </div>
 
         <div class="filter-card">
           <h3>Duration</h3>
-          <input type="range" class="duration-slider" min="3" max="21" value="21" oninput="updateDuration(this.value)">
+          <input type="range" class="duration-slider" min="3" max="14" value="14" oninput="updateDuration(this.value)">
           <div class="duration-label">
             <span>3 days</span>
-            <span id="duration-val">Up to 21 days</span>
+            <span id="duration-val">Up to 14 days</span>
           </div>
         </div>
 
         <div class="filter-card">
-          <h3>Budget (USD)</h3>
-          <input type="range" class="duration-slider" min="200" max="5000" value="5000" step="100" oninput="updateBudget(this.value)">
+          <h3>Budget (LKR)</h3>
+          <input type="range" class="duration-slider" min="50000" max="500000" value="500000" step="10000" oninput="updateBudget(this.value)">
           <div class="duration-label">
-            <span>$200</span>
-            <span id="budget-val">Up to $5,000</span>
+            <span>LKR 50,000</span>
+            <span id="budget-val">Up to LKR 500,000</span>
           </div>
         </div>
+        <button type="button" class="filters-close btn btn-navy" onclick="closeFilters()" style="display:none;width:100%;margin-top:8px">Done — Show Results</button>
       </aside>
 
       <!-- Tour Listings -->
@@ -603,302 +624,26 @@
 
   <script src="js/main.js?v=45"></script>
   <script>
-    // ── Tour package data ──────────────────────
+    // ── Tour package data (matches outbound-tours.html) ──
     const allTours = [
-      {
-        id: 1,
-        title: 'Bali Bliss — Island Escape',
-        destination: 'Bali',
-        region: ['bali', 'asia', 'indonesia'],
-        type: 'Beach & Relaxation',
-        days: 7,
-        price: 899,
-        rating: 4.8,
-        reviews: 142,
-        image: 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=500&q=80',
-        description: 'Rice terraces, ancient temples, surf beaches, and world-class spa retreats. Seven days of pure Balinese bliss.',
-        highlights: ['7 Days', 'Hotel Included', 'Private Guide', 'Transfers']
-      },
-      {
-        id: 2,
-        title: 'Thailand Cultural & Beach Combo',
-        destination: 'Thailand',
-        region: ['thailand', 'bangkok', 'asia'],
-        type: 'Cultural & Heritage',
-        days: 10,
-        price: 1199,
-        rating: 4.9,
-        reviews: 218,
-        image: 'https://images.unsplash.com/photo-1563492065599-3520f775eeed?w=500&q=80',
-        description: 'Bangkok temples, Chiang Mai night markets, and a grand finale on the turquoise shores of Koh Samui.',
-        highlights: ['10 Days', 'Hotel Included', 'City Tours', 'Island Transfer'],
-        badge: 'Popular'
-      },
-      {
-        id: 3,
-        title: 'Dubai Luxury Weekend',
-        destination: 'Dubai',
-        region: ['dubai', 'uae', 'middle east'],
-        type: 'Beach & Relaxation',
-        days: 5,
-        price: 1450,
-        rating: 4.7,
-        reviews: 89,
-        image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&q=80',
-        description: 'Burj Khalifa at sunset, desert safari under the stars, and shopping at the world\'s most spectacular malls.',
-        highlights: ['5 Days', '5-Star Hotel', 'Desert Safari', 'City Tour']
-      },
-      {
-        id: 4,
-        title: 'Japan: Tokyo to Kyoto',
-        destination: 'Japan',
-        region: ['japan', 'tokyo', 'asia'],
-        type: 'Cultural & Heritage',
-        days: 12,
-        price: 2100,
-        rating: 4.9,
-        reviews: 305,
-        image: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=500&q=80',
-        description: 'Neon-lit Tokyo, the ancient temples of Kyoto, sacred Nara, and the buzzing street food scene of Osaka.',
-        highlights: ['12 Days', 'Hotel Included', 'Bullet Train', 'Private Guide'],
-        badge: 'Best Seller'
-      },
-      {
-        id: 5,
-        title: 'Sri Lanka Complete Experience',
-        destination: 'Sri Lanka',
-        region: ['sri lanka', 'indian ocean', 'colombo', 'kandy', 'ella', 'yala', 'sigiriya', 'galle'],
-        type: 'Wildlife & Nature',
-        days: 10,
-        price: 799,
-        rating: 4.8,
-        reviews: 176,
-        image: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?w=500&q=80',
-        description: 'Cultural Triangle, scenic hill country train, Yala safari, and golden beaches on the south coast.',
-        highlights: ['10 Days', 'Hotel Included', 'Yala Safari', 'Private Guide'],
-        badge: 'Local Pick'
-      },
-      {
-        id: 6,
-        title: 'Maldives Overwater Escape',
-        destination: 'Maldives',
-        region: ['maldives', 'indian ocean'],
-        type: 'Beach & Relaxation',
-        days: 6,
-        price: 2800,
-        rating: 5.0,
-        reviews: 64,
-        image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=500&q=80',
-        description: 'Overwater bungalow, snorkelling with manta rays, private beach dinners, and absolute tranquillity.',
-        highlights: ['6 Days', 'Overwater Villa', 'All Meals', 'Snorkelling']
-      },
-      {
-        id: 7,
-        title: 'Singapore City Explorer',
-        destination: 'Singapore',
-        region: ['singapore', 'asia'],
-        type: 'Cultural & Heritage',
-        days: 5,
-        price: 950,
-        rating: 4.6,
-        reviews: 98,
-        image: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=500&q=80',
-        description: 'Gardens by the Bay, Sentosa Island, hawker centres, Marina Bay Sands, and the best of multicultural cuisine.',
-        highlights: ['5 Days', 'Hotel Included', 'City Tour', 'Cable Car']
-      },
-      {
-        id: 8,
-        title: 'Malaysia Kuala Lumpur & Beyond',
-        destination: 'Malaysia',
-        region: ['malaysia', 'kuala lumpur', 'asia'],
-        type: 'Cultural & Heritage',
-        days: 7,
-        price: 750,
-        rating: 4.5,
-        reviews: 121,
-        image: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=500&q=80',
-        description: 'Petronas Twin Towers, Batu Caves, the rainforests of Taman Negara, and the island beaches of Langkawi.',
-        highlights: ['7 Days', 'Hotel Included', 'City Tours', 'Island Day Trip']
-      },
-      {
-        id: 9,
-        title: 'European Highlights — 14 Days',
-        destination: 'Europe',
-        region: ['europe', 'paris', 'france', 'italy', 'spain'],
-        type: 'Cultural & Heritage',
-        days: 14,
-        price: 3200,
-        rating: 4.8,
-        reviews: 87,
-        image: 'https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=500&q=80',
-        description: 'Paris, Rome, Barcelona — three iconic cities, countless memories. A grand European tour done right.',
-        highlights: ['14 Days', 'Hotel Included', 'Rail Passes', 'City Tours']
-      },
-      {
-        id: 10,
-        title: 'Greece: Athens & Santorini',
-        destination: 'Greece',
-        region: ['europe', 'greece', 'santorini'],
-        type: 'Beach & Relaxation',
-        days: 9,
-        price: 2200,
-        rating: 4.9,
-        reviews: 143,
-        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80',
-        description: 'Ancient Athens, the Parthenon at dusk, then Santorini\'s iconic blue domes and legendary sunsets.',
-        highlights: ['9 Days', 'Hotel Included', 'Ferry Transfer', 'Guided Tours']
-      },
-      {
-        id: 11,
-        title: 'India: Golden Triangle',
-        destination: 'India',
-        region: ['asia', 'india', 'delhi', 'agra', 'jaipur'],
-        type: 'Cultural & Heritage',
-        days: 8,
-        price: 980,
-        rating: 4.7,
-        reviews: 218,
-        image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?w=500&q=80',
-        description: 'Delhi, Agra and Jaipur — the iconic Golden Triangle covering India\'s most magnificent Mughal monuments including the Taj Mahal.',
-        highlights: ['8 Days', 'Hotel Included', 'Private Driver', 'Monument Entries'],
-        badge: 'Best Seller'
-      },
-      {
-        id: 12,
-        title: 'Morocco: Imperial Cities',
-        destination: 'Morocco',
-        region: ['africa', 'morocco', 'marrakech', 'fes', 'casablanca'],
-        type: 'Cultural & Heritage',
-        days: 10,
-        price: 1650,
-        rating: 4.6,
-        reviews: 95,
-        image: 'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=500&q=80',
-        description: 'Explore the labyrinthine medinas of Fes and Marrakech, ride camels in the Sahara, and enjoy Moroccan cuisine in a riad.',
-        highlights: ['10 Days', 'Riad Stays', 'Desert Camp', 'Food Tours']
-      },
-      {
-        id: 13,
-        title: 'Sri Lanka: Complete Island Tour',
-        destination: 'Sri Lanka',
-        region: ['asia', 'sri lanka', 'colombo', 'kandy', 'galle', 'sigiriya', 'ella'],
-        type: 'Cultural & Heritage',
-        days: 10,
-        price: 1100,
-        rating: 4.9,
-        reviews: 312,
-        image: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?w=500&q=80',
-        description: 'Ancient temples, lush tea estates, roaming elephants, and pristine beaches — Sri Lanka\'s greatest highlights in one unforgettable journey.',
-        highlights: ['10 Days', 'Hotel & Breakfast', 'Safari Included', 'Train Ride'],
-        badge: 'Top Rated'
-      },
-      {
-        id: 14,
-        title: 'New Zealand: North & South Islands',
-        destination: 'New Zealand',
-        region: ['oceania', 'new zealand', 'auckland', 'queenstown', 'rotorua'],
-        type: 'Adventure',
-        days: 14,
-        price: 3800,
-        rating: 4.8,
-        reviews: 74,
-        image: 'https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=500&q=80',
-        description: 'Bungee jumps in Queenstown, geothermal wonders in Rotorua, Hobbiton filming locations, and the magnificent fjords of Milford Sound.',
-        highlights: ['14 Days', 'Hotel Included', 'Adventure Activities', 'Scenic Flights']
-      },
-      {
-        id: 15,
-        title: 'Turkey: Istanbul & Cappadocia',
-        destination: 'Turkey',
-        region: ['europe', 'middle east', 'turkey', 'istanbul', 'cappadocia'],
-        type: 'Cultural & Heritage',
-        days: 9,
-        price: 1750,
-        rating: 4.7,
-        reviews: 182,
-        image: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=500&q=80',
-        description: 'From the Grand Bazaar and Hagia Sophia to hot air balloon rides over Cappadocia\'s fairy chimneys — Turkey at its most spectacular.',
-        highlights: ['9 Days', 'Hotel Included', 'Hot Air Balloon', 'Guided Tours'],
-        badge: 'Trending'
-      },
-      {
-        id: 16,
-        title: 'Vietnam: North to South',
-        destination: 'Vietnam',
-        region: ['asia', 'vietnam', 'hanoi', 'hoi an', 'ho chi minh'],
-        type: 'Cultural & Heritage',
-        days: 12,
-        price: 1450,
-        rating: 4.8,
-        reviews: 201,
-        image: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=500&q=80',
-        description: 'Cruise Halong Bay, cycle through ancient Hoi An, taste pho in Hanoi, and experience the energy of Ho Chi Minh City — Vietnam from top to bottom.',
-        highlights: ['12 Days', 'Hotel Included', 'Ha Long Bay Cruise', 'Street Food Tour']
-      },
-      {
-        id: 17,
-        title: 'Kenya Safari: Masai Mara',
-        destination: 'Kenya',
-        region: ['africa', 'kenya', 'masai mara', 'nairobi'],
-        type: 'Adventure',
-        days: 7,
-        price: 3500,
-        rating: 5.0,
-        reviews: 56,
-        image: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?w=500&q=80',
-        description: 'Witness the Great Migration, spot the Big Five on game drives, and stay in luxury tented camps in one of Africa\'s greatest wildernesses.',
-        highlights: ['7 Days', 'All Inclusive', '4x4 Game Drives', 'Tented Camps'],
-        badge: 'Luxury'
-      },
-      {
-        id: 18,
-        title: 'Japan: Tokyo, Kyoto & Osaka',
-        destination: 'Japan',
-        region: ['asia', 'japan', 'tokyo', 'kyoto', 'osaka'],
-        type: 'Cultural & Heritage',
-        days: 11,
-        price: 2900,
-        rating: 4.9,
-        reviews: 267,
-        image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=500&q=80',
-        description: 'Neon-lit Tokyo, serene bamboo groves in Arashiyama, Fushimi Inari shrine gates, and the vibrant street food of Dotonbori — Japan\'s golden trail.',
-        highlights: ['11 Days', 'Hotel Included', 'JR Rail Pass', 'Tea Ceremony'],
-        badge: 'Best Seller'
-      },
-      {
-        id: 19,
-        title: 'Indonesia: Bali & Lombok',
-        destination: 'Bali',
-        region: ['asia', 'indonesia', 'bali', 'lombok'],
-        type: 'Beach & Relaxation',
-        days: 10,
-        price: 1350,
-        rating: 4.7,
-        reviews: 328,
-        image: 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=500&q=80',
-        description: 'Terraced rice fields, jungle temples, world-class surf, and the pristine beaches of Lombok with the iconic Gili Islands just a boat ride away.',
-        highlights: ['10 Days', 'Villa & Hotel', 'Spa Included', 'Island Hopping']
-      },
-      {
-        id: 20,
-        title: 'Egypt: Nile Cruise & Pyramids',
-        destination: 'Egypt',
-        region: ['africa', 'middle east', 'egypt', 'cairo', 'luxor', 'aswan'],
-        type: 'Cultural & Heritage',
-        days: 9,
-        price: 2100,
-        rating: 4.6,
-        reviews: 118,
-        image: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?w=500&q=80',
-        description: 'Stand before the Great Pyramids of Giza, cruise the legendary Nile between Luxor and Aswan, and explore temples built over 3,000 years ago.',
-        highlights: ['9 Days', 'Nile Cruise', 'All Monuments', 'Egyptologist Guide']
-      }
+      { id: 1, title: 'Bali Bliss', destination: 'Bali', region: ['bali', 'asia', 'indonesia', 'ubud', 'seminyak'], type: 'Beach & Relaxation', days: 5, price: 189000, rating: 4.9, reviews: 142, image: 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=500&q=80', description: 'Rice terraces, ancient temples, surf beaches and vibrant nightlife. Includes Ubud, Seminyak and Tanah Lot.', highlights: ['5D / 4N', '4★ Hotel', 'Private Guide', 'Transfers'], badge: 'Popular' },
+      { id: 2, title: 'Maldives Honeymoon Escape', destination: 'Maldives', region: ['maldives', 'indian ocean'], type: 'Honeymoon', days: 5, price: 289000, rating: 5.0, reviews: 64, image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=500&q=80', description: 'Overwater villas, crystal lagoons and private beach dinners. The most romantic destination on earth.', highlights: ['5D / 4N', 'Overwater Villa', 'Speedboat Transfer', 'Breakfast & Dinner'], badge: 'Top Seller' },
+      { id: 3, title: 'Dubai Luxury Experience', destination: 'Dubai', region: ['dubai', 'uae', 'middle east'], type: 'Luxury', days: 5, price: 229000, rating: 4.8, reviews: 89, image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&q=80', description: 'Burj Khalifa, desert safaris, world-class shopping and 5-star stays. Dubai is dazzling.', highlights: ['5D / 4N', '5★ Hotel', 'Desert Safari', 'City Tour'], badge: 'Luxury' },
+      { id: 4, title: 'Bangkok Explorer', destination: 'Bangkok', region: ['asia', 'thailand', 'bangkok'], type: 'Cultural', days: 5, price: 149000, rating: 4.8, reviews: 218, image: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=500&q=80', description: 'Golden temples, floating markets, street food heaven and rooftop bars. Bangkok is endlessly exciting.', highlights: ['5D / 4N', '4★ Hotel', 'Airport Transfers', 'Temple Tour'] },
+      { id: 5, title: 'Phuket Paradise', destination: 'Phuket', region: ['asia', 'thailand', 'phuket'], type: 'Beach & Relaxation', days: 6, price: 169000, rating: 4.8, reviews: 176, image: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=500&q=80', description: 'White sand beaches, turquoise waters, island hopping and fresh seafood. Thailand\'s ultimate beach escape.', highlights: ['6D / 5N', 'Beachfront Resort', 'Island Hopping', 'Transfers'], badge: 'Trending' },
+      { id: 6, title: 'Japan Discovery', destination: 'Japan', region: ['asia', 'japan', 'tokyo', 'kyoto', 'osaka'], type: 'Cultural', days: 8, price: 349000, rating: 4.9, reviews: 305, image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=500&q=80', description: 'Tokyo\'s neon lights, Kyoto\'s ancient temples, Osaka\'s street food and Mount Fuji\'s majesty.', highlights: ['8D / 7N', '4★ Hotels', 'JR Pass', 'Guided Tours'], badge: 'Top Seller' },
+      { id: 7, title: 'Singapore City Escape', destination: 'Singapore', region: ['asia', 'singapore'], type: 'Cultural', days: 4, price: 159000, rating: 4.7, reviews: 98, image: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=500&q=80', description: 'Gardens by the Bay, Sentosa Island, Universal Studios and Michelin-starred hawker food.', highlights: ['4D / 3N', '4★ Hotel', 'Airport Transfers', 'Gardens Tour'] },
+      { id: 8, title: 'Paris Romance', destination: 'Paris', region: ['europe', 'paris', 'france'], type: 'Honeymoon', days: 8, price: 399000, rating: 4.8, reviews: 143, image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&q=80', description: 'The Eiffel Tower, Seine river cruises, Louvre galleries and Michelin-starred dining.', highlights: ['8D / 7N', 'Boutique Hotel', 'Seine Cruise', 'Louvre Entry'], badge: 'Romantic' },
+      { id: 9, title: 'Vietnam Heritage Tour', destination: 'Vietnam', region: ['asia', 'vietnam', 'hanoi', 'ho chi minh', 'hoi an'], type: 'Adventure', days: 7, price: 199000, rating: 4.8, reviews: 201, image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=500&q=80', description: 'Ha Long Bay cruises, Hoi An lantern streets, Hanoi\'s Old Quarter and the Mekong Delta.', highlights: ['7D / 6N', '4★ Hotels', 'Ha Long Cruise', 'Local Guides'], badge: 'Trending' },
+      { id: 10, title: 'Santorini Sunset', destination: 'Santorini', region: ['europe', 'greece', 'santorini'], type: 'Luxury', days: 7, price: 429000, rating: 5.0, reviews: 87, image: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=500&q=80', description: 'Caldera-view infinity pools, volcanic beaches, exquisite Greek cuisine and legendary Oia sunsets.', highlights: ['7D / 6N', 'Cave Suite', 'Wine Tasting', 'Caldera Cruise'], badge: 'Luxury' },
+      { id: 11, title: 'Malaysia Discovery', destination: 'Malaysia', region: ['asia', 'malaysia', 'kuala lumpur', 'penang'], type: 'Cultural', days: 5, price: 139000, rating: 4.6, reviews: 95, image: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=500&q=80', description: 'Twin Towers, rainforest treetop walks, Penang street art and Cameron Highlands tea estates.', highlights: ['5D / 4N', '4★ Hotel', 'Airport Transfers', 'City Tour'] },
+      { id: 12, title: 'Azerbaijan Adventure', destination: 'Azerbaijan', region: ['asia', 'middle east', 'azerbaijan', 'baku'], type: 'Adventure', days: 6, price: 279000, rating: 4.7, reviews: 56, image: 'https://images.unsplash.com/photo-1596306499398-8d88944a5ec4?w=500&q=80', description: 'Baku\'s futuristic skyline, ancient fire temples, mud volcanoes and the Caucasus mountains.', highlights: ['6D / 5N', '4★ Hotel', 'Fire Temple Visit', 'Mountain Day Trip'], badge: 'Trending' }
     ];
 
     let currentQuery = '';
     let filteredTours = [];
-    let maxDays = 21;
-    let maxBudget = 5000;
+    let maxDays = 14;
+    let maxBudget = 500000;
 
     function getQuery() {
       const params = new URLSearchParams(window.location.search);
@@ -943,7 +688,7 @@
             <p>${t.description}</p>
             <div class="tour-card-footer">
               <div>
-                <div class="tour-price">From $${t.price.toLocaleString()} <span>/ person</span></div>
+                <div class="tour-price">LKR ${t.price.toLocaleString()} <span>/ person</span></div>
                 <div class="tour-rating">
                   <span class="stars" aria-label="${t.rating} out of 5">${starHtml(t.rating)}</span>
                   <strong>${t.rating}</strong>
@@ -1000,6 +745,13 @@
       const open = panel.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
       btn.textContent = open ? 'Hide filters' : 'Filter tours';
+    }
+
+    function closeFilters() {
+      const panel = document.getElementById('filters-panel');
+      panel.classList.remove('open');
+      const btn = document.querySelector('.filters-toggle');
+      if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Filter tours'; }
     }
 
     function selectedTypes() {
@@ -1079,7 +831,7 @@
 
     function updateBudget(val) {
       maxBudget = parseInt(val);
-      document.getElementById('budget-val').textContent = `Up to $${parseInt(val).toLocaleString()}`;
+      document.getElementById('budget-val').textContent = `Up to LKR ${parseInt(val).toLocaleString()}`;
       applyFilters();
     }
 
@@ -1118,8 +870,8 @@
       // slider positions via form state cache, firing oninput with the
       // cached minimum value and incorrectly filtering out all results.
       const sliders = document.querySelectorAll('.duration-slider');
-      if (sliders[0]) { sliders[0].value = 21; maxDays = 21; }
-      if (sliders[1]) { sliders[1].value = 5000; maxBudget = 5000; }
+      if (sliders[0]) { sliders[0].value = 14; maxDays = 14; }
+      if (sliders[1]) { sliders[1].value = 500000; maxBudget = 500000; }
 
       // Restore month and travellers chosen on the home page.
       const tp = tripParams();
