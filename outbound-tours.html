@@ -312,10 +312,13 @@
     }
 
     function starHtml(r) {
+      const full = Math.floor(r);
+      const half = r - full >= 0.5;
       let out = '';
-      for (let i = 0; i < 5; i++) {
-        const pct = Math.round(Math.max(0, Math.min(1, r - i)) * 100);
-        out += `<span style="background:linear-gradient(90deg,#F5B800 ${pct}%,#D1D5DB ${pct}%);-webkit-background-clip:text;background-clip:text;color:transparent">★</span>`;
+      for (let i = 1; i <= 5; i++) {
+        if (i <= full) out += '<span style="color:#F5B800">★</span>';
+        else if (i === full + 1 && half) out += '<span style="color:#F5B800;opacity:0.55">★</span>';
+        else out += '<span style="color:#D1D5DB">★</span>';
       }
       return out;
     }

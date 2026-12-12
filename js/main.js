@@ -78,7 +78,7 @@ if (navToggle && navLinks) {
     navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     if (open) {
       // Only one panel at a time: close any search dropdowns.
-      document.querySelectorAll('.dest-dropdown, .search-dropdown, #date-dropdown, #travelers-dropdown').forEach(d => d.classList.remove('active'));
+      document.querySelectorAll('.dest-dropdown, .search-dropdown, #date-dropdown, #travelers-dropdown, #dest-dropdown-list').forEach(d => d.classList.remove('active'));
       document.activeElement && document.activeElement.blur && document.activeElement.blur();
     }
   };
@@ -554,7 +554,9 @@ function loadHomeBlogPosts() {
 
   container.innerHTML = posts.map(p => `
     <a class="blog-card" href="blog-${p.slug}.html" style="text-decoration:none;color:inherit">
-      <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80'}" alt="${p.title}" loading="lazy">
+      <div class="blog-card-img">
+        <img src="${p.image || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80'}" alt="${p.title}" loading="lazy">
+      </div>
       <div class="blog-card-body">
         <div class="blog-meta">
           <span class="blog-category">${p.category}</span>

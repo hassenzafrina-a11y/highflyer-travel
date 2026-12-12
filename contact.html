@@ -540,6 +540,14 @@
         alert('Something went wrong. Please try again or contact us on WhatsApp.');
       }
     }
+
+    // FAQ toggle: change + to − when open
+    document.querySelectorAll('.faq-item').forEach(d => {
+      d.addEventListener('toggle', () => {
+        const icon = d.querySelector('summary span:last-child');
+        if (icon) icon.textContent = d.open ? '−' : '+';
+      });
+    });
   </script>
 </body>
 </html>
