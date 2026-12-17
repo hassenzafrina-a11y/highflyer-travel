@@ -1,3 +1,88 @@
+// ─── HERO TYPEWRITER ──────────────────────────
+(function() {
+  const el = document.getElementById('hero-typewriter');
+  if (!el) return;
+
+  // Each phrase: array of { text, gold } segments per line, separated by null for <br>
+  const phrases = [
+    [
+      { text: 'Adventures That', gold: false },
+      null,
+      { text: 'Change Everything.', gold: true }
+    ],
+    [
+      { text: 'Some trips you plan.', gold: false },
+      null,
+      { text: 'Some trips plan you.', gold: true }
+    ]
+  ];
+
+  // Flatten each phrase into a typed string with a sentinel \n for line breaks
+  // We'll type char by char, rendering white until \n then gold
+  const PAUSE = 2200;   // ms to hold after fully typed
+  const TYPE_SPD = 65;  // ms per char while typing
+  const ERASE_SPD = 30; // ms per char while erasing
+
+  let phraseIdx = 0;
+
+  function buildHTML(phrase, visibleChars) {
+    // Flatten phrase segments into plain chars with metadata
+    let chars = [];
+    for (const seg of phrase) {
+      if (seg === null) { chars.push({ ch: '\n', gold: false }); continue; }
+      for (const ch of seg.text) chars.push({ ch, gold: seg.gold });
+    }
+    let html = '';
+    let inGold = false;
+    for (let i = 0; i < Math.min(visibleChars, chars.length); i++) {
+      const { ch, gold } = chars[i];
+      if (ch === '\n') {
+        if (inGold) { html += '</span>'; inGold = false; }
+        html += '<br>';
+        continue;
+      }
+      if (gold && !inGold) { html += '<span class="tw-gold">'; inGold = true; }
+      if (!gold && inGold) { html += '</span>'; inGold = false; }
+      html += ch === ' ' ? '&nbsp;' : ch.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    }
+    if (inGold) html += '</span>';
+    return { html, total: chars.length };
+  }
+
+  function run() {
+    const phrase = phrases[phraseIdx];
+    let visible = 0;
+    let { total } = buildHTML(phrase, 0);
+
+    function type() {
+      visible++;
+      const { html } = buildHTML(phrase, visible);
+      el.innerHTML = html;
+      if (visible < total) {
+        setTimeout(type, TYPE_SPD);
+      } else {
+        setTimeout(erase, PAUSE);
+      }
+    }
+
+    function erase() {
+      visible--;
+      const { html } = buildHTML(phrase, visible);
+      el.innerHTML = html;
+      if (visible > 0) {
+        setTimeout(erase, ERASE_SPD);
+      } else {
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        setTimeout(run, 400);
+      }
+    }
+
+    type();
+  }
+
+  run();
+})();
+
 // ─── NAVBAR SCROLL ────────────────────────────
 const navbar = document.querySelector('.navbar');
 if (navbar) {
