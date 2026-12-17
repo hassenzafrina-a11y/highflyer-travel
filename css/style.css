@@ -235,9 +235,9 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
 
 /* Dropdowns */
 .dest-dropdown, .search-dropdown {
-  position: absolute; top: calc(100% + 10px); bottom: auto; left: 0;
+  position: absolute; bottom: calc(100% + 10px); top: auto; left: 0;
   background: var(--white); border-radius: 16px;
-  box-shadow: 0 8px 48px rgba(0,0,0,0.18);
+  box-shadow: 0 -8px 48px rgba(0,0,0,0.18);
   width: 560px; max-height: 360px; overflow-y: auto;
   display: none; z-index: 500;
 }
@@ -312,9 +312,9 @@ h1,h2,h3,h4,h5 { font-family: 'Nunito','Poppins',sans-serif; color: var(--dark);
 .dest-badge-new        { background: #CCE5FF; color: #004085; }
 
 .date-dropdown, .travelers-dropdown {
-  position: absolute; top: calc(100% + 10px); bottom: auto; left: 0;
+  position: absolute; bottom: calc(100% + 10px); top: auto; left: 0;
   background: var(--white); border-radius: 16px;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.15);
   min-width: 280px; padding: 20px; display: none; z-index: 500;
 }
 .date-dropdown.active, .travelers-dropdown.active,
