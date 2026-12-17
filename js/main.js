@@ -344,6 +344,13 @@ function initSearch() {
       if (destDropdown.classList.contains('active')) {
         destJustClosed = true;
         destDropdown.classList.remove('active');
+      } else if (document.activeElement === destInput) {
+        // Already focused but dropdown closed — reopen on next tick
+        setTimeout(() => {
+          renderDestDropdown(destInput.value);
+          destDropdown.classList.add('active');
+          closeOtherDropdowns();
+        }, 0);
       }
     });
     destInput.addEventListener('focus', () => {
