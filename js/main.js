@@ -340,12 +340,14 @@ function initSearch() {
     }
 
     let destJustClosed = false;
+    let destJustOpened = false;
     destInput.addEventListener('mousedown', () => {
       if (destDropdown.classList.contains('active')) {
         destJustClosed = true;
         destDropdown.classList.remove('active');
       } else if (document.activeElement === destInput) {
-        // Already focused but dropdown closed — reopen on next tick
+        // Already focused but dropdown closed — reopen, flag to block document click
+        destJustOpened = true;
         setTimeout(() => {
           renderDestDropdown(destInput.value);
           destDropdown.classList.add('active');
@@ -408,6 +410,7 @@ function initSearch() {
   });
 
   document.addEventListener('click', () => {
+    if (destJustOpened) { destJustOpened = false; return; }
     dateDropdown.classList.remove('active');
     travelersDropdown.classList.remove('active');
     destDropdown?.classList.remove('active');
